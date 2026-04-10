@@ -6,6 +6,7 @@ import { useNavigate } from "react-router-dom";
 import {
   Title,
   TitleContainer,
+  Subtitle,
   CardContent,
   CardSpecialContainer,
   CardSpecial,
@@ -21,6 +22,7 @@ import {
   CardContainer,
   Indicators,
   Indicator,
+  SubtitleContainer,
 } from "./style";
 import CardP from "../../Components/CardP";
 import setinhal from "../../Assets/Computacao/setinhal.png";
@@ -29,15 +31,17 @@ import http from "../../Assets/Computacao/http.png";
 import notebook from "../../Assets/Computacao/notebook.png";
 import HtmlIcon from "../../Assets/Computacao/html.svg";
 import CssIcon from "../../Assets/Computacao/css.svg";
+import Tailwind from "../../Assets/Computacao/tailwind.svg";
 import JsIcon from "../../Assets/Computacao/javascript.svg";
 import TsIcon from "../../Assets/Computacao/typescript.svg";
 import styledComponent from "../../Assets/Computacao/styledComponent.svg";
 import ReactIcon from "../../Assets/Computacao/react.svg";
+import NextjsIcon from "../../Assets/Computacao/nextjs.svg";
 import NodeJs from "../../Assets/Computacao/node-js.svg";
-import Tailwind from "../../Assets/Computacao/tailwind.svg";
+import ZodIcon from "../../Assets/Computacao/zod.svg";
+import PrismaIcon from "../../Assets/Computacao/prisma.svg";
 import setaEsquerda from "../../Assets/esq.png";
 import setaDireita from "../../Assets/dir.png";
-
 
 import { projectsData } from "./projectsData";
 
@@ -57,14 +61,13 @@ const Computacao: React.FC = () => {
 
   const handlePrev = () => {
     setStartIndex((prevIndex) =>
-      prevIndex === 0 ? projectsData.length - 1 : prevIndex - 1
+      prevIndex === 0 ? projectsData.length - 1 : prevIndex - 1,
     );
   };
 
   const handleButtonClick = () => {
     navigate("/contatos");
   };
-
 
   const selectedStyle = "optionA";
 
@@ -95,16 +98,15 @@ const Computacao: React.FC = () => {
       } else if (width <= 1030) {
         setItemsPerPage(4);
       } else {
-        setItemsPerPage(6); 
+        setItemsPerPage(6);
       }
     };
-  
-    updateItemsPerPage(); 
-  
+
+    updateItemsPerPage();
+
     window.addEventListener("resize", updateItemsPerPage);
     return () => window.removeEventListener("resize", updateItemsPerPage);
   }, []);
-
 
   return (
     <Content>
@@ -127,15 +129,30 @@ const Computacao: React.FC = () => {
         ))}
       </CardSpecialContainer>
 
+      <SubtitleContainer>
+        <Subtitle>Frontend</Subtitle>
+      </SubtitleContainer>
+
       <TechContainer>
         <TechIcon src={HtmlIcon} alt="HTML5" />
         <TechIcon src={CssIcon} alt="CSS3" />
         <TechIcon src={JsIcon} alt="JavaScript" />
-        <TechIcon src={TsIcon} alt="TypeScript" />
         <TechIcon src={ReactIcon} alt="ReactJS" />
-        <TechIcon src={NodeJs} alt="NodeJS" />
-        <TechIcon src={styledComponent} alt="StyledComponent" />
+        <TechIcon src={NextjsIcon} alt="NextJs" />
+        <TechIcon src={TsIcon} alt="TypeScript" />
         <TechIcon src={Tailwind} alt="Tailwind" />
+        <TechIcon src={styledComponent} alt="StyledComponent" />
+      </TechContainer>
+
+      <SubtitleContainer>
+        <Subtitle>Backend</Subtitle>
+      </SubtitleContainer>
+
+      <TechContainer>
+        <TechIcon src={NodeJs} alt="NodeJS" />
+        <TechIcon src={TsIcon} alt="TypeScript" />
+        <TechIcon src={ZodIcon} alt="Zod" />
+        <TechIcon src={PrismaIcon} alt="Prisma" />
       </TechContainer>
 
       <CarouselWrapper>
@@ -146,14 +163,17 @@ const Computacao: React.FC = () => {
         <CardContainer>
           <Card>
             <CardContent>
-            {projectsData
-              .slice(startIndex, startIndex + itemsPerPage)
-              .concat(
-                projectsData.slice(
-                  0,
-                  Math.max(0, itemsPerPage - (projectsData.length - startIndex))
+              {projectsData
+                .slice(startIndex, startIndex + itemsPerPage)
+                .concat(
+                  projectsData.slice(
+                    0,
+                    Math.max(
+                      0,
+                      itemsPerPage - (projectsData.length - startIndex),
+                    ),
+                  ),
                 )
-              )
                 .map((project, index) => (
                   <CardP
                     key={startIndex + index}
@@ -189,7 +209,9 @@ const Computacao: React.FC = () => {
       <ContactSection>
         <ContactText>Quer colocar seu projeto em prática?</ContactText>
 
-        <ContactButton onClick={handleButtonClick}>Entre em Contato</ContactButton>
+        <ContactButton onClick={handleButtonClick}>
+          Entre em Contato
+        </ContactButton>
       </ContactSection>
 
       <Slider />

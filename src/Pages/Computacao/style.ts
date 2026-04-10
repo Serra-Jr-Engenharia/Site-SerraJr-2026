@@ -38,6 +38,32 @@ export const TitleContainer = styled.div`
   width: 100%;
 `;
 
+export const Subtitle = styled.h3`
+  font-size: 1.8rem;
+  font-weight: bold;
+  font-style: italic;
+  text-align: center;
+  position: relative;
+  display: inline-block;
+  color: #000d1a;
+  margin: 0 auto;
+
+  &::after {
+    content: "";
+    display: block;
+    height: 3px;
+    background: linear-gradient(90deg, #04add7 0%, #049fc7 100%);
+  }
+`;
+
+export const SubtitleContainer = styled.div`
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  margin-bottom: 2rem;
+`;
+
 export const Card = styled.div``;
 
 export const CarouselWrapper = styled.div`
@@ -54,7 +80,9 @@ export const CarouselButton = styled.button`
   border: none;
   font-size: 30px;
   cursor: pointer;
-  transition: transform 0.2s ease, color 0.3s ease;
+  transition:
+    transform 0.2s ease,
+    color 0.3s ease;
 
   &:hover {
     color: #0056b3;
@@ -100,7 +128,9 @@ export const CardContent = styled.div`
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
-  &::-webkit-scrollbar { display: none; }
+  &::-webkit-scrollbar {
+    display: none;
+  }
 `;
 
 export const StyledHr = styled.hr`
@@ -130,7 +160,9 @@ export const CardSpecial = styled.div`
   background: transparent;
   border-radius: 20px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-  transition: transform 0.3s ease-in-out, background 0.3s ease-in-out; // Transição suave no hover
+  transition:
+    transform 0.3s ease-in-out,
+    background 0.3s ease-in-out; // Transição suave no hover
   display: flex;
   flex-direction: column;
   cursor: pointer;
@@ -274,7 +306,9 @@ export const ContactButton = styled.button`
   font-size: 1.5rem;
   font-weight: 700;
   text-decoration: none;
-  transition: background 0.3s ease-in-out, transform 0.2s ease-in-out;
+  transition:
+    background 0.3s ease-in-out,
+    transform 0.2s ease-in-out;
   border: 0;
   cursor: pointer;
 
