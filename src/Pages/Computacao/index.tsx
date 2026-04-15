@@ -43,6 +43,8 @@ import PrismaIcon from "../../Assets/Computacao/prisma.svg";
 import setaEsquerda from "../../Assets/esq.png";
 import setaDireita from "../../Assets/dir.png";
 
+import { Tooltip } from "react-tooltip";
+
 import { projectsData } from "./projectsData";
 
 const Computacao: React.FC = () => {
@@ -134,14 +136,54 @@ const Computacao: React.FC = () => {
       </SubtitleContainer>
 
       <TechContainer>
-        <TechIcon src={HtmlIcon} alt="HTML5" />
-        <TechIcon src={CssIcon} alt="CSS3" />
-        <TechIcon src={JsIcon} alt="JavaScript" />
-        <TechIcon src={ReactIcon} alt="ReactJS" />
-        <TechIcon src={NextjsIcon} alt="NextJs" />
-        <TechIcon src={TsIcon} alt="TypeScript" />
-        <TechIcon src={Tailwind} alt="Tailwind" />
-        <TechIcon src={styledComponent} alt="StyledComponent" />
+        <TechIcon
+          src={HtmlIcon}
+          alt="HTML5"
+          data-tooltip-id="tech-tooltip"
+          data-tooltip-content="Linguagem de marcação para estruturar páginas web"
+        />
+        <TechIcon
+          src={CssIcon}
+          alt="CSS3"
+          data-tooltip-id="tech-tooltip"
+          data-tooltip-content="Estilização e design de interfaces web"
+        />
+        <TechIcon
+          src={JsIcon}
+          alt="JavaScript"
+          data-tooltip-id="tech-tooltip"
+          data-tooltip-content="Linguagem para interatividade e lógica no navegador"
+        />
+        <TechIcon
+          src={ReactIcon}
+          alt="ReactJS"
+          data-tooltip-id="tech-tooltip"
+          data-tooltip-content="Biblioteca JavaScript para criar UIs reativas"
+        />
+        <TechIcon
+          src={NextjsIcon}
+          alt="NextJs"
+          data-tooltip-id="tech-tooltip"
+          data-tooltip-content="Framework React com SSR e otimizações automáticas"
+        />
+        <TechIcon
+          src={TsIcon}
+          alt="TypeScript"
+          data-tooltip-id="tech-tooltip"
+          data-tooltip-content="JavaScript com tipagem estática e segurança"
+        />
+        <TechIcon
+          src={Tailwind}
+          alt="Tailwind"
+          data-tooltip-id="tech-tooltip"
+          data-tooltip-content="Framework CSS utilitário para design rápido"
+        />
+        <TechIcon
+          src={styledComponent}
+          alt="StyledComponent"
+          data-tooltip-id="tech-tooltip"
+          data-tooltip-content="CSS-in-JS com componentes estilizados dinamicamente"
+        />
       </TechContainer>
 
       <SubtitleContainer>
@@ -149,10 +191,30 @@ const Computacao: React.FC = () => {
       </SubtitleContainer>
 
       <TechContainer>
-        <TechIcon src={NodeJs} alt="NodeJS" />
-        <TechIcon src={TsIcon} alt="TypeScript" />
-        <TechIcon src={ZodIcon} alt="Zod" />
-        <TechIcon src={PrismaIcon} alt="Prisma" />
+        <TechIcon
+          src={NodeJs}
+          alt="NodeJS"
+          data-tooltip-id="tech-tooltip"
+          data-tooltip-content="Runtime JavaScript para backend e servidores"
+        />
+        <TechIcon
+          src={TsIcon}
+          alt="TypeScript"
+          data-tooltip-id="tech-tooltip"
+          data-tooltip-content="JavaScript com tipagem estática e segurança"
+        />
+        <TechIcon
+          src={ZodIcon}
+          alt="Zod"
+          data-tooltip-id="tech-tooltip"
+          data-tooltip-content="Validação de schemas em TypeScript"
+        />
+        <TechIcon
+          src={PrismaIcon}
+          alt="Prisma"
+          data-tooltip-id="tech-tooltip"
+          data-tooltip-content="ORM moderno para banco de dados"
+        />
       </TechContainer>
 
       <CarouselWrapper>
@@ -215,6 +277,8 @@ const Computacao: React.FC = () => {
       </ContactSection>
 
       <Slider />
+
+      <Tooltip id="tech-tooltip" place="top" />
     </Content>
   );
 };
