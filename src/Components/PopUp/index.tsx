@@ -1,21 +1,26 @@
-import React, { useEffect, useRef } from "react";
-import { 
-  PopupContainer, 
-  PopupContent, 
-  CloseButton, 
-  Button, 
-  Title, 
-  Image, 
-  Info, 
-  Members, 
-  MembersTitle, 
-  MembersList, 
-  Member, 
-  InfoContent, 
-  Linkedin, 
+import React, { useEffect, useRef, useState } from "react";
+import {
+  PopupContainer,
+  PopupContent,
+  CloseButton,
+  Button,
+  PreviewButton,
+  Title,
+  Image,
+  Info,
+  Members,
+  MembersTitle,
+  MembersList,
+  Member,
+  InfoContent,
+  Linkedin,
   LinkedinImg,
   ContentInner,
-  Footer
+  Footer,
+  SitePreview,
+  FullscreenOverlay,
+  FullscreenImage,
+  FullscreenClose,
 } from "./style";
 import linkedin from "../../Assets/Linkedin.svg";
 
@@ -29,13 +34,15 @@ interface PopupProps {
   img: string;
   info: string;
   link: string;
-  members: MemberInfo[];  
+  members: MemberInfo[];
   onClose: () => void;
   showLinkButton?: boolean;
+  siteImage?: string;
 }
 
-const Popup: React.FC<PopupProps> = ({ onClose, title, img, info, members, link, showLinkButton }) => {
+const Popup: React.FC<PopupProps> = ({ onClose, title, img, info, members, link, showLinkButton, siteImage }) => {
   const contentRef = useRef<HTMLDivElement>(null);
+  const [fullscreen, setFullscreen] = useState(false);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -78,6 +85,8 @@ const Popup: React.FC<PopupProps> = ({ onClose, title, img, info, members, link,
             </InfoContent>
           )}
 
+          {siteImage && <SitePreview src={siteImage} alt="Preview do site" />}
+
           {members?.length > 0 && (
             <Members>
               <MembersTitle>Membros Envolvidos</MembersTitle>
@@ -95,14 +104,26 @@ const Popup: React.FC<PopupProps> = ({ onClose, title, img, info, members, link,
           )}
         </ContentInner>
 
-        {showLinkButton !== false && (
-          <Footer>
+        <Footer>
+          {siteImage && (
+            <PreviewButton type="button" onClick={() => setFullscreen(true)}>
+              Ver preview
+            </PreviewButton>
+          )}
+          {showLinkButton !== false && (
             <Button type="button" onClick={() => window.open(link, "_blank")}>
               Acesse o projeto
             </Button>
-          </Footer>
-        )}
+          )}
+        </Footer>
       </PopupContent>
+
+      {fullscreen && siteImage && (
+        <FullscreenOverlay onClick={() => setFullscreen(false)}>
+          <FullscreenClose type="button" aria-label="Fechar preview" onClick={() => setFullscreen(false)}>×</FullscreenClose>
+          <FullscreenImage src={siteImage} alt="Preview do site" onClick={(e) => e.stopPropagation()} />
+        </FullscreenOverlay>
+      )}
     </PopupContainer>
   );
 };

@@ -160,6 +160,23 @@ export const Info = styled.p`
   }
 `;
 
+export const SitePreview = styled.img`
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  border-radius: 10px;
+  object-fit: cover;
+  object-position: top;
+  aspect-ratio: 16/9;
+
+  @media screen and (min-width: ${width.largeDesktop}) and (max-width: ${width.extraLargeDesktop}) {
+    border-radius: 12px;
+  }
+  @media screen and (min-width: ${width.extraLargeDesktop}) {
+    border-radius: 14px;
+  }
+`;
+
 export const Members = styled.section`
   position: relative;
   z-index: 1;
@@ -250,6 +267,74 @@ export const Button = styled.button`
   }
 `;
 
+export const FullscreenOverlay = styled.div`
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  background: rgba(0, 0, 0, 0.92);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  cursor: zoom-out;
+`;
+
+export const FullscreenImage = styled.img`
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 8px;
+  cursor: default;
+`;
+
+export const FullscreenClose = styled.button`
+  position: fixed;
+  top: 16px;
+  right: 20px;
+  z-index: 1101;
+  background: none;
+  border: none;
+  font-size: 40px;
+  line-height: 1;
+  color: #ffffff;
+  cursor: pointer;
+  opacity: 0.8;
+  transition: opacity 0.2s;
+
+  &:hover {
+    opacity: 1;
+  }
+`;
+
+export const PreviewButton = styled.button`
+  position: relative;
+  z-index: 1;
+  align-self: center;
+  background: transparent;
+  color: #000d1a;
+  font-weight: 600;
+  border: 2px solid #000d1a;
+  border-radius: 999px;
+  padding: 10px 28px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+
+  &:hover {
+    background: #000d1a;
+    color: #ffffff;
+  }
+
+  @media screen and (min-width: ${width.largeDesktop}) and (max-width: ${width.extraLargeDesktop}) {
+    font-size: 1.15rem;
+    padding: 12px 32px;
+  }
+  @media screen and (min-width: ${width.extraLargeDesktop}) {
+    font-size: 1.35rem;
+    padding: 14px 36px;
+  }
+`;
+
 export const Footer = styled.div`
   position: sticky;
   bottom: 0;
@@ -257,6 +342,7 @@ export const Footer = styled.div`
 
   display: flex;
   justify-content: center;
+  gap: 12px;
 
   padding: 12px 16px 16px;
   background: rgba(255, 255, 255, 0.9);

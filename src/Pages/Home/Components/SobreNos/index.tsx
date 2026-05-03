@@ -1,5 +1,5 @@
 import React from "react"
-import Membros from '../../../../Assets/SobreNos/membros-2.webp'
+import Membros from '../../../../Assets/SobreNos/membros-3.jpeg'
 import { useNavigate } from "react-router-dom";
 
 import {

@@ -64,10 +64,11 @@ const cardsData3 = [
 ];
 
 import { projectsData } from "./projectsData";
+import paginaTeste from "../../Assets/paginaTeste.png";
 
 const Mecanica: React.FC = () => {
   const navigate = useNavigate();
-  const [expandedCard, setExpandedCard] = useState<number | null>(null);
+  const [expandedCard, setExpandedCard] = useState<number | null>(0);
   const [startIndex, setStartIndex] = useState(0);
   const [itemsPerPage, setItemsPerPage] = useState(6);
 
@@ -77,12 +78,18 @@ const Mecanica: React.FC = () => {
 
   const handleNext = () => {
     setStartIndex((prevIndex) => (prevIndex + 1) % projectsData.length);
+    setExpandedCard((prev) =>
+      prev === null ? 0 : (prev + 1) % projectsData.length
+    );
   };
 
   const handlePrev = () => {
-      setStartIndex((prevIndex) =>
-          prevIndex === 0 ? projectsData.length - 1 : prevIndex - 1
-      );
+    setStartIndex((prevIndex) =>
+      prevIndex === 0 ? projectsData.length - 1 : prevIndex - 1
+    );
+    setExpandedCard((prev) =>
+      prev === null ? 0 : prev === 0 ? projectsData.length - 1 : prev - 1
+    );
   };
 
   const handleButtonClick = () => {
@@ -166,11 +173,12 @@ const Mecanica: React.FC = () => {
                                               link={project.link || ""}
                                               info={project.info}
                                               members={project.members}
-                                              isExpanded={expandedCard === startIndex + index}
-                                              onClick={() => handleCardClick(startIndex + index)}
+                                              isExpanded={expandedCard === (startIndex + index) % projectsData.length}
+                                              onClick={() => handleCardClick((startIndex + index) % projectsData.length)}
                                               styleChoice={selectedStyle}
-                                              showLinkButton={false} 
+                                              showLinkButton={false}
                                               showTopRightImage={false}
+                                              siteImage={paginaTeste}
                                           />
                                       ))}
                               </CardContent>

@@ -40,10 +40,11 @@ import setaDireita from "../../Assets/dir.png";
 
 
 import { projectsData } from "./projectsData";
+import paginaTeste from "../../Assets/paginaTeste.png";
 
 const Computacao: React.FC = () => {
   const navigate = useNavigate();
-  const [expandedCard, setExpandedCard] = useState<number | null>(null);
+  const [expandedCard, setExpandedCard] = useState<number | null>(0);
   const [startIndex, setStartIndex] = useState(0);
   const [itemsPerPage, setItemsPerPage] = useState(6);
 
@@ -53,11 +54,17 @@ const Computacao: React.FC = () => {
 
   const handleNext = () => {
     setStartIndex((prevIndex) => (prevIndex + 1) % projectsData.length);
+    setExpandedCard((prev) =>
+      prev === null ? 0 : (prev + 1) % projectsData.length
+    );
   };
 
   const handlePrev = () => {
     setStartIndex((prevIndex) =>
       prevIndex === 0 ? projectsData.length - 1 : prevIndex - 1
+    );
+    setExpandedCard((prev) =>
+      prev === null ? 0 : prev === 0 ? projectsData.length - 1 : prev - 1
     );
   };
 
@@ -163,11 +170,12 @@ const Computacao: React.FC = () => {
                     link={project.link}
                     info={project.info}
                     members={project.members}
-                    isExpanded={expandedCard === startIndex + index}
-                    onClick={() => handleCardClick(startIndex + index)}
+                    isExpanded={expandedCard === (startIndex + index) % projectsData.length}
+                    onClick={() => handleCardClick((startIndex + index) % projectsData.length)}
                     styleChoice={selectedStyle}
                     showLinkButton={true}
                     showTopRightImage={true}
+                    siteImage={paginaTeste}
                   />
                 ))}
             </CardContent>

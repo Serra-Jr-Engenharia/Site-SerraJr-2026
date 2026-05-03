@@ -24,19 +24,20 @@ interface CardProps {
   title: string;
   img?: string;
   description?: string;
-  link: string; 
+  link: string;
   info?: string;
   isExpanded: boolean;
   onClick: () => void;
   members: MemberInfo[];
-  gradientColor?: string;      
+  gradientColor?: string;
   backgroundColor?: string;
   styleChoice?: keyof typeof styleOptions;
-  showLinkButton?: boolean;       
-  showTopRightImage?: boolean;  
+  showLinkButton?: boolean;
+  showTopRightImage?: boolean;
+  siteImage?: string;
 }
 
-const CardP: React.FC<CardProps> = ({ title, img, description, link, info, members, isExpanded, onClick, styleChoice = "optionA", showLinkButton, showTopRightImage }) => {
+const CardP: React.FC<CardProps> = ({ title, img, description, link, info, members, isExpanded, onClick, styleChoice = "optionA", showLinkButton, showTopRightImage, siteImage }) => {
   const [showPopup, setShowPopup] = useState(false);
 
   const handlePopupOpen = () => {
@@ -82,6 +83,7 @@ const CardP: React.FC<CardProps> = ({ title, img, description, link, info, membe
           members={members}
           link={link}
           showLinkButton={showLinkButton}
+          siteImage={siteImage}
         />
       )}   
 

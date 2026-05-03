@@ -58,32 +58,41 @@ export const Container = styled.div`
 
 
 export const StyledSwiperSlide = styled(SwiperSlide)`
-  display: flex;
-  gap: 20px;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    padding: 0 60px;
+    box-sizing: border-box;
 
-  @media (max-width: 1100px) {
-    flex-direction: column-reverse;
-    
-  }
+    @media (max-width: 1100px) {
+        flex-direction: column-reverse;
+        padding: 20px 16px 40px;
+        gap: 16px;
+    }
 `;
 
 export const CardContainer = styled.div`
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
     width: 1000px;
     height: 400px;
     margin: 20px;
-    gap: 20px;
     border-radius: 12px;
     margin-bottom: 20px;
     background-color: #000D1A;
+    overflow: hidden;
+
+    .swiper {
+        width: 100%;
+        height: 100%;
+    }
 
     @media(max-width: 1100px) {
-        padding: 30px 0px;
         width: 90%;
-        height: fit-content;
+        height: auto;
+
+        .swiper {
+            height: auto;
+        }
     }
 `
 
@@ -103,24 +112,43 @@ export const TextAbout = styled.p`
     font-size: 18px;
     text-align: justify;
     width: 400px;
+    flex-shrink: 0;
     color: white;
+    margin: 0;
 
     @media (max-width: 1100px) {
-        width: 80%;
+        width: 100%;
         font-size: 14px;
-        margin-bottom: 50px;
     }
-
 `
+export const ImageWrapper = styled.div`
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+`
+
 export const Image = styled.img`
     border-radius: 12px;
-    height: 80%;
+    height: 310px;
+    width: auto;
+    object-fit: cover;
 
     @media(max-width: 1100px) {
-        height: 100%;
-        width: 80%;
+        height: auto;
+        width: 100%;
+        max-height: 260px;
+        object-fit: cover;
     }
+`
 
+export const ImageCaption = styled.span`
+    color: #a0aec0;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
 `
 
 export const Retangulo = styled.hr`
