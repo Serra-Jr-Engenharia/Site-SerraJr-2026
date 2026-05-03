@@ -40,16 +40,22 @@ export const Container = styled.div<ContainerProps>`
 `;
 
 export const Image = styled.img<ContainerProps> `
-    width: 60%;
+    width: auto;
+    height: 150px;
+    max-width: 85%;
+    object-fit: contain;
     display: ${(props) => (props.isExpanded ? "block" : "none")};
-    margin-top: ${(props) => (props.isExpanded ? "15%" : "0")};
-    @media screen and (min-width: ${width.largeDesktop}) and (max-width: ${width.extraLargeDesktop}) {    
-      width: 70%;
+    margin-top: 10%;
+    margin-bottom: 16px;
+    @media screen and (min-width: ${width.largeDesktop}) and (max-width: ${width.extraLargeDesktop}) {
+      height: 160px;
+      max-width: 85%;
     };
-    @media screen and (min-width: ${width.extraLargeDesktop}){    
-    
-  }
-` 
+    @media screen and (min-width: ${width.extraLargeDesktop}){
+      height: 220px;
+      max-width: 85%;
+    }
+`
 
 export const SaibaMais = styled.img `
     width: 20%;
@@ -74,19 +80,19 @@ export const Title = styled.p<ContainerProps> `
     writing-mode: ${(props) => (props.isExpanded ? "horizontal-tb" : "vertical-rl")};
     padding-top: ${(props) => (props.isExpanded ? "0" : "20px")};
     margin:  ${(props) => (props.isExpanded ? "0" : "0")};
-    font-size:  1.5rem;
+    font-size: 1.1rem;
     text-transform: uppercase;
     opacity: 1;
     transform:  rotate(${(props) => (props.isExpanded ? "0deg" : "180deg")});
     transition: font-size 0.5s ease, margin-top 0.5s ease;
     text-align: center;
-    line-height: 30px;
-    @media screen and (min-width: ${width.largeDesktop}) and (max-width: ${width.extraLargeDesktop}) {    
-      font-size: 2rem;
+    line-height: 1.3;
+    @media screen and (min-width: ${width.largeDesktop}) and (max-width: ${width.extraLargeDesktop}) {
+      font-size: 1.5rem;
       margin-top: 5%;
     };
-    @media screen and (min-width: ${width.extraLargeDesktop}){    
-      font-size: 2.5rem;
+    @media screen and (min-width: ${width.extraLargeDesktop}){
+      font-size: 2rem;
       margin-top: 5%;
   }
 

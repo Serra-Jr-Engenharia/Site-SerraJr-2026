@@ -23,6 +23,7 @@ import {
   Indicator,
 } from "./style";
 import CardP from "../../Components/CardP";
+import Popup from "../../Components/PopUp";
 import setinhal from "../../Assets/Computacao/setinhal.png";
 import setinhar from "../../Assets/Computacao/setinhar.png";
 import http from "../../Assets/Computacao/http.png";
@@ -35,18 +36,18 @@ import styledComponent from "../../Assets/Computacao/styledComponent.svg";
 import ReactIcon from "../../Assets/Computacao/react.svg";
 import NodeJs from "../../Assets/Computacao/node-js.svg";
 import Tailwind from "../../Assets/Computacao/tailwind.svg";
-import setaEsquerda from "../../Assets/esq.png";
-import setaDireita from "../../Assets/dir.png";
+import setaEsquerda from "../../Assets/esq.svg";
+import setaDireita from "../../Assets/dir.svg";
 
 
-import { projectsData } from "./projectsData";
-import paginaTeste from "../../Assets/paginaTeste.png";
+import { computacaoProjects as projectsData } from "../../data/projects";
 
 const Computacao: React.FC = () => {
   const navigate = useNavigate();
   const [expandedCard, setExpandedCard] = useState<number | null>(0);
   const [startIndex, setStartIndex] = useState(0);
   const [itemsPerPage, setItemsPerPage] = useState(6);
+  const [showPopup, setShowPopup] = useState(false);
 
   const handleCardClick = (index: number) => {
     setExpandedCard(index === expandedCard ? null : index);
@@ -67,6 +68,12 @@ const Computacao: React.FC = () => {
       prev === null ? 0 : prev === 0 ? projectsData.length - 1 : prev - 1
     );
   };
+
+  const handlePopupPrev = () =>
+    setExpandedCard((prev) => (prev === null ? 0 : (prev - 1 + projectsData.length) % projectsData.length));
+
+  const handlePopupNext = () =>
+    setExpandedCard((prev) => (prev === null ? 0 : (prev + 1) % projectsData.length));
 
   const handleButtonClick = () => {
     navigate("/contatos");
@@ -166,16 +173,15 @@ const Computacao: React.FC = () => {
                     key={startIndex + index}
                     title={project.title}
                     img={project.img}
-                    description={project.description}
                     link={project.link}
                     info={project.info}
                     members={project.members}
                     isExpanded={expandedCard === (startIndex + index) % projectsData.length}
                     onClick={() => handleCardClick((startIndex + index) % projectsData.length)}
+                    onSaibaMais={() => setShowPopup(true)}
                     styleChoice={selectedStyle}
-                    showLinkButton={true}
                     showTopRightImage={true}
-                    siteImage={paginaTeste}
+                    siteImage={project.siteImage}
                   />
                 ))}
             </CardContent>
@@ -201,6 +207,19 @@ const Computacao: React.FC = () => {
       </ContactSection>
 
       <Slider />
+
+      {showPopup && expandedCard !== null && (
+        <Popup
+          title={projectsData[expandedCard].title}
+          img={projectsData[expandedCard].img}
+          info={projectsData[expandedCard].info}
+          members={projectsData[expandedCard].members}
+          siteImage={projectsData[expandedCard].siteImage}
+          onClose={() => setShowPopup(false)}
+          onPrev={handlePopupPrev}
+          onNext={handlePopupNext}
+        />
+      )}
     </Content>
   );
 };

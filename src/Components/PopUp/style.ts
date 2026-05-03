@@ -355,8 +355,40 @@ export const LinkedinImg = styled.img`
   flex: 0 0 auto;
 `;
 
-export const Linkedin = styled.a`
-  display: inline-flex;
+export const NavButton = styled.button<{ $side: "left" | "right" }>`
+  position: absolute;
+  top: 90px;
+  transform: translateY(-50%);
+  ${(p) => (p.$side === "left" ? "left: 10px;" : "right: 10px;")}
+  z-index: 3;
+  background: rgba(255, 255, 255, 0.88);
+  border: none;
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  display: flex;
   align-items: center;
   justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+  transition: background 0.2s, transform 0.15s;
+
+  &:hover {
+    background: rgba(255, 255, 255, 1);
+    transform: translateY(-50%) scale(1.1);
+  }
+
+  img {
+    width: 16px;
+    height: 16px;
+  }
+`;
+
+export const Linkedin = styled.a`
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  color: inherit;
+  text-decoration: none;
 `;
