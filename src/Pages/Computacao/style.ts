@@ -80,9 +80,10 @@ export const CarouselButton = styled.button`
   border: none;
   font-size: 30px;
   cursor: pointer;
-  transition:
-    transform 0.2s ease,
-    color 0.3s ease;
+  margin: 0 -50px;
+  position: relative;
+  z-index: 1;
+  transition: transform 0.2s ease, color 0.3s ease;
 
   &:hover {
     color: #0056b3;

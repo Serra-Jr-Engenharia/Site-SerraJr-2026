@@ -25,6 +25,7 @@ import {
   SubtitleContainer,
 } from "./style";
 import CardP from "../../Components/CardP";
+import Popup from "../../Components/PopUp";
 import setinhal from "../../Assets/Computacao/setinhal.png";
 import setinhar from "../../Assets/Computacao/setinhar.png";
 import http from "../../Assets/Computacao/http.png";
@@ -38,20 +39,20 @@ import styledComponent from "../../Assets/Computacao/styledComponent.svg";
 import ReactIcon from "../../Assets/Computacao/react.svg";
 import NextjsIcon from "../../Assets/Computacao/nextjs.svg";
 import NodeJs from "../../Assets/Computacao/node-js.svg";
-import ZodIcon from "../../Assets/Computacao/zod.svg";
-import PrismaIcon from "../../Assets/Computacao/prisma.svg";
-import setaEsquerda from "../../Assets/esq.png";
-import setaDireita from "../../Assets/dir.png";
+import Tailwind from "../../Assets/Computacao/tailwind.svg";
+import setaEsquerda from "../../Assets/esq.svg";
+import setaDireita from "../../Assets/dir.svg";
 
 import { Tooltip } from "react-tooltip";
 
-import { projectsData } from "./projectsData";
+import { computacaoProjects as projectsData } from "../../data/projects";
 
 const Computacao: React.FC = () => {
   const navigate = useNavigate();
-  const [expandedCard, setExpandedCard] = useState<number | null>(null);
+  const [expandedCard, setExpandedCard] = useState<number | null>(0);
   const [startIndex, setStartIndex] = useState(0);
   const [itemsPerPage, setItemsPerPage] = useState(6);
+  const [showPopup, setShowPopup] = useState(false);
 
   const handleCardClick = (index: number) => {
     setExpandedCard(index === expandedCard ? null : index);
@@ -59,13 +60,25 @@ const Computacao: React.FC = () => {
 
   const handleNext = () => {
     setStartIndex((prevIndex) => (prevIndex + 1) % projectsData.length);
+    setExpandedCard((prev) =>
+      prev === null ? 0 : (prev + 1) % projectsData.length
+    );
   };
 
   const handlePrev = () => {
     setStartIndex((prevIndex) =>
       prevIndex === 0 ? projectsData.length - 1 : prevIndex - 1,
     );
+    setExpandedCard((prev) =>
+      prev === null ? 0 : prev === 0 ? projectsData.length - 1 : prev - 1
+    );
   };
+
+  const handlePopupPrev = () =>
+    setExpandedCard((prev) => (prev === null ? 0 : (prev - 1 + projectsData.length) % projectsData.length));
+
+  const handlePopupNext = () =>
+    setExpandedCard((prev) => (prev === null ? 0 : (prev + 1) % projectsData.length));
 
   const handleButtonClick = () => {
     navigate("/contatos");
@@ -241,15 +254,15 @@ const Computacao: React.FC = () => {
                     key={startIndex + index}
                     title={project.title}
                     img={project.img}
-                    description={project.description}
                     link={project.link}
                     info={project.info}
                     members={project.members}
-                    isExpanded={expandedCard === startIndex + index}
-                    onClick={() => handleCardClick(startIndex + index)}
+                    isExpanded={expandedCard === (startIndex + index) % projectsData.length}
+                    onClick={() => handleCardClick((startIndex + index) % projectsData.length)}
+                    onSaibaMais={() => setShowPopup(true)}
                     styleChoice={selectedStyle}
-                    showLinkButton={true}
                     showTopRightImage={true}
+                    siteImage={project.siteImage}
                   />
                 ))}
             </CardContent>
@@ -278,7 +291,18 @@ const Computacao: React.FC = () => {
 
       <Slider />
 
-      <Tooltip id="tech-tooltip" place="top" />
+      {showPopup && expandedCard !== null && (
+        <Popup
+          title={projectsData[expandedCard].title}
+          img={projectsData[expandedCard].img}
+          info={projectsData[expandedCard].info}
+          members={projectsData[expandedCard].members}
+          siteImage={projectsData[expandedCard].siteImage}
+          onClose={() => setShowPopup(false)}
+          onPrev={handlePopupPrev}
+          onNext={handlePopupNext}
+        />
+      )}
     </Content>
   );
 };

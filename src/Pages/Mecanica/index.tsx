@@ -33,8 +33,9 @@ import Autocad from '../../Assets/Mecanica/autocad.svg'
 import Arduino from '../../Assets/Mecanica/arduino.svg'
 
 import CardP from "../../Components/CardP";
-import setaEsquerda from "../../Assets/esq.png"
-import setaDireita from "../../Assets/dir.png"
+import Popup from "../../Components/PopUp";
+import setaEsquerda from "../../Assets/esq.svg"
+import setaDireita from "../../Assets/dir.svg"
 
 const cardsData3 = [
   {
@@ -63,13 +64,14 @@ const cardsData3 = [
   },
 ];
 
-import { projectsData } from "./projectsData";
+import { mecanicaProjects as projectsData } from "../../data/projects";
 
 const Mecanica: React.FC = () => {
   const navigate = useNavigate();
-  const [expandedCard, setExpandedCard] = useState<number | null>(null);
+  const [expandedCard, setExpandedCard] = useState<number | null>(0);
   const [startIndex, setStartIndex] = useState(0);
   const [itemsPerPage, setItemsPerPage] = useState(6);
+  const [showPopup, setShowPopup] = useState(false);
 
   const handleCardClick = (index: number) => {
     setExpandedCard(index === expandedCard ? null : index);
@@ -77,13 +79,25 @@ const Mecanica: React.FC = () => {
 
   const handleNext = () => {
     setStartIndex((prevIndex) => (prevIndex + 1) % projectsData.length);
+    setExpandedCard((prev) =>
+      prev === null ? 0 : (prev + 1) % projectsData.length
+    );
   };
 
   const handlePrev = () => {
-      setStartIndex((prevIndex) =>
-          prevIndex === 0 ? projectsData.length - 1 : prevIndex - 1
-      );
+    setStartIndex((prevIndex) =>
+      prevIndex === 0 ? projectsData.length - 1 : prevIndex - 1
+    );
+    setExpandedCard((prev) =>
+      prev === null ? 0 : prev === 0 ? projectsData.length - 1 : prev - 1
+    );
   };
+
+  const handlePopupPrev = () =>
+    setExpandedCard((prev) => (prev === null ? 0 : (prev - 1 + projectsData.length) % projectsData.length));
+
+  const handlePopupNext = () =>
+    setExpandedCard((prev) => (prev === null ? 0 : (prev + 1) % projectsData.length));
 
   const handleButtonClick = () => {
     navigate("/contatos");
@@ -162,15 +176,15 @@ const Mecanica: React.FC = () => {
                                               key={startIndex + index}
                                               title={project.title}
                                               img={project.img}
-                                              description={project.description}
                                               link={project.link || ""}
                                               info={project.info}
                                               members={project.members}
-                                              isExpanded={expandedCard === startIndex + index}
-                                              onClick={() => handleCardClick(startIndex + index)}
+                                              isExpanded={expandedCard === (startIndex + index) % projectsData.length}
+                                              onClick={() => handleCardClick((startIndex + index) % projectsData.length)}
+                                              onSaibaMais={() => setShowPopup(true)}
                                               styleChoice={selectedStyle}
-                                              showLinkButton={false} 
                                               showTopRightImage={false}
+                                              siteImage={project.siteImage}
                                           />
                                       ))}
                               </CardContent>
@@ -191,6 +205,19 @@ const Mecanica: React.FC = () => {
         <ContactButton onClick={handleButtonClick}>Entre em Contato</ContactButton>
       </ContactSection>
       <Slider />
+
+      {showPopup && expandedCard !== null && (
+        <Popup
+          title={projectsData[expandedCard].title}
+          img={projectsData[expandedCard].img}
+          info={projectsData[expandedCard].info}
+          members={projectsData[expandedCard].members}
+          siteImage={projectsData[expandedCard].siteImage}
+          onClose={() => setShowPopup(false)}
+          onPrev={handlePopupPrev}
+          onNext={handlePopupNext}
+        />
+      )}
     </Content>
   );
 };

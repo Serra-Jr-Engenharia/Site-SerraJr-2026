@@ -1,6 +1,5 @@
-import React, { useState } from "react";
+import React from "react";
 import { Container, Image, Title, Button, Description, TopRightImage, SaibaMais } from "./style";
-import Popup from "../PopUp"; 
 import setahorizontal from "../../Assets/Computacao/SetaDiagonal.svg"
 import setasb from "../../Assets/Computacao/SetaSaibaMais.png"
 
@@ -24,68 +23,45 @@ interface CardProps {
   title: string;
   img?: string;
   description?: string;
-  link: string; 
+  link: string;
   info?: string;
   isExpanded: boolean;
   onClick: () => void;
+  onSaibaMais: () => void;
   members: MemberInfo[];
-  gradientColor?: string;      
+  gradientColor?: string;
   backgroundColor?: string;
   styleChoice?: keyof typeof styleOptions;
-  showLinkButton?: boolean;       
-  showTopRightImage?: boolean;  
+  showTopRightImage?: boolean;
+  siteImage?: string;
 }
 
-const CardP: React.FC<CardProps> = ({ title, img, description, link, info, members, isExpanded, onClick, styleChoice = "optionA", showLinkButton, showTopRightImage }) => {
-  const [showPopup, setShowPopup] = useState(false);
-
-  const handlePopupOpen = () => {
-    setShowPopup(true);
-  };
-
-  const handlePopupClose = () => {
-    setShowPopup(false);
-  };
-
-  const selectedStyle = styleOptions[styleChoice];  
+const CardP: React.FC<CardProps> = ({ title, img, description, link, info, members, isExpanded, onClick, onSaibaMais, styleChoice = "optionA", showTopRightImage, siteImage }) => {
+  const selectedStyle = styleOptions[styleChoice];
 
   return (
-    <Container isExpanded={isExpanded} onClick={onClick} gradientColor={selectedStyle.gradientColor} 
+    <Container isExpanded={isExpanded} onClick={onClick} gradientColor={selectedStyle.gradientColor}
     backgroundColor={selectedStyle.backgroundColor}>
       {img && <Image src={img} alt={title} isExpanded={isExpanded} />}
       <Title isExpanded={isExpanded}>{title}</Title>
       {isExpanded && (
         <>
           <Description isExpanded={isExpanded}>{description}</Description>
-          <Button isExpanded={isExpanded} onClick={handlePopupOpen}>
+          <Button isExpanded={isExpanded} onClick={(e) => { e.stopPropagation(); onSaibaMais(); }}>
             Saiba Mais <SaibaMais src={setasb}/>
           </Button>
-          {isExpanded && showTopRightImage && (
+          {showTopRightImage && (
             <TopRightImage
-            src={setahorizontal} 
-            alt="Abrir Link"
-            onClick={(e) => {
-              e.stopPropagation();
-              window.open(link, "_blank"); 
-            }}
-          />
+              src={setahorizontal}
+              alt="Abrir Link"
+              onClick={(e) => {
+                e.stopPropagation();
+                window.open(link, "_blank");
+              }}
+            />
           )}
-          
         </>
       )}
-      {showPopup && (
-        <Popup
-          onClose={handlePopupClose}
-          title={title}
-          img={img || ""}
-          info={info || ""}
-          members={members}
-          link={link}
-          showLinkButton={showLinkButton}
-        />
-      )}   
-
-      
     </Container>
   );
 };
