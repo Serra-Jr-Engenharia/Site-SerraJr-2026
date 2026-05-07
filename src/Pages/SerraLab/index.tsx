@@ -1,6 +1,7 @@
 import Banner from "./Components/Banner";
 import Slider from "../../Components/Slider";
 import { useNavigate } from "react-router-dom";
+import GearsBackground from '../../Pages/Home/Components/Gears/GearsBackground';
 import {
   CardSpecialContainer,
   CardSpecial,
@@ -100,6 +101,7 @@ const SerraLab: React.FC = () => {
   return (
     <Content>
       <Banner />
+      <GearsBackground />
 
       <TitleContainer>
         <Title>O QUE É O SERRA LAB ?</Title>

@@ -1,6 +1,9 @@
 import React from "react";
 
 import Historia from './Components/Historia/index'
+import BrasilJuniorSection from './Components/BrasilJunior/index'
+import Equipe from './Components/Equipe/index'
+import Conquistas from './Components/Conquistas/index'
 import Img from "../../Assets/SobreNos//SobreNos.png";
 
 import valoresIcon from "../../Assets/SobreNos/valores.png";
@@ -8,6 +11,7 @@ import visaoIcon from "../../Assets/SobreNos/visao.png";
 import missaoIcon from "../../Assets/SobreNos/missao.png";
 
 import sobreForma from '../../Assets/SobreNos/SobreForma.svg'
+import GearsBackground from '../../Pages/Home/Components/Gears/GearsBackground';
 
 
 
@@ -65,6 +69,7 @@ const Sobre: React.FC = () => {
           <BannerImg src={Img} />
           <Slogan>Sobre nós</Slogan>
         </Banner>
+        <GearsBackground />
 
         <CardsContainer>
           {DATA.map((card, index) => (
@@ -86,6 +91,15 @@ const Sobre: React.FC = () => {
 
         <Historia />
 
+        {/* ── Selo Brasil Júnior ── */}
+        <BrasilJuniorSection />
+
+        {/* ── Fotos da Equipe ── */}
+        <Equipe />
+
+        {/* ── Galeria de Conquistas / Premiações ── */}
+        <Conquistas />
+
         <Slider />
       </Content>
     </>
@@ -93,3 +107,4 @@ const Sobre: React.FC = () => {
 };
 
 export default Sobre;
+

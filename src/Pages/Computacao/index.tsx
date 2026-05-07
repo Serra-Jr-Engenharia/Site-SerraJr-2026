@@ -3,6 +3,7 @@ import { useState, useEffect } from "react";
 import Slider from "../../Components/Slider";
 import Banner from "./Components/Banner/index";
 import { useNavigate } from "react-router-dom";
+import GearsBackground from '../../Pages/Home/Components/Gears/GearsBackground';
 import {
   Title,
   TitleContainer,
@@ -39,11 +40,10 @@ import styledComponent from "../../Assets/Computacao/styledComponent.svg";
 import ReactIcon from "../../Assets/Computacao/react.svg";
 import NextjsIcon from "../../Assets/Computacao/nextjs.svg";
 import NodeJs from "../../Assets/Computacao/node-js.svg";
-import Tailwind from "../../Assets/Computacao/tailwind.svg";
+import ZodIcon from "../../Assets/Computacao/zod.svg";
+import PrismaIcon from "../../Assets/Computacao/prisma.svg";
 import setaEsquerda from "../../Assets/esq.svg";
 import setaDireita from "../../Assets/dir.svg";
-
-import { Tooltip } from "react-tooltip";
 
 import { computacaoProjects as projectsData } from "../../data/projects";
 
@@ -126,6 +126,7 @@ const Computacao: React.FC = () => {
   return (
     <Content>
       <Banner />
+      <GearsBackground />
 
       <TitleContainer>
         <Title>Carta de serviços</Title>

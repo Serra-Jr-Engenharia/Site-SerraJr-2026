@@ -6,6 +6,7 @@ import Sobre from './Pages/Sobre/index';
 import Contato from './Pages/Contato/index';
 import Header from './Components/Header/Main/index';
 import Footer from './Components/Footer/index';
+import WhatsAppButton from './Components/WhatsAppButton';
 import Computacao from './Pages/Computacao/index';
 import Mecanica from './Pages/Mecanica/index';
 import SerraLab from './Pages/SerraLab/index'
@@ -28,6 +29,7 @@ export default function App() {
             <Route path="*" element={<ErrorPage />} />
         </Routes>
         <Footer />
+        <WhatsAppButton />
       </Router> 
     </div>
   )

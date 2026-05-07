@@ -36,7 +36,7 @@ interface CardProps {
   siteImage?: string;
 }
 
-const CardP: React.FC<CardProps> = ({ title, img, description, link, info, members, isExpanded, onClick, onSaibaMais, styleChoice = "optionA", showTopRightImage, siteImage }) => {
+const CardP: React.FC<CardProps> = ({ title, img, description, link, isExpanded, onClick, onSaibaMais, styleChoice = "optionA", showTopRightImage }) => {
   const selectedStyle = styleOptions[styleChoice];
 
   return (

@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import Banner from "./Components/Banner/index";
 import Slider from "../../Components/Slider";
 import { useNavigate } from "react-router-dom";
+import GearsBackground from '../../Pages/Home/Components/Gears/GearsBackground';
 import {
   Title,
   TitleContainer,
@@ -131,6 +132,7 @@ const Mecanica: React.FC = () => {
   return (
     <Content>
       <Banner />
+      <GearsBackground />
 
         <TitleContainer>
           <Title>Carta de serviços</Title>

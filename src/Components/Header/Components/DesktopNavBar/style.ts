@@ -1,26 +1,38 @@
-import styled from "styled-components";
+import styled, { keyframes, css } from "styled-components";
 import { width } from "../../../../Services/config";
 import { Link } from "react-router-dom";
 
 interface Props {
-  activeStyle?: boolean;
+  $activeStyle?: boolean;
 }
 
+/* ── Animations ── */
+const fadeDown = keyframes`
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+`;
+
+/* ── Contact CTA button ── */
 export const ContactButton = styled(Link)`
-  background-color: white;
-  color: #000d1a !important;
-  padding: 0.2rem 1.5rem;
+  background: linear-gradient(135deg, #FF6600, #ff9651ff);
+  color: #fff !important;
+  padding: 0.45rem 1.6rem;
   border-radius: 8px;
   text-decoration: none;
-  font-weight: semibold;
-  transition: 0.3s;
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: 0.3px;
+  transition: opacity 0.25s, transform 0.25s, box-shadow 0.25s;
+  box-shadow: 0 2px 12px rgba(4, 173, 215, 0.3);
 
   &:hover {
-    opacity: 0.8;
-    background-color: #f0f0f0;
+    opacity: 0.9;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 20px rgba(4, 173, 215, 0.45);
   }
 `;
 
+/* ── Logo ── */
 export const HeaderImg = styled.img`
   width: 12rem;
   height: 11rem;
@@ -41,6 +53,8 @@ export const HeaderUl = styled.ul`
 export const HeaderText = styled.p`
   color: #fff;
   font-size: 1.4rem;
+  font-weight: 500;
+  transition: color 0.2s;
 
   @media screen and (min-width: ${width.largeDesktop}) {
     font-size: 2.3rem;
@@ -50,6 +64,7 @@ export const HeaderText = styled.p`
   }
 `;
 
+/* ── Trigger wrapper ── */
 export const SubMenuContainer = styled.div`
   display: flex;
   justify-content: center;
@@ -57,17 +72,29 @@ export const SubMenuContainer = styled.div`
   flex-direction: column;
   overflow: visible;
   cursor: pointer;
+  position: relative;
+
+  &:hover ${HeaderText} {
+    color: #04add7;
+  }
 `;
 
+/* ── Arrow ── */
 export const SubMenuImg = styled.img<Props>`
   margin-top: 10px;
-  margin-left: 2px;
-  ${({ activeStyle }) =>
-    activeStyle
-      ? `transform: rotate(-180deg);
-        transition: 0.5s;`
-      : `transform: rotate(0deg);
-        transition: 0.5s;`}
+  margin-left: 6px;
+  width: 14px;
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  filter: brightness(0) invert(1);
+
+  ${({ $activeStyle }) =>
+    $activeStyle &&
+    css`
+      transform: rotate(180deg);
+      filter: brightness(0) saturate(100%) invert(57%) sepia(93%) saturate(379%)
+        hue-rotate(159deg) brightness(97%) contrast(99%);
+    `}
+
   @media screen and (min-width: ${width.extraLargeDesktop}) {
     width: 1vw;
   }
@@ -79,53 +106,131 @@ export const SubMenuContainerFather = styled.div`
   align-items: center;
 `;
 
+/* ── Dropdown panel ── */
 export const SubMenuContainerSon = styled.div<Props>`
   position: absolute;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  background-color: rgb(4, 2, 28);
-  top: 14vh;
-  width: 20vw;
-  border-radius: 0px 0px 20px 20px;
+  top: calc(100% + 18px);
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: 220px;
+  width: max-content;
 
-  ${({ activeStyle }) =>
-    activeStyle
-      ? `opacity: 0.99;
-        visibility: visible;
-        transition: opacity 0.5s;`
-      : `opacity: 0;
-        visibility: hidden;
-        transition: opacity 0.5s;`}
+  /* Glass dark card */
+  background: rgba(4, 2, 28, 0.97);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(4, 173, 215, 0.18);
+  border-radius: 14px;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(4, 173, 215, 0.06);
+  overflow: hidden;
 
-  @media screen and (min-width: ${width.largeNotebook}) {
-    width: 10vw;
+  /* Coloured top accent line */
+  &::before {
+    content: "";
+    display: block;
+    height: 3px;
+    background: linear-gradient(to right, #04add7, #fd6300);
   }
+
+  padding: 8px 0 12px;
+  z-index: 999;
+
+  ${({ $activeStyle }) =>
+    $activeStyle
+      ? css`
+          opacity: 1;
+          visibility: visible;
+          pointer-events: auto;
+          animation: ${fadeDown} 0.25s ease forwards;
+        `
+      : css`
+          opacity: 0;
+          visibility: hidden;
+          pointer-events: none;
+          transition: opacity 0.2s, visibility 0.2s;
+        `}
 
   @media screen and (min-width: ${width.largeDesktop}) {
-    width: 15vw;
+    min-width: 260px;
   }
 `;
 
-export const SubMenuLine = styled.div`
-  width: 95%;
-  height: 0.4px;
-  background-color: #fff;
+/* ── Dropdown section label (optional grouping) ── */
+export const DropdownLabel = styled.span`
+  display: block;
+  padding: 10px 20px 4px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: rgba(4, 173, 215, 0.7);
 `;
 
+/* ── Divider ── */
+export const DropdownDivider = styled.div`
+  height: 1px;
+  background: rgba(255, 255, 255, 0.06);
+  margin: 6px 14px;
+`;
+
+/* ── Each link row ── */
 export const LinkStyle = styled.div`
   display: flex;
   align-items: center;
-  justify-content: center;
-  padding-bottom: 10px;
-  padding-top: 10px;
+  gap: 12px;
+  padding: 11px 20px;
   width: 100%;
+  box-sizing: border-box;
+  position: relative;
+  transition: background 0.2s;
+
+  /* Left accent bar on hover */
+  &::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 12%;
+    height: 76%;
+    width: 3px;
+    border-radius: 0 3px 3px 0;
+    background: linear-gradient(to bottom, #04add7, #fd6300);
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
 
   &:hover {
-    opacity: 0.7;
+    background: rgba(4, 173, 215, 0.08);
+
+    &::before {
+      opacity: 1;
+    }
+
+    a {
+      color: #04add7;
+    }
+  }
+
+  a {
+    text-decoration: none;
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 0.95rem;
+    font-weight: 500;
+    letter-spacing: 0.2px;
+    transition: color 0.2s;
+    flex: 1;
   }
 `;
 
+/* ── Optional icon slot inside each link ── */
+export const LinkIcon = styled.span`
+  font-size: 1rem;
+  line-height: 1;
+  width: 20px;
+  text-align: center;
+  flex-shrink: 0;
+  opacity: 0.8;
+`;
+
+/* ── Nav item ── */
 export const HeaderLi = styled.li`
   display: flex;
   justify-content: center;
@@ -139,6 +244,12 @@ export const HeaderLi = styled.li`
     text-decoration: none;
     color: white;
     list-style: none;
+    font-weight: 500;
+    transition: color 0.2s;
+
+    &:hover {
+      color: #04add7;
+    }
 
     @media screen and (min-width: ${width.largeDesktop}) {
       font-size: 2.3rem;
@@ -158,13 +269,27 @@ export const HeaderLi = styled.li`
 export const HeaderUlContainer = styled.div`
   display: flex;
   align-items: center;
-  justify-content: space-evenly;
+  justify-content: space-between;
   flex: 1;
-  gap: 20rem;
+  padding: 0 2rem;
+  width: 100%;
+  box-sizing: border-box;
 
   @media screen and (max-width: 1023px) {
     display: none;
   }
+
+  @media screen and (min-width: 1024px) and (max-width: 1279px) {
+    padding: 0 1rem;
+    gap: 1rem;
+  }
+`;
+
+/* ── Legacy / unused – kept so other imports don't break ── */
+export const SubMenuLine = styled.div`
+  width: 95%;
+  height: 0.4px;
+  background-color: #fff;
 `;
 
 export const HeaderTextSection = styled.div`

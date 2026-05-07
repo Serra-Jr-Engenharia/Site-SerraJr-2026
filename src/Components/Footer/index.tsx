@@ -18,6 +18,8 @@ import Linkedin from '../../Assets/Global/linkedin.svg'
 import { Link } from "react-router-dom";
 
 const Footer: React.FC = () => {
+  const currentYear = new Date().getFullYear();
+
   return (
     <FooterContainer>
       <FooterStyle>
@@ -77,7 +79,7 @@ const Footer: React.FC = () => {
           <InfoSection>
             <h4>ATENDIMENTO</h4>
             <p>SEGUNDA À SEXTA</p>
-            <p>9H ÀS 19H</p>
+            <p>9H - 19H</p>
           </InfoSection>
           <InfoSection>
             <h4>INSTITUCIONAL</h4>
@@ -89,7 +91,7 @@ const Footer: React.FC = () => {
 
       <CopyRight>
         <div>
-          <p>2024 © SERRA JR. ENGENHARIA </p>
+          <p>{currentYear} © SERRA JR. ENGENHARIA </p>
         </div>
         <div>
           <p>TODOS OS DIREITOS RESERVADOS</p>

@@ -16,7 +16,6 @@ import {
   LinkedinImg,
   ContentInner,
   Footer,
-  SitePreview,
   FullscreenOverlay,
   FullscreenImage,
   FullscreenClose,

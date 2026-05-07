@@ -2,8 +2,8 @@ import styled from "styled-components";
 import { width } from "../../../../Services/config";
 
 interface Props{
-    active?: boolean
-    type?: string
+    $active?: boolean
+    $type?: string
 }
 
 export const Line = styled.div<Props>`
@@ -12,12 +12,12 @@ export const Line = styled.div<Props>`
     width: 30px;
     margin: 3px;
 
-    ${({active, type}) => active && type === 'first-line' ?
+    ${({$active, $type}) => $active && $type === 'first-line' ?
         `transform: rotate(45deg);
         position: absolute;`
-        : active && type === 'mid-line' ?
+        : $active && $type === 'mid-line' ?
         `display: none;`
-        : active && type === 'last-line' ?
+        : $active && $type === 'last-line' ?
         `transform: rotate(-45deg);
         position: absolute;`
         :

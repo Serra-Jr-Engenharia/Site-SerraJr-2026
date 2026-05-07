@@ -11,9 +11,9 @@ const MenuButton: React.FC<MenuButtonProps> = ({status}) =>{
     console.log(status)
     return(
         <MenuButtonContainer>
-            <Line active={status} type='first-line'/>
-            <Line active={status} type='mid-line'/>
-            <Line active={status} type='last-line'/>
+            <Line $active={status} $type='first-line'/>
+            <Line $active={status} $type='mid-line'/>
+            <Line $active={status} $type='last-line'/>
         </MenuButtonContainer>
     )
 }

@@ -8,26 +8,29 @@ export const FooterContainer = styled.div`
   justify-items: center;
   p {
     color: white;
+    word-break: break-word;
   }
 
   @media (max-width: 1100px) {
-    padding: 10px 0;
+    padding: 1rem 1rem;
   }
 
-  
+  @media (max-width: 768px) {
+    padding: 0.75rem 0.75rem;
+  }
 `;
 
 export const FooterStyle = styled.div`
-  height: 17vh;
+  min-height: 17vh;
   display: flex;
   justify-content: space-between;
   align-items: center;
   color: white;
 
   @media (max-width: 1100px) {
-
-    height: 50%;
+    min-height: auto;
     flex-direction: column;
+    gap: 20px;
   }
 `;
 
@@ -36,55 +39,83 @@ export const LogosSection = styled.div`
   align-items: center;
   justify-content: center;
   gap: 5px;
+  flex-shrink: 0;
 `;
 
-export const LinkToWebsite = styled.p``;
+export const LinkToWebsite = styled.p`
+  word-break: break-word;
+`;
 
 export const InfosSection = styled.div`
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 100%;
+  gap: 20px;
+  flex-wrap: wrap;
 
   @media (max-width: 1100px) {
-    flex-wrap: wrap;
-    align-items: flex-start;
-    margin: 30px 0;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+  }
+
+  @media (max-width: 768px) {
+    gap: 10px;
   }
 `;
 
 export const InfoSection = styled.div`
-  height: 50%;
+  display: flex;
   justify-content: center;
   text-align: center;
   align-items: center;
   flex-direction: column;
   width: fit-content;
-  margin: 15px;
+  min-width: 150px;
 
   p {
-    margin: 0;
+    margin: 3px 0;
+    font-size: clamp(0.75rem, 2vw, 1rem);
+    white-space: nowrap;
+
+    @media (max-width: 768px) {
+      white-space: normal;
+    }
   }
 
   h4 {
-    margin: 10px;
+    margin: 5px 0;
+    font-size: clamp(0.875rem, 2.5vw, 1rem);
   }
 
+  @media (max-width: 1100px) {
+    width: 100%;
+    min-width: unset;
+  }
 `;
 
 export const LinhaHorizontal = styled.hr`
   width: 100%;
-  height: 1 px;
+  height: 1px;
+  margin: 20px 0;
+  border: none;
+  background-color: #ffffff33;
 
+  @media (max-width: 768px) {
+    margin: 15px 0;
+  }
 `;
 
 export const CopyRight = styled.div`
   display: flex;
   width: 100%;
   justify-content: space-between;
+  gap: 20px;
 
   p {
     font-weight: 700;
+    margin: 0;
+    font-size: clamp(0.75rem, 2vw, 1rem);
   }
 
   @media (max-width: 1100px) {

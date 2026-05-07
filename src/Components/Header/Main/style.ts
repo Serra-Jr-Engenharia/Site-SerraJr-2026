@@ -20,7 +20,7 @@ export const HeaderStyle = styled.div`
   height: 17vh;
   background-color: #000d1a;
   display: flex;
-  justify-content: flex-start;
+  justify-content: center;
   align-items: center;
   gap: 2rem;
   box-sizing: border-box;

@@ -80,7 +80,7 @@ export const Card = styled.div`
 
   }
 `;
-export const Text = styled.p`
+export const Text = styled.div`
   color: #9e9e9e;
   text-align: justify;
 `;

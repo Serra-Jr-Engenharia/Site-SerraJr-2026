@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import Banner from "./Components/Banner";
+import GearsBackground from '../../Pages/Home/Components/Gears/GearsBackground';
 
 import agenda from "../../Assets/Contact/agenda.svg";
 import email from "../../Assets/Contact/email.svg";
@@ -139,6 +140,7 @@ const Contato: React.FC = () => {
   return (
     <Content>
       <Banner />
+      <GearsBackground />
       <Container>
         <FormContainer>
           <Form onSubmit={handleSubmit}>
