@@ -35,10 +35,12 @@ interface ServiceItem {
 }
 
 const SERVICES: ServiceItem[] = [
-  { label: "Computação", to: "/computacao", icon: "💻", group: "Engenharia" },
-  { label: "Mecânica", to: "/mecanica", icon: "⚙️" },
-  { label: "Serra Lab", to: "/serraLab", icon: "🔬" },
+  { label: "Desenvolvimento de Software", to: "/desenvolvimento-de-software", icon: "💻", group: "Computação" },
+  { label: "Engenharia e Des. de Produtos", to: "/engenharia-e-desenvolvimento-de-produtos", icon: "📐", group: "Mecânica" },
+  { label: "Automação Industrial", to: "/automacao-industrial", icon: "🤖" },
+  { label: "Manufatura Mecânica", to: "/manufatura-mecanica", icon: "⚙️" },
 ];
+
 
 const DesktopNavBar: React.FC = () => {
   const [subMenu, setSubMenu] = useState(false);

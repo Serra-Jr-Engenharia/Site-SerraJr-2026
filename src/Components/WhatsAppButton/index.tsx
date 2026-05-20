@@ -3,15 +3,15 @@ import { WhatsAppButtonContainer } from "./style";
 import WhatsAppIcon from "../../Assets/Global/whatsapp.svg";
 
 const WhatsAppButton: React.FC = () => {
-  const phoneNumber = "5522999999999"; // (22) 99999-9999 formatado sem caracteres especiais
+  const phoneNumber = ""; // (22) 99999-9999 formatado sem caracteres especiais
   const message = "Olá! Gostaria de informações sobre os serviços da Serra Jr.";
-  
+
   // Link para WhatsApp Web/Mobile
   const whatsappLink = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
 
   return (
     <WhatsAppButtonContainer>
-      <a 
+      <a
         href={whatsappLink}
         target="_blank"
         rel="noopener noreferrer"

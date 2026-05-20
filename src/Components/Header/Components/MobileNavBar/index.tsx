@@ -21,13 +21,16 @@ const MobileNavBar: React.FC<MobileNavBar> = ({status, toogle}) =>{
                 <Link onClick={() => toogle(!status)} to='/SobreNos'>Sobre Nós</Link>
             </LinkContainer>
             <LinkContainer>
-                <Link onClick={() => toogle(!status)} to='/computacao'>Computação</Link>
+                <Link onClick={() => toogle(!status)} to='/desenvolvimento-de-software'>Desenvolvimento de Software</Link>
             </LinkContainer>
             <LinkContainer>
-                <Link onClick={() => toogle(!status)} to='/mecanica'>Mecânica</Link>
+                <Link onClick={() => toogle(!status)} to='/engenharia-e-desenvolvimento-de-produtos'>Engenharia e Des. de Produtos</Link>
             </LinkContainer>
             <LinkContainer>
-                <Link onClick={() => toogle(!status)} to='/serralab'>Serra Lab</Link>
+                <Link onClick={() => toogle(!status)} to='/automacao-industrial'>Automação Industrial</Link>
+            </LinkContainer>
+            <LinkContainer>
+                <Link onClick={() => toogle(!status)} to='/manufatura-mecanica'>Manufatura Mecânica</Link>
             </LinkContainer>
             <LinkContainer>
                 <Link onClick={() => toogle(!status)} to='/contatos'>Contatos</Link>
