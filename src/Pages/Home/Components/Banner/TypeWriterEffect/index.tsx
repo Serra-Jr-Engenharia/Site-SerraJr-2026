@@ -13,7 +13,7 @@ const TypeWriterEffect = () =>{
                 }}
 
                 options={{
-                    wrapperClassName: "writer",
+                    wrapperClassName: "writer-home",
                     cursorClassName: 'writer-cursor',
                     loop: true
                 }}

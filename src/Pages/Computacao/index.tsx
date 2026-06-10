@@ -108,17 +108,17 @@ const Computacao: React.FC = () => {
       <GearsBackground />
 
       <div className="flex justify-center items-center w-full">
-        <h2 className="text-4xl font-bold italic text-center text-serra-dark relative inline-block mx-auto after:content-[''] after:block after:h-1 after:bg-gradient-to-r after:from-serra-cyan after:via-serra-cyan-dark after:to-serra-dark">
+        <h2 className="text-4xl font-bold italic text-center text-serra-dark relative inline-block mx-auto after:content-[''] after:block after:h-1 after:bg-linear-to-r after:from-serra-cyan after:via-serra-cyan-dark after:to-serra-dark">
           Carta de serviços
         </h2>
       </div>
 
       <div className="relative flex flex-row justify-center items-center mb-24 gap-8 flex-wrap mt-8">
         {cardsData2.map((card, index) => (
-          <div key={index} className="w-[500px] h-[400px] bg-transparent rounded-2xl shadow-lg transition-all duration-300 cursor-pointer relative group max-md:w-[400px] max-md:h-[350px] max-[500px]:w-[330px] max-[500px]:h-[340px] hover:bg-[linear-gradient(to_right_bottom,#000d1a,#04add7)] hover:scale-[1.01]">
+          <div key={index} className="w-125 h-100 bg-transparent rounded-2xl shadow-lg transition-all duration-300 cursor-pointer relative group max-md:w-100 max-md:h-87.5 max-[500px]:w-82.5 max-[500px]:h-85 hover:bg-[linear-gradient(to_right_bottom,#000d1a,#04add7)] hover:scale-[1.01]">
             <div className="flex flex-col justify-between h-full p-8 max-md:p-4">
               <div className="flex items-start gap-5 max-md:gap-3">
-                <img src={card.img} alt={card.title} className="w-auto max-w-[85px] rounded-[5px] max-md:max-w-[60px]" />
+                <img src={card.img} alt={card.title} className="w-auto max-w-21.25 rounded-[5px] max-md:max-w-15" />
                 <div className="flex flex-col gap-3">
                   <p className="text-black text-3xl font-bold group-hover:text-white max-md:text-2xl max-[500px]:text-xl">
                     {card.title}
@@ -129,8 +129,8 @@ const Computacao: React.FC = () => {
                 </div>
               </div>
               <div className="flex gap-1 max-md:gap-0.5">
-                <img className="w-[42px] h-[42px] max-md:w-[32px] max-md:h-[32px]" src={setinhal} alt="Seta esquerda" />
-                <img className="w-[42px] h-[42px] max-md:w-[32px] max-md:h-[32px]" src={setinhar} alt="Seta direita" />
+                <img className="w-10.5 h-10.5 max-md:w-8 max-md:h-8" src={setinhal} alt="Seta esquerda" />
+                <img className="w-10.5 h-10.5 max-md:w-8 max-md:h-8" src={setinhar} alt="Seta direita" />
               </div>
             </div>
           </div>
@@ -138,41 +138,41 @@ const Computacao: React.FC = () => {
       </div>
 
       <div className="flex justify-center items-center w-full mb-8">
-        <h3 className="text-[1.8rem] font-bold italic text-center text-serra-dark relative inline-block mx-auto after:content-[''] after:block after:h-[3px] after:bg-gradient-to-r after:from-serra-cyan after:to-serra-cyan-dark">
+        <h3 className="text-[1.8rem] font-bold italic text-center text-serra-dark relative inline-block mx-auto after:content-[''] after:block after:h-0.75 after:bg-linear-to-r after:from-serra-cyan after:to-serra-cyan-dark">
           Frontend
         </h3>
       </div>
 
       <div className="flex justify-center items-center gap-6 mb-24 flex-wrap">
-        <img className="w-[70px] h-[70px]" src={HtmlIcon} alt="HTML5" data-tooltip-id="tech-tooltip" data-tooltip-content="Linguagem de marcação para estruturar páginas web" />
-        <img className="w-[70px] h-[70px]" src={CssIcon} alt="CSS3" data-tooltip-id="tech-tooltip" data-tooltip-content="Estilização e design de interfaces web" />
-        <img className="w-[70px] h-[70px]" src={JsIcon} alt="JavaScript" data-tooltip-id="tech-tooltip" data-tooltip-content="Linguagem para interatividade e lógica no navegador" />
-        <img className="w-[70px] h-[70px]" src={ReactIcon} alt="ReactJS" data-tooltip-id="tech-tooltip" data-tooltip-content="Biblioteca JavaScript para criar UIs reativas" />
-        <img className="w-[70px] h-[70px]" src={NextjsIcon} alt="NextJs" data-tooltip-id="tech-tooltip" data-tooltip-content="Framework React com SSR e otimizações automáticas" />
-        <img className="w-[70px] h-[70px]" src={TsIcon} alt="TypeScript" data-tooltip-id="tech-tooltip" data-tooltip-content="JavaScript com tipagem estática e segurança" />
-        <img className="w-[70px] h-[70px]" src={Tailwind} alt="Tailwind" data-tooltip-id="tech-tooltip" data-tooltip-content="Framework CSS utilitário para design rápido" />
-        <img className="w-[70px] h-[70px]" src={styledComponent} alt="StyledComponent" data-tooltip-id="tech-tooltip" data-tooltip-content="CSS-in-JS com componentes estilizados dinamicamente" />
+        <img className="w-17.5 h-17.5" src={HtmlIcon} alt="HTML5" data-tooltip-id="tech-tooltip" data-tooltip-content="Linguagem de marcação para estruturar páginas web" />
+        <img className="w-17.5 h-17.5" src={CssIcon} alt="CSS3" data-tooltip-id="tech-tooltip" data-tooltip-content="Estilização e design de interfaces web" />
+        <img className="w-17.5 h-17.5" src={JsIcon} alt="JavaScript" data-tooltip-id="tech-tooltip" data-tooltip-content="Linguagem para interatividade e lógica no navegador" />
+        <img className="w-17.5 h-17.5" src={ReactIcon} alt="ReactJS" data-tooltip-id="tech-tooltip" data-tooltip-content="Biblioteca JavaScript para criar UIs reativas" />
+        <img className="w-17.5 h-17.5" src={NextjsIcon} alt="NextJs" data-tooltip-id="tech-tooltip" data-tooltip-content="Framework React com SSR e otimizações automáticas" />
+        <img className="w-17.5 h-17.5" src={TsIcon} alt="TypeScript" data-tooltip-id="tech-tooltip" data-tooltip-content="JavaScript com tipagem estática e segurança" />
+        <img className="w-17.5 h-17.5" src={Tailwind} alt="Tailwind" data-tooltip-id="tech-tooltip" data-tooltip-content="Framework CSS utilitário para design rápido" />
+        <img className="w-17.5 h-17.5" src={styledComponent} alt="StyledComponent" data-tooltip-id="tech-tooltip" data-tooltip-content="CSS-in-JS com componentes estilizados dinamicamente" />
       </div>
 
       <div className="flex justify-center items-center w-full mb-8">
-        <h3 className="text-[1.8rem] font-bold italic text-center text-serra-dark relative inline-block mx-auto after:content-[''] after:block after:h-[3px] after:bg-gradient-to-r after:from-serra-cyan after:to-serra-cyan-dark">
+        <h3 className="text-[1.8rem] font-bold italic text-center text-serra-dark relative inline-block mx-auto after:content-[''] after:block after:h-0.75 after:bg-linear-to-r after:from-serra-cyan after:to-serra-cyan-dark">
           Backend
         </h3>
       </div>
 
       <div className="flex justify-center items-center gap-6 mb-24 flex-wrap">
-        <img className="w-[70px] h-[70px]" src={NodeJs} alt="NodeJS" data-tooltip-id="tech-tooltip" data-tooltip-content="Runtime JavaScript para backend e servidores" />
-        <img className="w-[70px] h-[70px]" src={TsIcon} alt="TypeScript" data-tooltip-id="tech-tooltip" data-tooltip-content="JavaScript com tipagem estática e segurança" />
-        <img className="w-[70px] h-[70px]" src={ZodIcon} alt="Zod" data-tooltip-id="tech-tooltip" data-tooltip-content="Validação de schemas em TypeScript" />
-        <img className="w-[70px] h-[70px]" src={PrismaIcon} alt="Prisma" data-tooltip-id="tech-tooltip" data-tooltip-content="ORM moderno para banco de dados" />
+        <img className="w-17.5 h-17.5" src={NodeJs} alt="NodeJS" data-tooltip-id="tech-tooltip" data-tooltip-content="Runtime JavaScript para backend e servidores" />
+        <img className="w-17.5 h-17.5" src={TsIcon} alt="TypeScript" data-tooltip-id="tech-tooltip" data-tooltip-content="JavaScript com tipagem estática e segurança" />
+        <img className="w-17.5 h-17.5" src={ZodIcon} alt="Zod" data-tooltip-id="tech-tooltip" data-tooltip-content="Validação de schemas em TypeScript" />
+        <img className="w-17.5 h-17.5" src={PrismaIcon} alt="Prisma" data-tooltip-id="tech-tooltip" data-tooltip-content="ORM moderno para banco de dados" />
       </div>
 
       <div className="flex items-center justify-center mt-5 w-full">
-        <button onClick={handlePrev} className="bg-transparent text-[#007bff] border-none text-3xl cursor-pointer relative z-10 transition-all duration-200 mx-[-50px] hover:text-[#0056b3] hover:scale-110 active:scale-90">
+        <button onClick={handlePrev} className="bg-transparent text-[#007bff] border-none text-3xl cursor-pointer relative z-10 transition-all duration-200 -mx-12.5 hover:text-[#0056b3] hover:scale-110 active:scale-90">
           <img src={setaEsquerda} alt="Anterior" />
         </button>
 
-        <div className="flex overflow-hidden w-4/5 max-w-[1200px] justify-center">
+        <div className="flex overflow-hidden w-4/5 max-w-300 justify-center">
           <div>
             <div className="flex gap-4 items-stretch flex-nowrap overflow-x-auto scrollbar-none">
               {projectsData
@@ -206,7 +206,7 @@ const Computacao: React.FC = () => {
           </div>
         </div>
 
-        <button onClick={handleNext} className="bg-transparent text-[#007bff] border-none text-3xl cursor-pointer relative z-10 transition-all duration-200 mx-[-50px] hover:text-[#0056b3] hover:scale-110 active:scale-90">
+        <button onClick={handleNext} className="bg-transparent text-[#007bff] border-none text-3xl cursor-pointer relative z-10 transition-all duration-200 -mx-12.5 hover:text-[#0056b3] hover:scale-110 active:scale-90">
           <img src={setaDireita} alt="Próximo" />
         </button>
       </div>
@@ -221,7 +221,7 @@ const Computacao: React.FC = () => {
         <p className="text-serra-dark font-bold text-2xl mb-4 max-md:text-xl max-md:text-center">
           Quer colocar seu projeto em prática?
         </p>
-        <button onClick={handleButtonClick} className="bg-gradient-to-r from-serra-cyan via-serra-cyan-dark to-serra-dark px-8 py-2 rounded-[4rem] text-white text-2xl font-bold no-underline transition-all duration-300 border-0 cursor-pointer hover:from-serra-cyan/75 hover:via-[rgba(4,160,199,0.69)] hover:to-serra-dark/89 hover:scale-105">
+        <button onClick={handleButtonClick} className="bg-linear-to-r from-serra-cyan via-serra-cyan-dark to-serra-dark px-8 py-2 rounded-[4rem] text-white text-2xl font-bold no-underline transition-all duration-300 border-0 cursor-pointer hover:from-serra-cyan/75 hover:via-[rgba(4,160,199,0.69)] hover:to-serra-dark/89 hover:scale-105">
           Entre em Contato
         </button>
       </div>

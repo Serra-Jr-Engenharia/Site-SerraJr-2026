@@ -51,6 +51,19 @@ html, body{
   }
 }
 
+.writer-home {
+  font-family: 'Poppins';
+  font-size: 36px;
+  color: #fff;
+  font-weight: 700;
+}
+
+@media (max-width: 1100px) {
+  .writer-home {
+    font-size: 28px;
+  }
+}
+
 .writer-cursor {
   font-family: 'Courier Prime';
   font-size: 22px;
