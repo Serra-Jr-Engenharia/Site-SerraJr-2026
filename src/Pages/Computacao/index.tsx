@@ -115,16 +115,24 @@ const Computacao: React.FC = () => {
 
       <div className="relative flex flex-row justify-center items-center mb-24 gap-8 flex-wrap mt-8">
         {cardsData2.map((card, index) => (
-          <div key={index} className="w-[500px] h-[400px] bg-transparent rounded-2xl shadow-lg transition-all duration-300 flex flex-col cursor-pointer relative group max-md:w-[400px] max-md:h-[350px] max-[500px]:w-[330px] max-[500px]:h-[340px] hover:bg-[linear-gradient(to_right_bottom,#000d1a,#04add7)] hover:scale-[1.01]">
-            <img src={card.img} alt={card.title} className="mt-8 p-4 max-w-[17%] rounded-[5px] max-md:max-w-[15%] max-md:mt-4" />
-            <p className="relative -top-36 ml-[7.6rem] text-black text-3xl font-bold mb-4 group-hover:text-white max-md:text-2xl max-md:-top-32 max-[500px]:text-xl max-[500px]:-top-28 max-[500px]:ml-24">
-              {card.title}
-            </p>
-            <p className="relative text-justify -top-36 left-[7.6rem] text-gray-400 text-base w-[335px] group-hover:text-white max-md:w-[250px] max-[500px]:w-[200px] max-[500px]:text-sm max-[500px]:-top-32 max-[500px]:left-24">
-              {card.description}
-            </p>
-            <img className="absolute ml-8 mt-36 w-[42px] h-[42px] max-md:w-[32px] max-md:h-[32px] max-md:ml-4 max-md:mt-28" src={setinhal} alt="Seta esquerda" />
-            <img className="absolute ml-8 mt-36 w-[42px] h-[42px] max-md:w-[32px] max-md:h-[32px] max-md:ml-4 max-md:mt-28" src={setinhar} alt="Seta direita" />
+          <div key={index} className="w-[500px] h-[400px] bg-transparent rounded-2xl shadow-lg transition-all duration-300 cursor-pointer relative group max-md:w-[400px] max-md:h-[350px] max-[500px]:w-[330px] max-[500px]:h-[340px] hover:bg-[linear-gradient(to_right_bottom,#000d1a,#04add7)] hover:scale-[1.01]">
+            <div className="flex flex-col justify-between h-full p-8 max-md:p-4">
+              <div className="flex items-start gap-5 max-md:gap-3">
+                <img src={card.img} alt={card.title} className="w-auto max-w-[85px] rounded-[5px] max-md:max-w-[60px]" />
+                <div className="flex flex-col gap-3">
+                  <p className="text-black text-3xl font-bold group-hover:text-white max-md:text-2xl max-[500px]:text-xl">
+                    {card.title}
+                  </p>
+                  <p className="text-justify text-gray-400 text-base group-hover:text-white max-[500px]:text-sm">
+                    {card.description}
+                  </p>
+                </div>
+              </div>
+              <div className="flex gap-1 max-md:gap-0.5">
+                <img className="w-[42px] h-[42px] max-md:w-[32px] max-md:h-[32px]" src={setinhal} alt="Seta esquerda" />
+                <img className="w-[42px] h-[42px] max-md:w-[32px] max-md:h-[32px]" src={setinhar} alt="Seta direita" />
+              </div>
+            </div>
           </div>
         ))}
       </div>
@@ -203,7 +211,7 @@ const Computacao: React.FC = () => {
         </button>
       </div>
 
-      <div className="flex justify-center my-[50px] gap-2">
+      <div className="flex justify-center my-12 gap-2">
         {projectsData.map((_, index) => (
           <span key={index} className={`w-2.5 h-2.5 rounded-full transition-colors duration-300 ${index === startIndex ? 'bg-[#333]' : 'bg-[#bbb]'}`} />
         ))}

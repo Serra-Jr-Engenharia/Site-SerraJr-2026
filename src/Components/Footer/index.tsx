@@ -1,29 +1,16 @@
-//styles
-import {
-  LinhaHorizontal,
-  FooterContainer,
-  FooterStyle,
-  InfosSection,
-  InfoSection,
-  LogosSection,
-  LinkToWebsite,
-  CopyRight,
-} from "./style";
-
-//icones
+import { Link } from "react-router-dom";
 import LogoSerra from "../../Assets/Global/LogoSerra.svg";
 import Instagram from "../../Assets/Global/instagram.svg";
 import Facebook from "../../Assets/Global/facebook.svg";
 import Linkedin from '../../Assets/Global/linkedin.svg'
-import { Link } from "react-router-dom";
 
 const Footer: React.FC = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <FooterContainer>
-      <FooterStyle>
-        <LogosSection>
+    <div className="flex flex-col bg-serra-dark px-14 py-4 text-white max-[1100px]:p-4 max-[768px]:p-3">
+      <div className="min-h-[17vh] flex justify-between items-center max-[1100px]:min-h-auto max-[1100px]:flex-col max-[1100px]:gap-5">
+        <div className="flex items-center justify-center gap-1 flex-shrink-0">
           <img
             src={LogoSerra}
             alt="Logo da serra junior"
@@ -67,37 +54,38 @@ const Footer: React.FC = () => {
               height={"auto"}
             />
           </Link>
-        </LogosSection>
+        </div>
 
-        <InfosSection>
-          <InfoSection>
-            <h4>CONTATO</h4>
+        <div className="flex items-center justify-center gap-5 flex-wrap max-[1100px]:flex-col max-[1100px]:gap-4 max-[1100px]:w-full max-[768px]:gap-2.5">
+          <div className="flex justify-center text-center items-center flex-col w-fit min-w-[150px] max-[1100px]:w-full max-[1100px]:min-w-0">
+            <h4 style={{ margin: "5px 0", fontSize: "clamp(0.875rem,2.5vw,1rem)" }}>CONTATO</h4>
             <Link to={"SERRAJR@IPRJ.UERJ.BR"} style={{ color: "white " }}>
-              <LinkToWebsite>SERRAJR@IPRJ.UERJ.BR</LinkToWebsite>
+              <p className="break-words">SERRAJR@IPRJ.UERJ.BR</p>
             </Link>
-          </InfoSection>
-          <InfoSection>
-            <h4>ATENDIMENTO</h4>
-            <p>SEGUNDA À SEXTA</p>
-            <p>9H - 19H</p>
-          </InfoSection>
-          <InfoSection>
-            <h4>INSTITUCIONAL</h4>
-            <p>SERRA JR ENGENHARIA</p>
-          </InfoSection>
-        </InfosSection>
-      </FooterStyle>
-      <LinhaHorizontal />
+          </div>
+          <div className="flex justify-center text-center items-center flex-col w-fit min-w-[150px] max-[1100px]:w-full max-[1100px]:min-w-0">
+            <h4 style={{ margin: "5px 0", fontSize: "clamp(0.875rem,2.5vw,1rem)" }}>ATENDIMENTO</h4>
+            <p className="my-1 whitespace-nowrap max-[768px]:whitespace-normal" style={{ fontSize: "clamp(0.75rem,2vw,1rem)" }}>SEGUNDA À SEXTA</p>
+            <p className="my-1 whitespace-nowrap max-[768px]:whitespace-normal" style={{ fontSize: "clamp(0.75rem,2vw,1rem)" }}>9H - 19H</p>
+          </div>
+          <div className="flex justify-center text-center items-center flex-col w-fit min-w-[150px] max-[1100px]:w-full max-[1100px]:min-w-0">
+            <h4 style={{ margin: "5px 0", fontSize: "clamp(0.875rem,2.5vw,1rem)" }}>INSTITUCIONAL</h4>
+            <p className="my-1 whitespace-nowrap max-[768px]:whitespace-normal" style={{ fontSize: "clamp(0.75rem,2vw,1rem)" }}>SERRA JR ENGENHARIA</p>
+          </div>
+        </div>
+      </div>
 
-      <CopyRight>
+      <hr className="w-full h-px my-5 border-none bg-white/20 max-[768px]:my-4" />
+
+      <div className="flex w-full justify-between gap-5 max-[1100px]:justify-center max-[1100px]:items-center max-[1100px]:flex-col max-[1100px]:gap-2.5 max-[1100px]:text-center">
         <div>
-          <p>{currentYear} © SERRA JR. ENGENHARIA </p>
+          <p className="font-bold" style={{ margin: 0, fontSize: "clamp(0.75rem,2vw,1rem)" }}>{currentYear} © SERRA JR. ENGENHARIA </p>
         </div>
         <div>
-          <p>TODOS OS DIREITOS RESERVADOS</p>
+          <p className="font-bold" style={{ margin: 0, fontSize: "clamp(0.75rem,2vw,1rem)" }}>TODOS OS DIREITOS RESERVADOS</p>
         </div>
-      </CopyRight>
-    </FooterContainer>
+      </div>
+    </div>
   );
 };
 

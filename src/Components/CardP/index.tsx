@@ -1,5 +1,3 @@
-import React from "react";
-import { Container, Image, Title, Button, Description, TopRightImage, SaibaMais } from "./style";
 import setahorizontal from "../../Assets/Computacao/SetaDiagonal.svg"
 import setasb from "../../Assets/Computacao/SetaSaibaMais.png"
 
@@ -40,20 +38,50 @@ const CardP: React.FC<CardProps> = ({ title, img, description, link, isExpanded,
   const selectedStyle = styleOptions[styleChoice];
 
   return (
-    <Container $isExpanded={isExpanded} onClick={onClick} $gradientColor={selectedStyle.gradientColor}
-    $backgroundColor={selectedStyle.backgroundColor}>
-      {img && <Image src={img} alt={title} $isExpanded={isExpanded} />}
-      <Title $isExpanded={isExpanded}>{title}</Title>
+    <div
+      className={`relative text-white shadow-md cursor-pointer transition-all duration-300 flex flex-col items-center overflow-hidden font-semibold
+        h-[350px] min-[2560px]:max-[3839px]:h-[490px] min-[3840px]:h-[620px]
+        ${isExpanded
+          ?           'rounded-2xl justify-center w-[230px] min-[2560px]:max-[3839px]:w-[290px] min-[3840px]:w-[400px] min-[3840px]:rounded-[30px]'
+          : 'rounded-xl justify-end w-[100px] min-[2560px]:max-[3839px]:w-[160px] min-[3840px]:w-[220px] min-[3840px]:rounded-[25px]'}`}
+      style={{ background: isExpanded ? selectedStyle.backgroundColor : selectedStyle.gradientColor }}
+      onClick={onClick}
+    >
+      {img && (
+        <img
+          src={img}
+          alt={title}
+          className={`w-auto max-w-[85%] object-contain mt-[10%] mb-4
+            h-[150px] min-[2560px]:max-[3839px]:h-[160px] min-[3840px]:h-[220px]
+            ${isExpanded ? 'block' : 'hidden'}`}
+        />
+      )}
+      <p
+        className={`uppercase text-center opacity-100 leading-[1.3] m-0 transition-[font-size,margin-top] duration-500
+          text-[1.1rem] min-[2560px]:max-[3839px]:text-[1.5rem] min-[2560px]:max-[3839px]:mt-[5%] min-[3840px]:text-[2rem] min-[3840px]:mt-[5%]`}
+        style={{
+          writingMode: isExpanded ? "horizontal-tb" : "vertical-rl",
+          paddingTop: isExpanded ? "0" : "20px",
+          transform: `rotate(${isExpanded ? "0deg" : "180deg"})`,
+        }}
+      >
+        {title}
+      </p>
       {isExpanded && (
         <>
-          <Description>{description}</Description>
-          <Button $isExpanded={isExpanded} onClick={(e) => { e.stopPropagation(); onSaibaMais(); }}>
-            Saiba Mais <SaibaMais src={setasb}/>
-          </Button>
+          <p className="text-[1rem] text-center mx-auto block w-[90%] min-[3840px]:text-[1.5rem]">{description}</p>
+          <button
+            className="mt-auto px-4 py-2.5 border-none rounded-[20px] bg-white text-black w-[70%] cursor-pointer font-bold flex justify-between items-center text-xs min-[2560px]:max-[3839px]:text-[1.3rem] min-[3840px]:text-[1.6rem]"
+            style={{ marginBottom: "15%" }}
+            onClick={(e) => { e.stopPropagation(); onSaibaMais(); }}
+          >
+            Saiba Mais <img src={setasb} className="w-[20%]" alt="" />
+          </button>
           {showTopRightImage && (
-            <TopRightImage
+            <img
               src={setahorizontal}
               alt="Abrir Link"
+              className="absolute top-2.5 right-2.5 w-8 h-8 cursor-pointer transition-transform duration-200 hover:scale-110"
               onClick={(e) => {
                 e.stopPropagation();
                 window.open(link, "_blank");
@@ -62,7 +90,7 @@ const CardP: React.FC<CardProps> = ({ title, img, description, link, isExpanded,
           )}
         </>
       )}
-    </Container>
+    </div>
   );
 };
 

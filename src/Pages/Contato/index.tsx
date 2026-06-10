@@ -8,19 +8,6 @@ import telefone from "../../Assets/Contact/telefone.svg";
 import localizacao from "../../Assets/Contact/localizacao.svg";
 import emailjs from "@emailjs/browser";
 
-import {
-  Content,
-  FormContainer,
-  InformationContainer,
-  Input,
-  Button,
-  Textarea,
-  InformationCont,
-  InformationImg,
-  InformationText,
-  Container,
-  Form,
-} from "./style";
 import Slider from "../../Components/Slider";
 import Mapa from "./Components/Map/index";
 
@@ -31,7 +18,6 @@ interface FormValues {
   message: string;
 }
 
-// valida presença de envs em dev
 function requireEnv(key: string): string {
   const val = (import.meta as any).env?.[key];
   if (!val) throw new Error(`Variável de ambiente ausente: ${key}`);
@@ -138,74 +124,91 @@ const Contato: React.FC = () => {
   };
 
   return (
-    <Content>
+    <div
+      className="text-white flex flex-col justify-center items-center"
+      style={{
+        background:
+          "linear-gradient(to right bottom, rgba(4, 173, 215, 0.1) 42%, rgba(253, 99, 0, 0.1) 70%)",
+      }}
+    >
       <Banner />
       <GearsBackground />
-      <Container>
-        <FormContainer>
-          <Form onSubmit={handleSubmit}>
-            <Input
+      <div className="flex items-center justify-between w-[60%] my-[5%] max-[1100px]:flex-col max-[1100px]:items-center max-[1100px]:justify-center max-[1100px]:mb-12">
+        <div className="flex flex-col">
+          <form
+            onSubmit={handleSubmit}
+            className="flex flex-col justify-center items-start p-5 w-[500px] max-[600px]:w-[350px] max-[450px]:w-[250px]"
+          >
+            <input
               type="text"
               name="name"
               placeholder="Nome Completo"
               value={formValues.name}
               onChange={handleChange}
+              className="w-[450px] py-2.5 my-2.5 border-b-2 border-b-gray-800 bg-transparent text-gray-800 placeholder-gray-500 text-base outline-none max-[1100px]:w-[500px] max-[600px]:w-[350px] max-[450px]:w-[250px]"
             />
             {formErrors.name && (
               <span style={{ color: "red" }}>{formErrors.name}</span>
             )}
 
-            <Input
+            <input
               type="email"
               name="email"
               placeholder="E-mail"
               value={formValues.email}
               onChange={handleChange}
+              className="w-[450px] py-2.5 my-2.5 border-b-2 border-b-gray-800 bg-transparent text-gray-800 placeholder-gray-500 text-base outline-none max-[1100px]:w-[500px] max-[600px]:w-[350px] max-[450px]:w-[250px]"
             />
             {formErrors.email && (
               <span style={{ color: "red" }}>{formErrors.email}</span>
             )}
 
-            <Input
+            <input
               type="tel"
               name="phone"
               placeholder="Telefone"
               value={formValues.phone}
               onChange={handleChange}
+              className="w-[450px] py-2.5 my-2.5 border-b-2 border-b-gray-800 bg-transparent text-gray-800 placeholder-gray-500 text-base outline-none max-[1100px]:w-[500px] max-[600px]:w-[350px] max-[450px]:w-[250px]"
             />
             {formErrors.phone && (
               <span style={{ color: "red" }}>{formErrors.phone}</span>
             )}
 
-            <Textarea
+            <textarea
               name="message"
               placeholder="Mensagem"
               rows={1}
               value={formValues.message}
               onChange={handleChange}
+              className="w-[450px] py-2.5 my-2.5 border-b-2 border-b-gray-800 bg-transparent text-gray-800 placeholder-gray-500 text-base outline-none resize-none max-[1100px]:w-[500px] max-[600px]:w-[350px] max-[450px]:w-[250px]"
             />
             {formErrors.message && (
               <span style={{ color: "red" }}>{formErrors.message}</span>
             )}
 
-            <Button type="submit" disabled={sending}>
+            <button
+              type="submit"
+              disabled={sending}
+              className="self-start max-[1100px]:self-center w-[60%] mt-2.5 p-2.5 bg-black text-white border-none rounded-lg text-base cursor-pointer transition-all duration-300 hover:bg-gradient-to-br hover:from-[rgb(7,38,70)] hover:to-serra-cyan hover:scale-[1.01]"
+            >
               {sending ? "Enviando..." : "Enviar"}
-            </Button>
-          </Form>
-        </FormContainer>
+            </button>
+          </form>
+        </div>
 
-        <InformationContainer>
+        <div className="flex justify-center items-center flex-col h-full w-[500px] gap-5 max-[600px]:w-[350px] max-[450px]:w-[250px]">
           {DATA.map((data, idx) => (
-            <InformationCont key={idx}>
-              <InformationImg src={data.image} />
-              <InformationText>{data.text}</InformationText>
-            </InformationCont>
+            <div key={idx} className="flex w-full justify-start">
+              <img src={data.image} className="w-10 mr-3" />
+              <p className="text-black m-0">{data.text}</p>
+            </div>
           ))}
-        </InformationContainer>
-      </Container>
+        </div>
+      </div>
       <Mapa />
       <Slider />
-    </Content>
+    </div>
   );
 };
 
