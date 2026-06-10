@@ -13,7 +13,7 @@ interface MobileNavBar{
 const MobileNavBar: React.FC<MobileNavBar> = ({status, toogle}) =>{
 
     return(
-        <MobileMenu activeStyle={status}>
+        <MobileMenu $activeStyle={status}>
             <LinkContainer>
                 <Link onClick={() => toogle(!status)} to='/'>Home</Link>
             </LinkContainer>

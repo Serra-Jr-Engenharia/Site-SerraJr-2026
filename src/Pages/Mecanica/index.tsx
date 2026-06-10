@@ -3,25 +3,6 @@ import Banner from "./Components/Banner/index";
 import Slider from "../../Components/Slider";
 import { useNavigate } from "react-router-dom";
 import GearsBackground from '../../Pages/Home/Components/Gears/GearsBackground';
-import {
-  Title,
-  TitleContainer,
-  CardSpecialContainer,
-  CardSpecial,
-  ContactSection,
-  ContactText,
-  ContactButton,
-  Card,
-  CardContent,
-  CarouselButton,
-  CarouselWrapper,
-  CardContainer,
-  Indicators, 
-  Indicator,
-  Content,
-  TechContainer,
-  TechIcon
-} from "./style"; // Importando os estilos
 import image43 from "../../Assets/Mecanica/image 43.png";
 import image44 from "../../Assets/Mecanica/image 44.png";
 import image45 from "../../Assets/Mecanica/image 45.png";
@@ -104,7 +85,6 @@ const Mecanica: React.FC = () => {
     navigate("/contatos");
   };
 
-
   const selectedStyle = "optionB";
 
   useEffect(() => {
@@ -130,82 +110,95 @@ const Mecanica: React.FC = () => {
   }, []);
 
   return (
-    <Content>
+    <div className="text-white flex flex-col justify-center items-center bg-[linear-gradient(to_right_bottom,rgba(4,173,215,0.1)_42%,rgba(253,99,0,0.1)_70%)]">
       <Banner />
       <GearsBackground />
 
-        <TitleContainer>
-          <Title>Carta de serviços</Title>
-        </TitleContainer>
-        
-        <CardSpecialContainer>
-          {cardsData3.map((card, index) => (
-            <CardSpecial key={index}>
-              <img src={card.img} alt={card.title} />
-              <p className="title-card">{card.title}</p>
-              <p className="description-card">{card.description}</p>
-              <img className="setinha" src={seta1} alt="Seta esquerda" />
-              <img className="setinha" src={seta2} alt="Seta direita" />
-            </CardSpecial>
-          ))}
-        </CardSpecialContainer>
+      <div className="flex justify-center items-center w-full">
+        <h2 className="text-4xl font-bold italic text-center text-serra-dark relative inline-block mx-auto after:content-[''] after:block after:h-1 after:bg-gradient-to-r after:from-serra-orange-dark after:via-serra-orange-dark after:to-serra-dark">
+          Carta de serviços
+        </h2>
+      </div>
 
-      <TechContainer>
-        <TechIcon src={Python} alt="Python" />
-        <TechIcon src={SolidWorks} alt="SolidWorks" />
-        <TechIcon src={Autocad} alt="Autocad" />
-        <TechIcon src={Arduino} alt="Arduino" />
-      </TechContainer>
+      <div className="relative flex flex-row justify-center items-center mb-24 gap-8 flex-wrap mt-8">
+        {cardsData3.map((card, index) => (
+          <div key={index} className="w-[500px] h-[400px] bg-transparent rounded-2xl shadow-lg transition-all duration-300 flex flex-col cursor-pointer relative group max-md:w-[400px] max-md:h-[350px] max-[500px]:w-[330px] max-[500px]:h-[340px] hover:bg-[linear-gradient(to_right_bottom,#bd3f01,#ffbd9d)] hover:scale-[1.01]">
+            <img src={card.img} alt={card.title} className="mt-8 p-4 max-w-[17%] rounded-[5px] max-md:max-w-[15%] max-md:mt-4" />
+            <p className="relative -top-36 ml-[7.6rem] text-black text-3xl font-bold mb-4 group-hover:text-white max-md:text-2xl max-md:-top-32 max-md:mt-8 max-[500px]:text-xl max-[500px]:-top-28 max-[500px]:ml-24">
+              {card.title}
+            </p>
+            <p className="relative text-justify -top-36 left-[7.6rem] text-gray-400 text-base w-[335px] group-hover:text-white max-md:w-[250px] max-[500px]:w-[220px] max-[500px]:text-sm max-[500px]:-top-32 max-[500px]:left-24">
+              {card.description}
+            </p>
+            <img className="absolute ml-8 mt-36 w-[42px] h-[42px] max-md:w-[32px] max-md:h-[32px] max-md:ml-4 max-md:mt-28" src={seta1} alt="Seta esquerda" />
+            <img className="absolute ml-8 mt-36 w-[42px] h-[42px] max-md:w-[32px] max-md:h-[32px] max-md:ml-4 max-md:mt-28" src={seta2} alt="Seta direita" />
+          </div>
+        ))}
+      </div>
 
+      <div className="flex justify-center items-center gap-6 mb-24 flex-wrap">
+        <img className="w-[70px] h-[70px]" src={Python} alt="Python" />
+        <img className="w-[70px] h-[70px]" src={SolidWorks} alt="SolidWorks" />
+        <img className="w-[70px] h-[70px]" src={Autocad} alt="Autocad" />
+        <img className="w-[70px] h-[70px]" src={Arduino} alt="Arduino" />
+      </div>
 
+      <div className="flex items-center justify-center mt-5 w-full">
+        <button onClick={handlePrev} className="bg-transparent text-[#007bff] border-none text-3xl cursor-pointer relative z-10 transition-all duration-200 mx-[-50px] hover:text-[#0056b3] hover:scale-110 active:scale-90">
+          <img src={setaEsquerda} alt="Anterior" />
+        </button>
 
-      <CarouselWrapper>
-                      <CarouselButton onClick={handlePrev}><img src={setaEsquerda} alt="Anterior" /></CarouselButton>
-                      
-                      <CardContainer>
-                          <Card>
-                              <CardContent>
-                              {projectsData
-                                      .slice(startIndex, startIndex + itemsPerPage)
-                                      .concat(
-                                        projectsData.slice(
-                                          0,
-                                          Math.max(0, itemsPerPage - (projectsData.length - startIndex))
-                                        )
-                                      )
-                                      .map((project, index) => (
-                                          <CardP
-                                              key={startIndex + index}
-                                              title={project.title}
-                                              img={project.img}
-                                              link={project.link || ""}
-                                              info={project.info}
-                                              members={project.members}
-                                              isExpanded={expandedCard === (startIndex + index) % projectsData.length}
-                                              onClick={() => handleCardClick((startIndex + index) % projectsData.length)}
-                                              onSaibaMais={() => setShowPopup(true)}
-                                              styleChoice={selectedStyle}
-                                              showTopRightImage={false}
-                                              siteImage={project.siteImage}
-                                          />
-                                      ))}
-                              </CardContent>
-                          </Card>
-                      </CardContainer>
-      
-                      <CarouselButton onClick={handleNext}> <img src={setaDireita} alt="Próximo" /></CarouselButton>
-                  </CarouselWrapper>
-      
-                  <Indicators>
-                      {projectsData.map((_, index) => (
-                          <Indicator key={index} active={index === startIndex} />
-                      ))}
-                  </Indicators>
+        <div className="flex overflow-hidden w-4/5 max-w-[1200px] justify-center">
+          <div>
+            <div className="flex gap-4 items-stretch flex-nowrap overflow-x-auto scrollbar-none">
+              {projectsData
+                .slice(startIndex, startIndex + itemsPerPage)
+                .concat(
+                  projectsData.slice(
+                    0,
+                    Math.max(0, itemsPerPage - (projectsData.length - startIndex))
+                  )
+                )
+                .map((project, index) => (
+                  <CardP
+                    key={startIndex + index}
+                    title={project.title}
+                    img={project.img}
+                    link={project.link || ""}
+                    info={project.info}
+                    members={project.members}
+                    isExpanded={expandedCard === (startIndex + index) % projectsData.length}
+                    onClick={() => handleCardClick((startIndex + index) % projectsData.length)}
+                    onSaibaMais={() => setShowPopup(true)}
+                    styleChoice={selectedStyle}
+                    showTopRightImage={false}
+                    siteImage={project.siteImage}
+                  />
+                ))}
+            </div>
+          </div>
+        </div>
 
-      <ContactSection>
-        <ContactText>Quer colocar seu projeto em prática?</ContactText>
-        <ContactButton onClick={handleButtonClick}>Entre em Contato</ContactButton>
-      </ContactSection>
+        <button onClick={handleNext} className="bg-transparent text-[#007bff] border-none text-3xl cursor-pointer relative z-10 transition-all duration-200 mx-[-50px] hover:text-[#0056b3] hover:scale-110 active:scale-90">
+          <img src={setaDireita} alt="Próximo" />
+        </button>
+      </div>
+
+      <div className="flex justify-center my-[50px] gap-2">
+        {projectsData.map((_, index) => (
+          <span key={index} className={`w-2.5 h-2.5 rounded-full transition-colors duration-300 ${index === startIndex ? 'bg-[#333]' : 'bg-[#bbb]'}`} />
+        ))}
+      </div>
+
+      <div className="flex flex-col justify-center items-center mb-24 text-center">
+        <p className="text-serra-dark font-bold text-2xl mb-4 max-md:text-xl max-md:text-center">
+          Quer colocar seu projeto em prática?
+        </p>
+        <button onClick={handleButtonClick} className="bg-gradient-to-r from-serra-orange-light to-serra-orange-dark px-8 py-2 rounded-[4rem] text-white text-2xl font-bold no-underline transition-all duration-300 border-0 cursor-pointer hover:from-[rgba(255,189,157,0.85)] hover:to-[rgba(189,63,1,0.85)] hover:scale-105">
+          Entre em Contato
+        </button>
+      </div>
+
       <Slider />
 
       {showPopup && expandedCard !== null && (
@@ -220,7 +213,7 @@ const Mecanica: React.FC = () => {
           onNext={handlePopupNext}
         />
       )}
-    </Content>
+    </div>
   );
 };
 

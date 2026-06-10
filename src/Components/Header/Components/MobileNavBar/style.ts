@@ -2,7 +2,7 @@ import styled  from "styled-components";
 import { width } from '../../../../Services/config'
 
 interface Props {
-    activeStyle?: boolean
+    $activeStyle?: boolean
 }
 
 export const LinkContainer = styled.div`
@@ -48,7 +48,7 @@ export const MobileMenu = styled.div<Props>`
     margin-right: 10px;
     color: #fff;
 
-    ${({activeStyle}) => activeStyle ?
+    ${({$activeStyle}) => $activeStyle ?
         `opacity: 0.9;
         visibility: visible;
         transition: opacity 0.5s;`
