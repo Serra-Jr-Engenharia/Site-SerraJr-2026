@@ -3,12 +3,8 @@ import Membros from '../../../../Assets/SobreNos/membros-1.webp'
 import Membros2 from '../../../../Assets/SobreNos//membros-2.webp'
 import Membros3 from '../../../../Assets/SobreNos//membros-3.jpeg'
 
-import {Container, TextAbout, Image, ImageWrapper, ImageCaption, Retangulo, CardContainer, Title, StyledSwiperSlide} from './style'
-
-
 import { Navigation, Pagination } from 'swiper/modules';
-
-import { Swiper } from 'swiper/react';
+import { Swiper, SwiperSlide } from 'swiper/react';
 import './swiper.css'
 
 const Historia: React.FC = () => {
@@ -37,33 +33,34 @@ const Historia: React.FC = () => {
     ]
 
     return (
-        <Container>
-            <Title>NOSSA HISTÓRIA</Title>
-            <Retangulo></Retangulo>
-            <CardContainer>
+        <div className="flex flex-col justify-center items-center w-[1000px] max-w-full my-24 relative max-[1100px]:my-12">
+            <h1 className="text-serra-dark text-4xl font-bold m-0">NOSSA HISTÓRIA</h1>
+            <hr className="m-0 w-[400px] max-w-[80%] h-[5px] bg-serra-orange border-none" />
+            <div className="w-[1000px] h-[420px] m-5 rounded-xl mb-5 bg-serra-dark max-[1100px]:w-[90%] max-[1100px]:h-auto">
                 <Swiper
                     modules={[Navigation, Pagination]}
                     slidesPerView={1}
                     navigation
                     pagination={{ clickable: true }}
+                    className="w-full h-full max-[1100px]:h-auto"
                 >
                     {content.map((item) => (
-                        <StyledSwiperSlide key={item.id}>
-                            <TextAbout>
-                                {item.texto}
-                            </TextAbout>
-                            <ImageWrapper>
-                                <Image src={item.image} alt="Membros Serra Jr." />
-                                <ImageCaption>{item.caption}</ImageCaption>
-                            </ImageWrapper>
-                        </StyledSwiperSlide>
+                        <SwiperSlide key={item.id}>
+                            <div className="flex items-center justify-center gap-5 w-full h-full max-[1100px]:flex-col-reverse max-[1100px]:px-4 max-[1100px]:pb-10 max-[1100px]:gap-4">
+                                <p className="font-semibold text-lg text-justify w-[400px] shrink-0 text-white m-0 max-[1100px]:w-full max-[1100px]:text-sm">
+                                    {item.texto}
+                                </p>
+                                <div className="flex flex-col items-center gap-2 shrink-0">
+                                    <img src={item.image} alt="Membros Serra Jr." className="rounded-xl w-[420px] h-[310px] object-cover max-[1100px]:w-full max-[1100px]:h-auto max-[1100px]:max-h-[260px]" />
+                                    <span className="text-[#a0aec0] text-[13px] font-medium tracking-[0.5px] uppercase">{item.caption}</span>
+                                </div>
+                            </div>
+                        </SwiperSlide>
                     ))}
                 </Swiper>
-            </CardContainer>
-        </Container>
-
+            </div>
+        </div>
     )
 }
-
 
 export default Historia

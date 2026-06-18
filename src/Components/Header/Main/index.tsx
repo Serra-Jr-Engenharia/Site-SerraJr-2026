@@ -7,30 +7,29 @@ import MenuButton from "../Components/MenuButton";
 
 import { Link } from "react-router-dom";
 
-import { HeaderStyle, HeaderImg, MenuButtonContainer } from "./style";
-
 const Header: React.FC = () => {
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const [toggleMenu, setToggleMenu] = useState(false);
 
   return (
-    <HeaderStyle>
+    <div className="w-full h-[17vh] bg-serra-dark flex justify-center items-center gap-8 box-border max-[1024px]:justify-start">
       <Link to="/">
-        <HeaderImg src={LogoSiteSerra} alt="Logo Serra Jr" />
+        <img className="w-48 h-44 ml-12 max-[1100px]:w-36 max-[1100px]:h-32 lg:hidden" src={LogoSiteSerra} alt="Logo Serra Jr" />
       </Link>
 
-      <MenuButtonContainer
+      <div
+        className="ml-auto mr-6"
         onClick={() => {
           setToggleMenu(!toggleMenu);
         }}
       >
         <MenuButton status={toggleMenu} />
-      </MenuButtonContainer>
+      </div>
 
       <DesktopNavBar />
 
       <MobileNavBar status={toggleMenu} toogle={setToggleMenu} />
-    </HeaderStyle>
+    </div>
   );
 };
 

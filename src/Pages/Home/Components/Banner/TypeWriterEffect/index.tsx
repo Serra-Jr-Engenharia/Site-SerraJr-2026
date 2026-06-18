@@ -1,9 +1,8 @@
 import TypewriterComponent from 'typewriter-effect';
-import { SloganTextContainer } from './style';
 
 const TypeWriterEffect = () =>{
     return(
-        <SloganTextContainer>
+        <div className="w-full">
             <TypewriterComponent 
                 onInit={(typewriter) => {
                     typewriter.typeString('Engrenando ideias, inovando o mercado.')
@@ -14,13 +13,13 @@ const TypeWriterEffect = () =>{
                 }}
 
                 options={{
-                    wrapperClassName: "writer",
+                    wrapperClassName: "writer-home",
                     cursorClassName: 'writer-cursor',
                     loop: true
                 }}
             
             />
-        </SloganTextContainer>
+        </div>
     )
 }
 
