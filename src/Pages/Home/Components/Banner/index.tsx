@@ -46,7 +46,7 @@ const Banner: React.FC = () => {
         {SLIDES.map((slide, idx) => (
           <div key={idx} className="w-full flex-shrink-0 flex items-center px-margin-mobile min-[1101px]:px-margin-desktop py-20">
             <div className="w-full max-w-[1440px] mx-auto relative z-10">
-              <div className="grid grid-cols-1 min-[1101px]:grid-cols-12 gap-6 items-center">
+              <div className="grid grid-cols-1 min-[1101px]:grid-cols-12 gap-12 items-center">
                 <div className="brutalist-card bg-white p-8 min-[1101px]:p-14 shadow-brutalist-heavy relative min-[1101px]:col-span-8">
                   <div className={`absolute -top-6 -right-6 ${slide.badgeColor} border-[6px] border-black px-6 py-3 font-black text-2xl rotate-3 z-10 shadow-brutalist-2`}>
                     {slide.badge}
