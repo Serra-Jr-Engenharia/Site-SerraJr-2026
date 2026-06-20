@@ -1,35 +1,24 @@
 import React, { useState } from "react";
-import LogoSiteSerra from "../../../Assets/Global/LogoSiteSerraJr.svg";
-
 import DesktopNavBar from "../Components/DesktopNavBar";
 import MobileNavBar from "../Components/MobileNavBar";
 import MenuButton from "../Components/MenuButton";
 
-import { Link } from "react-router-dom";
-
 const Header: React.FC = () => {
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const [toggleMenu, setToggleMenu] = useState(false);
 
   return (
-    <div className="w-full h-[17vh] bg-serra-dark flex justify-center items-center gap-8 box-border max-[1024px]:justify-start">
-      <Link to="/">
-        <img className="w-48 h-44 ml-12 max-[1100px]:w-36 max-[1100px]:h-32 lg:hidden" src={LogoSiteSerra} alt="Logo Serra Jr" />
-      </Link>
-
+    <nav className="bg-white sticky top-0 w-full z-50 border-b-[6px] border-black shadow-brutalist-2 flex justify-between items-center h-28 px-margin-mobile min-[1101px]:px-margin-desktop max-w-full mx-auto">
+      <DesktopNavBar />
       <div
-        className="ml-auto mr-6"
+        className="ml-auto"
         onClick={() => {
           setToggleMenu(!toggleMenu);
         }}
       >
         <MenuButton status={toggleMenu} />
       </div>
-
-      <DesktopNavBar />
-
       <MobileNavBar status={toggleMenu} toogle={setToggleMenu} />
-    </div>
+    </nav>
   );
 };
 
