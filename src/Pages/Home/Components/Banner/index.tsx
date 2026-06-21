@@ -60,9 +60,9 @@ const Banner: React.FC = () => {
         {SLIDES.map((slide, idx) => (
           <div
             key={idx}
-            className="w-full flex-shrink-0 flex items-center px-margin-mobile min-[1101px]:px-margin-desktop py-14"
+            className="w-full shrink-0 flex items-center px-margin-mobile min-[1101px]:px-margin-desktop py-14"
           >
-            <div className="w-full max-w-[1440px] mx-auto relative z-10">
+            <div className="w-full max-w-360 mx-auto relative z-10">
               <div className="grid grid-cols-1 min-[1101px]:grid-cols-12 gap-8 items-center">
                 <div
                   className={`brutalist-card ${slide.cardColor} p-5 min-[1101px]:p-8 shadow-brutalist-heavy relative min-[1101px]:col-span-7`}
@@ -81,7 +81,7 @@ const Banner: React.FC = () => {
                     {slide.titleParts.after}
                   </h1>
 
-                  <p className="text-lg min-[1101px]:text-xl font-bold text-black mb-6 max-w-full border-l-[8px] border-secondary-container pl-6 bg-white py-1.5">
+                  <p className="text-lg min-[1101px]:text-xl font-bold text-black mb-6 max-w-full border-l-8 border-secondary-container pl-6 bg-white py-1.5">
                     {slide.subtitle}
                   </p>
 
@@ -89,7 +89,7 @@ const Banner: React.FC = () => {
                     {slide.cards.map((card, i) => (
                       <div
                         key={i}
-                        className={`flex items-center gap-3 p-2.5 border-[4px] border-black ${slide.cardColors[i]} shadow-brutalist-1 hover:-translate-x-1 hover:-translate-y-1 hover:shadow-brutalist-2 transition-all`}
+                        className={`flex items-center gap-3 p-2.5 border-4 border-black ${slide.cardColors[i]} shadow-brutalist-1 hover:-translate-x-1 hover:-translate-y-1 hover:shadow-brutalist-2 transition-all`}
                       >
                         <span className="material-symbols-outlined text-black text-2xl">
                           {card.icon}
@@ -117,26 +117,26 @@ const Banner: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="relative min-[1101px]:col-span-5 flex items-center justify-center py-12 min-h-[520px]">
+                <div className="relative min-[1101px]:col-span-5 flex items-center justify-center py-12 min-h-130">
                   <div className="brutalist-card bg-tertiary-fixed p-2.5 shadow-brutalist-2 -rotate-12 z-30 absolute left-[-12%] top-2 w-[78%]">
                     <img
                       src={MEMBER_IMAGES[SLIDE_IMAGE_ORDERS[idx][0]]}
                       alt="Membro Serra Jr"
-                      className="w-full h-auto block border-[4px] border-black object-cover aspect-[3/4]"
+                      className="w-full h-auto block border-4 border-black object-cover aspect-3/4"
                     />
                   </div>
                   <div className="brutalist-card bg-secondary-fixed-dim p-2.5 shadow-brutalist-3 z-40 relative w-[42%]">
                     <img
                       src={MEMBER_IMAGES[SLIDE_IMAGE_ORDERS[idx][1]]}
                       alt="Membro Serra Jr"
-                      className="w-full h-auto block border-[4px] border-black object-cover aspect-[3/4]"
+                      className="w-full h-auto block border-4 border-black object-cover aspect-3/4"
                     />
                   </div>
                   <div className="brutalist-card bg-primary-fixed p-2.5 shadow-brutalist-2 rotate-12 z-30 absolute right-[-12%] bottom-2 w-[78%]">
                     <img
                       src={MEMBER_IMAGES[SLIDE_IMAGE_ORDERS[idx][2]]}
                       alt="Membro Serra Jr"
-                      className="w-full h-auto block border-[4px] border-black object-cover aspect-[3/4]"
+                      className="w-full h-auto block border-4 border-black object-cover aspect-3/4"
                     />
                   </div>
                 </div>
@@ -171,7 +171,7 @@ const Banner: React.FC = () => {
             key={i}
             onClick={() => goTo(i)}
             aria-label={`Ir para slide ${i + 1}`}
-            className={`w-3 h-3 border-[2px] border-black cursor-pointer transition-all ${i === currentSlide ? "bg-black" : "bg-white hover:bg-tertiary-fixed"}`}
+            className={`w-3 h-3 border-2 border-black cursor-pointer transition-all ${i === currentSlide ? "bg-black" : "bg-white hover:bg-tertiary-fixed"}`}
           />
         ))}
       </div>

@@ -36,7 +36,7 @@ const DesktopNavBar: React.FC = () => {
 
       <ul className="flex items-center gap-6 list-none m-0 p-0">
         <li className="flex justify-center items-center list-none">
-          <Link to="/" className="text-black font-black text-base uppercase px-2 py-1 border-b-[4px] border-black bg-tertiary-fixed no-underline transition-all">HOME</Link>
+          <Link to="/" className="text-black font-black text-base uppercase px-2 py-1 border-b-4 border-black bg-tertiary-fixed no-underline transition-all">HOME</Link>
         </li>
         <li className="flex justify-center items-center list-none">
           <Link to="/SobreNos" className="text-black font-black text-base uppercase px-2 py-1 border-[3px] border-transparent no-underline hover:bg-primary-container hover:text-white hover:border-black hover:-translate-x-1 hover:-translate-y-1 hover:shadow-brutalist-1 transition-all">SOBRE NÓS</Link>
@@ -56,7 +56,7 @@ const DesktopNavBar: React.FC = () => {
 
             <div className={`absolute top-[calc(100%+12px)] left-1/2 -translate-x-1/2 min-w-48 w-max bg-white border-[6px] border-black shadow-brutalist-3 overflow-hidden z-50 ${subMenu ? 'opacity-100 visible pointer-events-auto animate-[fade-down_0.25s_ease_forwards]' : 'opacity-0 invisible pointer-events-none transition-[opacity,visibility] duration-200'}`}>
               {SERVICES.map((svc) => (
-                <div key={svc.to} onClick={() => setSubMenu(false)} className="flex items-center gap-3 px-4 py-2.5 border-b-[2px] border-black/10 hover:bg-tertiary-fixed hover:-translate-x-1 transition-all cursor-pointer last:border-b-0">
+                <div key={svc.to} onClick={() => setSubMenu(false)} className="flex items-center gap-3 px-4 py-2.5 border-b-2 border-black/10 hover:bg-tertiary-fixed hover:-translate-x-1 transition-all cursor-pointer last:border-b-0">
                   <span className="material-symbols-outlined text-black text-lg">{svc.icon}</span>
                   <Link to={svc.to} className="text-black font-bold text-sm uppercase no-underline">{svc.label}</Link>
                 </div>

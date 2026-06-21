@@ -6,7 +6,7 @@ import Membros2024 from '../../../../Assets/SobreNos/membros-2.webp';
 const SobreNos: React.FC = () => {
     return (
         <section className="relative w-full py-20 px-margin-mobile min-[1101px]:px-margin-desktop dot-grid-bg-yellow">
-            <div className="w-full max-w-[1440px] mx-auto relative z-10">
+            <div className="w-full max-w-360 mx-auto relative z-10">
                 <div className="grid grid-cols-1 min-[1101px]:grid-cols-12 gap-8 items-start">
                     {/* Fotos P&B à esquerda */}
                     <div className="min-[1101px]:col-span-5 flex flex-col gap-6">
@@ -15,10 +15,10 @@ const SobreNos: React.FC = () => {
                                 <img
                                     src={Membros}
                                     alt="Equipe Serra Jr. Engenharia"
-                                    className="w-full h-auto block border-[4px] border-black object-cover grayscale contrast-125 aspect-[4/3]"
+                                    className="w-full h-auto block border-4 border-black object-cover grayscale contrast-125 aspect-4/3"
                                 />
                             </div>
-                            <div className="bg-primary-container text-white border-[4px] border-black px-4 py-1.5 font-black text-sm uppercase inline-block mt-3 shadow-brutalist-1 -rotate-2">
+                            <div className="bg-primary-container text-white border-4 border-black px-4 py-1.5 font-black text-sm uppercase inline-block mt-3 shadow-brutalist-1 -rotate-2">
                                 Equipe 2026
                             </div>
                         </div>
@@ -28,10 +28,10 @@ const SobreNos: React.FC = () => {
                                     <img
                                         src={Membros2023}
                                         alt="Equipe Serra Jr. 2023"
-                                        className="w-full h-auto block border-[4px] border-black object-cover aspect-square"
+                                        className="w-full h-auto block border-4 border-black object-cover aspect-square"
                                     />
                                 </div>
-                                <div className="bg-primary-fixed border-[4px] border-black px-3 py-1 font-black text-xs uppercase inline-block mt-2 shadow-brutalist-1 -rotate-2">
+                                <div className="bg-primary-fixed border-4 border-black px-3 py-1 font-black text-xs uppercase inline-block mt-2 shadow-brutalist-1 -rotate-2">
                                     Equipe 2023
                                 </div>
                             </div>
@@ -40,10 +40,10 @@ const SobreNos: React.FC = () => {
                                     <img
                                         src={Membros2024}
                                         alt="Equipe Serra Jr. 2024"
-                                        className="w-full h-auto block border-[4px] border-black object-cover aspect-square"
+                                        className="w-full h-auto block border-4 border-black object-cover aspect-square"
                                     />
                                 </div>
-                                <div className="bg-secondary-fixed-dim border-[4px] border-black px-3 py-1 font-black text-xs uppercase inline-block mt-2 shadow-brutalist-1 rotate-2">
+                                <div className="bg-secondary-fixed-dim border-4 border-black px-3 py-1 font-black text-xs uppercase inline-block mt-2 shadow-brutalist-1 rotate-2">
                                     Equipe 2024
                                 </div>
                             </div>
@@ -75,7 +75,7 @@ const SobreNos: React.FC = () => {
                         <div className="grid grid-cols-1 min-[1101px]:grid-cols-2 gap-6">
                             {/* INOVAÇÃO */}
                             <div className="brutalist-card bg-primary-container text-white p-6 shadow-brutalist-3 transform hover:-translate-y-2 hover:-translate-x-2 transition-all">
-                                <div className="bg-tertiary-fixed w-16 h-16 border-[4px] border-black shadow-brutalist-1 flex items-center justify-center mb-6">
+                                <div className="bg-tertiary-fixed w-16 h-16 border-4 border-black shadow-brutalist-1 flex items-center justify-center mb-6">
                                     <span className="material-symbols-outlined text-black text-4xl">rocket_launch</span>
                                 </div>
                                 <h3 className="text-2xl font-black mb-3 uppercase tracking-tight">INOVAÇÃO</h3>
@@ -84,7 +84,7 @@ const SobreNos: React.FC = () => {
 
                             {/* EXCELÊNCIA */}
                             <div className="brutalist-card bg-secondary-container text-white p-6 shadow-brutalist-3 transform hover:-translate-y-2 hover:-translate-x-2 transition-all">
-                                <div className="bg-tertiary-fixed w-16 h-16 border-[4px] border-black shadow-brutalist-1 flex items-center justify-center mb-6">
+                                <div className="bg-tertiary-fixed w-16 h-16 border-4 border-black shadow-brutalist-1 flex items-center justify-center mb-6">
                                     <span className="material-symbols-outlined text-black text-4xl">workspace_premium</span>
                                 </div>
                                 <h3 className="text-2xl font-black mb-3 uppercase tracking-tight">EXCELÊNCIA</h3>

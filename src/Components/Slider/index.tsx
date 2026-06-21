@@ -34,7 +34,7 @@ const Slider: FunctionComponent = () => {
           {LOGOS.map((logo, index) => (
             <div
               key={`${logo.id}-${index}`}
-              className={`brutalist-card ${logo.bgColor} px-12 py-8 flex items-center gap-4 shadow-brutalist-2 mx-3 flex-shrink-0`}
+              className={`brutalist-card ${logo.bgColor} px-12 py-8 flex items-center gap-4 shadow-brutalist-2 mx-3 shrink-0`}
             >
               <img
                 src={logo.src}
