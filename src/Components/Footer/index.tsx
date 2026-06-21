@@ -1,5 +1,4 @@
 import { Link } from "react-router-dom";
-import LogoSerra from "../../Assets/Global/LogoSerra.svg";
 import Instagram from "../../Assets/Global/instagram.svg";
 import Facebook from "../../Assets/Global/facebook.svg";
 import Linkedin from '../../Assets/Global/linkedin.svg'
@@ -8,84 +7,67 @@ const Footer: React.FC = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <div className="flex flex-col bg-serra-dark px-14 py-4 text-white max-[1100px]:p-4 max-[768px]:p-3">
-      <div className="min-h-[17vh] flex justify-between items-center max-[1100px]:min-h-auto max-[1100px]:flex-col max-[1100px]:gap-5">
-        <div className="flex items-center justify-center gap-1 shrink-0">
-          <img
-            src={LogoSerra}
-            alt="Logo da serra junior"
-            width={60}
-            height={"auto"}
-            style={{ marginRight: "20px" }}
-          />
-          <Link
-            to={"https://www.instagram.com/serrajreng/?hl=pt"}
-            target="blank"
-          >
-            <img
-              src={Instagram}
-              alt="Logo do instagram"
-              width={25}
-              height={"auto"}
-            />
-          </Link>
-
-          <Link
-            to={"https://www.facebook.com/serrajreng/?locale=pt_BR"}
-            target="blank"
-          >
-            <img
-              src={Facebook}
-              alt="Logo do Facebook"
-              width={25}
-              height={"auto"}
-            />
-          </Link>
-          <Link
-            to={
-              "https://www.linkedin.com/company/serra-jr--engenharia/?originalSubdomain=br"
-            }
-            target="blank"
-          >
-            <img
-              src={Linkedin}
-              alt="Logo do linkedin"
-              width={25}
-              height={"auto"}
-            />
-          </Link>
-        </div>
-
-        <div className="flex items-center justify-center gap-5 flex-wrap max-[1100px]:flex-col max-[1100px]:gap-4 max-[1100px]:w-full max-[768px]:gap-2.5">
-          <div className="flex justify-center text-center items-center flex-col w-fit min-w-37.5 max-[1100px]:w-full max-[1100px]:min-w-0">
-            <h4 style={{ margin: "5px 0", fontSize: "clamp(0.875rem,2.5vw,1rem)" }}>CONTATO</h4>
-            <Link to={"SERRAJR@IPRJ.UERJ.BR"} style={{ color: "white " }}>
-              <p className="wrap-break-word">SERRAJR@IPRJ.UERJ.BR</p>
+    <footer className="bg-black text-white w-full py-20 px-margin-mobile min-[1101px]:px-margin-desktop border-t-[8px] border-primary-container">
+      <div className="flex flex-col min-[1101px]:flex-row justify-between gap-12 min-[1101px]:gap-16 w-full">
+        {/* Coluna esquerda */}
+        <div className="flex flex-col gap-8">
+          <div className="text-4xl min-[1101px]:text-6xl font-black uppercase tracking-tighter text-tertiary-fixed inline-block transform -rotate-2">
+            SERRA JR.
+          </div>
+          <p className="text-lg min-[1101px]:text-2xl font-bold text-white border-l-[6px] border-secondary-container pl-6 py-2">
+            Construindo o futuro através da engenharia bruta.
+          </p>
+          <div className="flex gap-3">
+            <Link
+              to={"https://www.instagram.com/serrajreng/?hl=pt"}
+              target="blank"
+              className="bg-tertiary-fixed border-[4px] border-black p-2 shadow-brutalist-1 hover:-translate-x-1 hover:-translate-y-1 hover:shadow-brutalist-2 transition-all"
+            >
+              <img src={Instagram} alt="Logo do instagram" width={24} height={24} className="block" />
+            </Link>
+            <Link
+              to={"https://www.facebook.com/serrajreng/?locale=pt_BR"}
+              target="blank"
+              className="bg-primary-fixed border-[4px] border-black p-2 shadow-brutalist-1 hover:-translate-x-1 hover:-translate-y-1 hover:shadow-brutalist-2 transition-all"
+            >
+              <img src={Facebook} alt="Logo do Facebook" width={24} height={24} className="block" />
+            </Link>
+            <Link
+              to={"https://www.linkedin.com/company/serra-jr--engenharia/?originalSubdomain=br"}
+              target="blank"
+              className="bg-secondary-fixed-dim border-[4px] border-black p-2 shadow-brutalist-1 hover:-translate-x-1 hover:-translate-y-1 hover:shadow-brutalist-2 transition-all"
+            >
+              <img src={Linkedin} alt="Logo do linkedin" width={24} height={24} className="block" />
             </Link>
           </div>
-          <div className="flex justify-center text-center items-center flex-col w-fit min-w-37.5 max-[1100px]:w-full max-[1100px]:min-w-0">
-            <h4 style={{ margin: "5px 0", fontSize: "clamp(0.875rem,2.5vw,1rem)" }}>ATENDIMENTO</h4>
-            <p className="my-1 whitespace-nowrap max-[768px]:whitespace-normal" style={{ fontSize: "clamp(0.75rem,2vw,1rem)" }}>SEGUNDA À SEXTA</p>
-            <p className="my-1 whitespace-nowrap max-[768px]:whitespace-normal" style={{ fontSize: "clamp(0.75rem,2vw,1rem)" }}>9H - 19H</p>
+          <div className="text-sm min-[1101px]:text-lg font-bold text-gray-400 mt-auto pt-8">
+            © {currentYear} Serra Jr. Engenharia. Todos os direitos reservados.
           </div>
-          <div className="flex justify-center text-center items-center flex-col w-fit min-w-37.5 max-[1100px]:w-full max-[1100px]:min-w-0">
-            <h4 style={{ margin: "5px 0", fontSize: "clamp(0.875rem,2.5vw,1rem)" }}>INSTITUCIONAL</h4>
-            <p className="my-1 whitespace-nowrap max-[768px]:whitespace-normal" style={{ fontSize: "clamp(0.75rem,2vw,1rem)" }}>SERRA JR ENGENHARIA</p>
+        </div>
+
+        {/* Coluna direita */}
+        <div className="flex flex-col min-[1101px]:flex-row gap-12 min-[1101px]:gap-16">
+          <div className="flex flex-col gap-4">
+            <h4 className="text-tertiary-fixed font-black text-lg uppercase tracking-tight">Navegação</h4>
+            <Link to="/" className="text-xl font-black text-tertiary-fixed hover:text-black hover:bg-tertiary-fixed px-2 py-1 transition-all uppercase w-fit no-underline">Home</Link>
+            <Link to="/SobreNos" className="text-xl font-black text-white hover:text-black hover:bg-tertiary-fixed px-2 py-1 transition-all uppercase w-fit no-underline">Sobre Nós</Link>
+            <Link to="/computacao" className="text-xl font-black text-white hover:text-black hover:bg-primary-fixed px-2 py-1 transition-all uppercase w-fit no-underline">Computação</Link>
+            <Link to="/mecanica" className="text-xl font-black text-white hover:text-black hover:bg-primary-fixed px-2 py-1 transition-all uppercase w-fit no-underline">Mecânica</Link>
+            <Link to="/serraLab" className="text-xl font-black text-white hover:text-black hover:bg-primary-fixed px-2 py-1 transition-all uppercase w-fit no-underline">Serra Lab</Link>
+          </div>
+
+          <div className="flex flex-col gap-4">
+            <h4 className="text-tertiary-fixed font-black text-lg uppercase tracking-tight">Contato</h4>
+            <a href="mailto:SERRAJR@IPRJ.UERJ.BR" className="text-lg font-bold text-white hover:text-black hover:bg-secondary-fixed-dim px-2 py-1 transition-all w-fit no-underline wrap-break-word">SERRAJR@IPRJ.UERJ.BR</a>
+            <div className="flex flex-col gap-1 mt-2">
+              <h5 className="text-tertiary-fixed font-black text-base uppercase tracking-tight">Atendimento</h5>
+              <p className="text-base font-bold text-white">Segunda à Sexta</p>
+              <p className="text-base font-bold text-white">9h - 19h</p>
+            </div>
           </div>
         </div>
       </div>
-
-      <hr className="w-full h-px my-5 border-none bg-white/20 max-[768px]:my-4" />
-
-      <div className="flex w-full justify-between gap-5 max-[1100px]:justify-center max-[1100px]:items-center max-[1100px]:flex-col max-[1100px]:gap-2.5 max-[1100px]:text-center">
-        <div>
-          <p className="font-bold" style={{ margin: 0, fontSize: "clamp(0.75rem,2vw,1rem)" }}>{currentYear} © SERRA JR. ENGENHARIA </p>
-        </div>
-        <div>
-          <p className="font-bold" style={{ margin: 0, fontSize: "clamp(0.75rem,2vw,1rem)" }}>TODOS OS DIREITOS RESERVADOS</p>
-        </div>
-      </div>
-    </div>
+    </footer>
   );
 };
 
