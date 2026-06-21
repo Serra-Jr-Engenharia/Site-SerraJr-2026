@@ -30,16 +30,16 @@ const DesktopNavBar: React.FC = () => {
 
   return (
     <div className="flex items-center justify-between flex-1 w-full max-[1100px]:hidden">
-      <Link to="/" className="bg-tertiary-fixed border-[6px] border-black shadow-brutalist-1 p-2 hover:-translate-x-1 hover:-translate-y-1 hover:shadow-brutalist-2 transition-all">
-        <img className="w-40 h-auto block" src={LogoSiteSerra} alt="Logo Serra Jr" />
+      <Link to="/" className="bg-tertiary-fixed border-[6px] border-black shadow-brutalist-1 p-1.5 hover:-translate-x-1 hover:-translate-y-1 hover:shadow-brutalist-2 transition-all">
+        <img className="w-32 h-auto block" src={LogoSiteSerra} alt="Logo Serra Jr" />
       </Link>
 
-      <ul className="flex items-center gap-8 list-none m-0 p-0">
+      <ul className="flex items-center gap-6 list-none m-0 p-0">
         <li className="flex justify-center items-center list-none">
-          <Link to="/" className="text-black font-black text-lg uppercase px-2 py-1 border-b-[4px] border-black bg-tertiary-fixed no-underline transition-all">HOME</Link>
+          <Link to="/" className="text-black font-black text-base uppercase px-2 py-1 border-b-[4px] border-black bg-tertiary-fixed no-underline transition-all">HOME</Link>
         </li>
         <li className="flex justify-center items-center list-none">
-          <Link to="/SobreNos" className="text-black font-black text-lg uppercase px-2 py-1 border-[3px] border-transparent no-underline hover:bg-primary-container hover:text-white hover:border-black hover:-translate-x-1 hover:-translate-y-1 hover:shadow-brutalist-1 transition-all">SOBRE NÓS</Link>
+          <Link to="/SobreNos" className="text-black font-black text-base uppercase px-2 py-1 border-[3px] border-transparent no-underline hover:bg-primary-container hover:text-white hover:border-black hover:-translate-x-1 hover:-translate-y-1 hover:shadow-brutalist-1 transition-all">SOBRE NÓS</Link>
         </li>
         <li className="flex justify-center items-center list-none">
           <div
@@ -48,17 +48,17 @@ const DesktopNavBar: React.FC = () => {
             className="flex justify-center items-center cursor-pointer relative group"
           >
             <div className="flex justify-center items-center">
-              <p className="text-black font-black text-lg uppercase px-2 py-1 border-[3px] border-transparent group-hover:bg-primary-container group-hover:text-white group-hover:border-black group-hover:-translate-x-1 group-hover:-translate-y-1 group-hover:shadow-brutalist-1 transition-all">ÁREAS</p>
-              <span className={`material-symbols-outlined text-black text-xl transition-transform duration-300 ${subMenu ? 'rotate-180' : ''}`}>
+              <p className="text-black font-black text-base uppercase px-2 py-1 border-[3px] border-transparent group-hover:bg-primary-container group-hover:text-white group-hover:border-black group-hover:-translate-x-1 group-hover:-translate-y-1 group-hover:shadow-brutalist-1 transition-all">ÁREAS</p>
+              <span className={`material-symbols-outlined text-black text-lg transition-transform duration-300 ${subMenu ? 'rotate-180' : ''}`}>
                 expand_more
               </span>
             </div>
 
-            <div className={`absolute top-[calc(100%+12px)] left-1/2 -translate-x-1/2 min-w-56 w-max bg-white border-[6px] border-black shadow-brutalist-3 overflow-hidden z-50 ${subMenu ? 'opacity-100 visible pointer-events-auto animate-[fade-down_0.25s_ease_forwards]' : 'opacity-0 invisible pointer-events-none transition-[opacity,visibility] duration-200'}`}>
+            <div className={`absolute top-[calc(100%+12px)] left-1/2 -translate-x-1/2 min-w-48 w-max bg-white border-[6px] border-black shadow-brutalist-3 overflow-hidden z-50 ${subMenu ? 'opacity-100 visible pointer-events-auto animate-[fade-down_0.25s_ease_forwards]' : 'opacity-0 invisible pointer-events-none transition-[opacity,visibility] duration-200'}`}>
               {SERVICES.map((svc) => (
-                <div key={svc.to} onClick={() => setSubMenu(false)} className="flex items-center gap-3 px-5 py-3 border-b-[2px] border-black/10 hover:bg-tertiary-fixed hover:-translate-x-1 transition-all cursor-pointer last:border-b-0">
-                  <span className="material-symbols-outlined text-black text-xl">{svc.icon}</span>
-                  <Link to={svc.to} className="text-black font-bold text-base uppercase no-underline">{svc.label}</Link>
+                <div key={svc.to} onClick={() => setSubMenu(false)} className="flex items-center gap-3 px-4 py-2.5 border-b-[2px] border-black/10 hover:bg-tertiary-fixed hover:-translate-x-1 transition-all cursor-pointer last:border-b-0">
+                  <span className="material-symbols-outlined text-black text-lg">{svc.icon}</span>
+                  <Link to={svc.to} className="text-black font-bold text-sm uppercase no-underline">{svc.label}</Link>
                 </div>
               ))}
             </div>
@@ -66,7 +66,7 @@ const DesktopNavBar: React.FC = () => {
         </li>
       </ul>
 
-      <Link to="/contatos" className="brutalist-button bg-primary-container text-white text-lg py-3 px-8 no-underline">
+      <Link to="/contatos" className="brutalist-button bg-primary-container text-white text-base py-2 px-6 no-underline">
         FAÇA SEU PROJETO
       </Link>
     </div>

@@ -16,7 +16,7 @@ const Header: React.FC = () => {
 
   return (
     <nav
-      className={`sticky top-0 w-full z-50 border-b-[6px] border-black flex justify-between items-center h-28 px-margin-mobile min-[1101px]:px-margin-desktop max-w-full mx-auto transition-[background-color,backdrop-filter,box-shadow] duration-300 ${
+      className={`sticky top-0 w-full z-50 border-b-[6px] border-black flex justify-between items-center h-[90px] px-margin-mobile min-[1101px]:px-margin-desktop max-w-full mx-auto transition-[background-color,backdrop-filter,box-shadow] duration-300 ${
         scrolled
           ? "bg-white/85 backdrop-blur-md shadow-brutalist-1"
           : "bg-white shadow-brutalist-2"
