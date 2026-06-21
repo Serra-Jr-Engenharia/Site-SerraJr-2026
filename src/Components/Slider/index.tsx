@@ -11,27 +11,41 @@ interface LogoItem {
   id: string;
   src: string;
   alt: string;
-  width: number;
+  bgColor: string;
 }
 
 const LOGOS: LogoItem[] = [
-  { id: "inovafri", src: InovaFri, alt: "InovaFri", width: 160 },
-  { id: "riojunior", src: RioJunior, alt: "Rio Junior", width: 160 },
-  { id: "iprj", src: Iprj, alt: "IPRJ", width: 160 },
-  { id: "ligajr", src: Ligajr, alt: "Liga Jr", width: 140 },
+  { id: "inovafri", src: InovaFri, alt: "InovaFri", bgColor: "bg-tertiary-fixed" },
+  { id: "riojunior", src: RioJunior, alt: "Rio Junior", bgColor: "bg-primary-fixed" },
+  { id: "iprj", src: Iprj, alt: "IPRJ", bgColor: "bg-secondary-fixed-dim" },
+  { id: "ligajr", src: Ligajr, alt: "Liga Jr", bgColor: "bg-error-container" },
 ];
 
 const Slider: FunctionComponent = () => {
   return (
-    <div className="overflow-hidden w-full">
-      <Marquee autoFill loop={0} speed={50} gradient={false}>
-      {LOGOS.map((logo, index) => (
-        <div key={`${logo.id}-${index}`} className="mx-4 inline-flex items-center justify-center flex-shrink-0">
-          <img src={logo.src} alt={logo.alt} width={logo.width} height={"auto"} className="block object-contain" />
-        </div>
-      ))}
-      </Marquee>
-    </div>
+    <section className="relative w-full py-24 dot-grid-bg border-y-[6px] border-black overflow-hidden">
+      <div className="flex justify-center mb-16">
+        <span className="bg-secondary-container text-white border-[6px] border-black px-8 py-4 text-xl min-[1101px]:text-2xl font-black uppercase shadow-brutalist-3 rotate-1">
+          Empresas que confiam na Serra Jr
+        </span>
+      </div>
+      <div className="overflow-hidden w-full py-4">
+        <Marquee autoFill loop={0} speed={50} gradient={false}>
+          {LOGOS.map((logo, index) => (
+            <div
+              key={`${logo.id}-${index}`}
+              className={`brutalist-card ${logo.bgColor} px-12 py-8 flex items-center gap-4 shadow-brutalist-2 mx-3 flex-shrink-0`}
+            >
+              <img
+                src={logo.src}
+                alt={logo.alt}
+                className="block object-contain max-h-16 w-auto"
+              />
+            </div>
+          ))}
+        </Marquee>
+      </div>
+    </section>
   );
 };
 
