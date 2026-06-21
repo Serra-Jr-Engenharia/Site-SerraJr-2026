@@ -10,6 +10,8 @@ export interface ServiceCard {
 export interface Slide {
   badge: string;
   badgeColor: string;
+  cardColor: string;
+  cardColors: string[];
   titleParts: { before: string; highlight: string; after: string };
   subtitle: string;
   cards: ServiceCard[];
@@ -20,6 +22,8 @@ export const SLIDES: Slide[] = [
   {
     badge: "COMPUTAÇÃO",
     badgeColor: "bg-tertiary-fixed",
+    cardColor: "bg-tertiary-fixed",
+    cardColors: ["bg-secondary-fixed-dim", "bg-primary-fixed", "bg-error-container", "bg-surface-variant"],
     titleParts: {
       before: "CONSTRUINDO TECNOLOGIA QUE",
       highlight: "TRANSFORMA",
@@ -38,6 +42,8 @@ export const SLIDES: Slide[] = [
   {
     badge: "MECÂNICA",
     badgeColor: "bg-secondary-container",
+    cardColor: "bg-secondary-fixed-dim",
+    cardColors: ["bg-tertiary-fixed", "bg-primary-fixed", "bg-error-container", "bg-surface-variant"],
     titleParts: {
       before: "ENGENHARIA MECÂNICA QUE",
       highlight: "MOVE",
@@ -56,6 +62,8 @@ export const SLIDES: Slide[] = [
   {
     badge: "SERRA LAB",
     badgeColor: "bg-primary-container text-white",
+    cardColor: "bg-white",
+    cardColors: ["bg-tertiary-fixed", "bg-secondary-fixed-dim", "bg-primary-fixed", "bg-error-container"],
     titleParts: {
       before: "FABRICAÇÃO DIGITAL QUE APROXIMA IDEIAS DO",
       highlight: "MUNDO REAL",
@@ -71,11 +79,4 @@ export const SLIDES: Slide[] = [
     ],
     memberImage: membra2,
   },
-];
-
-export const CARD_COLORS = [
-  "bg-tertiary-fixed",
-  "bg-secondary-fixed-dim",
-  "bg-primary-fixed",
-  "bg-surface-variant",
 ];
