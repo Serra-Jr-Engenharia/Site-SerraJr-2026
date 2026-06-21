@@ -8,7 +8,7 @@ const Home: React.FC = () =>{
         <div className="text-white flex flex-col justify-center items-center bg-[linear-gradient(to_right_bottom,rgba(4,173,215,0.1)_42%,rgba(253,99,0,0.1)_70%)]">
             <Banner/>
             <SobreNos/>
-            <div id="portfolio" className="w-full py-20">
+            <div id="portfolio" className="w-full">
               <Slider/>
             </div>
         </div>
