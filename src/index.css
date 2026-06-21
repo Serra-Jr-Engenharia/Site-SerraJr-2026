@@ -193,6 +193,12 @@ html, body{
   background-color: #dbe1ff;
 }
 
+.dot-grid-bg-yellow {
+  background-image: radial-gradient(#000 1.5px, transparent 1.5px);
+  background-size: 32px 32px;
+  background-color: #ffe083;
+}
+
 h1, h2, h3, h4, h5, h6 {
   font-weight: 900;
   letter-spacing: -0.05em;
