@@ -68,7 +68,7 @@ const Banner: React.FC = () => {
                   className={`brutalist-card ${slide.cardColor} p-5 min-[1101px]:p-8 min-[1101px]:pr-14 shadow-brutalist-heavy relative min-[1101px]:col-span-7`}
                 >
                   <div
-                    className={`absolute -top-8 -right-16 ${slide.badgeColor} border-[6px] border-black px-4 py-1.5 font-black text-lg rotate-3 z-10 shadow-brutalist-2`}
+                    className={`absolute -top-8 -right-16 max-[1100px]:-top-4 max-[1100px]:-right-2 ${slide.badgeColor} border-[6px] border-black max-[1100px]:border-4 px-4 py-1.5 max-[1100px]:px-2 max-[1100px]:py-1 font-black text-lg max-[1100px]:text-xs rotate-3 z-10 shadow-brutalist-2`}
                   >
                     {slide.badge}
                   </div>

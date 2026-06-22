@@ -9,7 +9,7 @@ const SobreNos: React.FC = () => {
             <div className="w-full max-w-360 mx-auto relative z-10">
                 <div className="grid grid-cols-1 min-[1101px]:grid-cols-12 gap-8 items-start">
                     {/* Fotos P&B à esquerda */}
-                    <div className="min-[1101px]:col-span-5 flex flex-col gap-6">
+                    <div className="min-[1101px]:col-span-5 max-[1100px]:order-2 flex flex-col gap-6">
                         <div>
                             <div className="brutalist-card bg-white p-3 shadow-brutalist-heavy">
                                 <img
@@ -51,9 +51,9 @@ const SobreNos: React.FC = () => {
                     </div>
 
                     {/* Conteúdo à direita */}
-                    <div className="min-[1101px]:col-span-7 flex flex-col gap-8">
+                    <div className="min-[1101px]:col-span-7 max-[1100px]:order-1 flex flex-col gap-8">
                         {/* Badge rotacionado */}
-                        <div className="relative">
+                        <div className="relative max-[1100px]:text-center">
                             <div className="bg-primary-container text-white border-[6px] border-black px-6 py-3 font-black text-2xl rotate-3 inline-block shadow-brutalist-2">
                                 SOBRE A SERRA JR
                             </div>
