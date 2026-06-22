@@ -25,7 +25,7 @@ const Slider: FunctionComponent = () => {
   return (
     <section className="relative w-full py-24 dot-grid-bg border-y-[6px] border-black overflow-hidden">
       <div className="flex justify-center mb-16">
-        <span className="bg-secondary-container text-white border-[6px] border-black px-8 py-4 text-xl min-[1101px]:text-2xl font-black uppercase shadow-brutalist-3 rotate-1">
+        <span className="bg-secondary-container text-white border-[6px] max-[1100px]:border-4 border-black px-8 max-[1100px]:px-5 py-4 max-[1100px]:py-2.5 text-xl max-[1100px]:text-base min-[1101px]:text-2xl font-black uppercase shadow-brutalist-3 rotate-1">
           Empresas que confiam na Serra Jr
         </span>
       </div>
