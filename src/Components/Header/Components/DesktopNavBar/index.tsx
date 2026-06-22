@@ -30,7 +30,7 @@ const DesktopNavBar: React.FC = () => {
 
   return (
     <div className="flex items-center justify-between flex-1 w-full max-[1100px]:hidden">
-      <Link to="/" className="bg-tertiary-fixed border-[6px] border-black shadow-brutalist-1 p-1.5 hover:-translate-x-1 hover:-translate-y-1 hover:shadow-brutalist-2 transition-all">
+      <Link to="/" className="bg-primary-container border-[6px] border-black shadow-brutalist-1 p-1.5 hover:-translate-x-1 hover:-translate-y-1 hover:shadow-brutalist-2 transition-all">
         <img className="w-32 h-auto block" src={LogoSiteSerra} alt="Logo Serra Jr" />
       </Link>
 
