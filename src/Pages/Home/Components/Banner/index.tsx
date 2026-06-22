@@ -65,10 +65,10 @@ const Banner: React.FC = () => {
             <div className="w-full max-w-360 mx-auto relative z-10">
               <div className="grid grid-cols-1 min-[1101px]:grid-cols-12 gap-8 items-center">
                 <div
-                  className={`brutalist-card ${slide.cardColor} p-5 min-[1101px]:p-8 shadow-brutalist-heavy relative min-[1101px]:col-span-7`}
+                  className={`brutalist-card ${slide.cardColor} p-5 min-[1101px]:p-8 min-[1101px]:pr-14 shadow-brutalist-heavy relative min-[1101px]:col-span-7`}
                 >
                   <div
-                    className={`absolute -top-4 -right-4 ${slide.badgeColor} border-[6px] border-black px-4 py-1.5 font-black text-lg rotate-3 z-10 shadow-brutalist-2`}
+                    className={`absolute -top-8 -right-16 ${slide.badgeColor} border-[6px] border-black px-4 py-1.5 font-black text-lg rotate-3 z-10 shadow-brutalist-2`}
                   >
                     {slide.badge}
                   </div>
