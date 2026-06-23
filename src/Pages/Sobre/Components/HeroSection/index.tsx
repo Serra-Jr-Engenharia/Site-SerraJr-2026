@@ -13,9 +13,14 @@ const HeroSection: React.FC = () => {
           A Serra Jr. Engenharia
         </h1>
         <p className="text-lg min-[1101px]:text-xl font-bold text-black bg-white p-6 border-4 border-black shadow-brutalist-2 leading-relaxed">
-          Uma empresa júnior vinculada à UERJ - Instituto Politécnico do Rio de
-          Janeiro, em Nova Friburgo, com 24 anos de atuação e mais de 30
-          projetos entregues em Engenharia Mecânica e de Computação.
+          Uma{" "}
+          <span className="highlight-marker highlight-yellow" style={{ animationDelay: "0.2s" }}>empresa júnior</span>{" "}
+          vinculada à UERJ - Instituto Politécnico do Rio de Janeiro, em Nova Friburgo, com{" "}
+          <span className="highlight-marker highlight-blue" style={{ animationDelay: "0.5s" }}>24 anos de atuação</span>{" "}
+          e{" "}
+          <span className="highlight-marker highlight-orange" style={{ animationDelay: "0.8s" }}>mais de 30 projetos</span>{" "}
+          entregues em{" "}
+          <span className="highlight-marker highlight-yellow" style={{ animationDelay: "1.1s" }}>Engenharia Mecânica e de Computação</span>.
         </p>
       </div>
 

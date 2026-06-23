@@ -11,8 +11,7 @@ const MEMBER_IMAGES = Object.entries(memberModules).map(([path, url]) => {
   const filename = path.split("/").pop() ?? "";
   const rawName = filename.replace(/\.\w+$/, "");
   const name = rawName.split(/\s|\(|\[|-/)[0].trim() || "Membro";
-  const isPresident = filename.toUpperCase().includes("GABRIELLE");
-  return { src: url as string, name, isPresident };
+  return { src: url as string, name };
 });
 
 const CARD_COLORS = [
@@ -39,12 +38,17 @@ const QuemSomos: React.FC = () => {
         </div>
         <div className="min-[1101px]:col-span-7 bg-background p-8 border-6 border-black shadow-brutalist-heavy">
           <p className="text-lg min-[1101px]:text-xl font-bold text-black leading-relaxed">
-            Trabalhamos com orientação direta de professores especializados, o
-            que nos garante rigor técnico e inovação em cada projeto com um
-            custo até 3x menor que o mercado tradicional. Cada solução é
-            desenvolvida sob medida para o seu negócio, com acompanhamento
-            próximo, personalização total e comprometimento que grandes
-            consultorias raramente oferecem.
+            Trabalhamos com{" "}
+            <span className="highlight-marker highlight-blue" style={{ animationDelay: "0.2s" }}>orientação direta de professores especializados</span>, o
+            que nos garante{" "}
+            <span className="highlight-marker highlight-orange" style={{ animationDelay: "0.5s" }}>rigor técnico e inovação</span>{" "}
+            em cada projeto com um custo até{" "}
+            <span className="highlight-marker highlight-yellow" style={{ animationDelay: "0.8s" }}>3x menor</span>{" "}
+            que o mercado tradicional. Cada solução é desenvolvida{" "}
+            <span className="highlight-marker highlight-blue" style={{ animationDelay: "1.1s" }}>sob medida</span>{" "}
+            para o seu negócio, com acompanhamento próximo, personalização total e{" "}
+            <span className="highlight-marker highlight-orange" style={{ animationDelay: "1.4s" }}>comprometimento</span>{" "}
+            que grandes consultorias raramente oferecem.
           </p>
         </div>
       </div>
@@ -62,16 +66,9 @@ const QuemSomos: React.FC = () => {
                 key={index}
                 className={`shrink-0 mx-3 ${CARD_COLORS[index % CARD_COLORS.length]} ${ROTATIONS[index % ROTATIONS.length]} border-4 border-black shadow-brutalist-1 p-2 w-28 flex flex-col items-center gap-1.5 relative`}
               >
-                {member.isPresident && (
-                  <div className="absolute -top-4 -right-4 bg-tertiary-fixed border-[3px] border-black shadow-brutalist-1 w-8 h-8 flex items-center justify-center z-10">
-                    <span className="material-symbols-outlined text-black text-base" aria-label="Presidente" style={{ fontVariationSettings: "'FILL' 1" }}>
-                      crown
-                    </span>
-                  </div>
-                )}
                 <img
                   src={member.src}
-                  alt={`Membro ${member.name}${member.isPresident ? " — Presidente" : ""}`}
+                  alt={`Membro ${member.name}`}
                   className="w-full aspect-square object-cover border-2 border-black block"
                 />
                 <span className="font-black text-xs uppercase text-black text-center leading-tight tracking-tight">

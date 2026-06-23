@@ -62,12 +62,23 @@ const SobreNos: React.FC = () => {
                         {/* Card branco com texto */}
                         <div className="brutalist-card bg-white p-8 shadow-brutalist-3">
                             <p className="text-lg min-[1101px]:text-xl font-bold leading-relaxed text-black">
-                                A Serra Jr. Engenharia é uma empresa júnior vinculada à UERJ - Instituto Politécnico do Rio de Janeiro, 
-                                em Nova Friburgo, com 24 anos de atuação e mais de 30 projetos entregues em Engenharia Mecânica e de Computação. 
-                                Trabalhamos com orientação direta de professores especializados, o que nos garante rigor técnico e inovação em 
-                                cada projeto com um custo até 3x menor que o mercado tradicional. Cada solução é desenvolvida sob medida para 
-                                o seu negócio, com acompanhamento próximo, personalização total e comprometimento que grandes consultorias 
-                                raramente oferecem.
+                                A Serra Jr. Engenharia é uma{" "}
+                                <span className="highlight-marker highlight-yellow" style={{ animationDelay: "0.2s" }}>empresa júnior</span>{" "}
+                                vinculada à UERJ - Instituto Politécnico do Rio de Janeiro, em Nova Friburgo, com{" "}
+                                <span className="highlight-marker highlight-blue" style={{ animationDelay: "0.5s" }}>24 anos de atuação</span>{" "}
+                                e{" "}
+                                <span className="highlight-marker highlight-orange" style={{ animationDelay: "0.8s" }}>mais de 30 projetos</span>{" "}
+                                entregues em{" "}
+                                <span className="highlight-marker highlight-yellow" style={{ animationDelay: "1.1s" }}>Engenharia Mecânica e de Computação</span>.{" "}
+                                Trabalhamos com orientação direta de professores especializados, o que nos garante{" "}
+                                <span className="highlight-marker highlight-blue" style={{ animationDelay: "1.4s" }}>rigor técnico e inovação</span>{" "}
+                                em cada projeto com um custo até{" "}
+                                <span className="highlight-marker highlight-orange" style={{ animationDelay: "1.7s" }}>3x menor</span>{" "}
+                                que o mercado tradicional. Cada solução é desenvolvida{" "}
+                                <span className="highlight-marker highlight-yellow" style={{ animationDelay: "2s" }}>sob medida</span>{" "}
+                                para o seu negócio, com acompanhamento próximo, personalização total e{" "}
+                                <span className="highlight-marker highlight-blue" style={{ animationDelay: "2.3s" }}>comprometimento</span>{" "}
+                                que grandes consultorias raramente oferecem.
                             </p>
                         </div>
 

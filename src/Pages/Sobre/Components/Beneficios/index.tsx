@@ -4,7 +4,7 @@ interface BenefitCard {
   icon: string;
   label: string;
   title: string;
-  text: string;
+  text: React.ReactNode;
   headerColor: string;
 }
 
@@ -13,21 +13,49 @@ const CARDS: BenefitCard[] = [
     icon: "gavel",
     label: "Segurança e Compliance",
     title: "Segurança Jurídica e Compliance",
-    text: "Estar federado significa que fomos 100% auditados. Nossa empresa cumpre todas as obrigações fiscais, trabalhistas e jurídicas. Emitimos nota fiscal e operamos sob os mesmos padrões de governança do mercado corporativo.",
+    text: (
+      <>
+        Estar federado significa que fomos{" "}
+        <span className="highlight-marker highlight-yellow" style={{ animationDelay: "0.2s" }}>100% auditados</span>.{" "}
+        Nossa empresa cumpre todas as obrigações fiscais, trabalhistas e jurídicas.{" "}
+        Emitimos{" "}
+        <span className="highlight-marker highlight-blue" style={{ animationDelay: "0.5s" }}>nota fiscal</span>{" "}
+        e operamos sob os mesmos padrões de governança do mercado corporativo.
+      </>
+    ),
     headerColor: "bg-tertiary-fixed",
   },
   {
     icon: "verified",
     label: "Qualidade",
     title: "Qualidade Chancelada Por Especialistas",
-    text: "Nossos projetos de mecânica e computação não são apenas desenvolvidos por mentes jovens e inovadoras; eles contam com a orientação e validação direta de professores doutores e pesquisadores da UERJ. É a teoria mais avançada aplicada na prática da sua empresa.",
+    text: (
+      <>
+        Nossos projetos contam com a{" "}
+        <span className="highlight-marker highlight-blue" style={{ animationDelay: "0.2s" }}>orientação e validação direta</span>{" "}
+        de{" "}
+        <span className="highlight-marker highlight-yellow" style={{ animationDelay: "0.5s" }}>professores doutores e pesquisadores da UERJ</span>.{" "}
+        É a teoria mais avançada aplicada na prática da sua empresa.
+      </>
+    ),
     headerColor: "bg-primary-fixed",
   },
   {
     icon: "payments",
     label: "Investimento",
     title: "O Melhor Custo-Benefício da Indústria",
-    text: "Por sermos uma associação civil sem fins lucrativos, todo o valor investido no seu projeto é revertido na capacitação dos nossos membros e na infraestrutura da universidade. Você recebe uma solução de Engenharia 4.0 de alto nível, por uma fração do preço de uma consultoria tradicional.",
+    text: (
+      <>
+        Por sermos uma{" "}
+        <span className="highlight-marker highlight-orange" style={{ animationDelay: "0.2s" }}>associação civil sem fins lucrativos</span>,{" "}
+        todo o valor investido é revertido na capacitação dos membros e na infraestrutura da universidade.{" "}
+        Você recebe uma{" "}
+        <span className="highlight-marker highlight-yellow" style={{ animationDelay: "0.5s" }}>solução de Engenharia 4.0</span>{" "}
+        por uma{" "}
+        <span className="highlight-marker highlight-blue" style={{ animationDelay: "0.8s" }}>fração do preço</span>{" "}
+        de uma consultoria tradicional.
+      </>
+    ),
     headerColor: "bg-secondary-fixed-dim",
   },
 ];
@@ -41,9 +69,13 @@ const Beneficios: React.FC = () => {
           O Que a Nossa Federação Significa Para o Seu Projeto?
         </h2>
         <p className="text-lg min-[1101px]:text-xl font-bold text-black bg-white p-6 border-6 border-black shadow-brutalist-2 max-w-3xl leading-relaxed">
-          Para nós, a federação é a validação de que operamos com excelência.
-          Para a sua empresa, é a garantia de que você está contratando uma
-          consultoria de ponta, blindada por três grandes pilares:
+          Para nós, a federação é a{" "}
+          <span className="highlight-marker highlight-blue" style={{ animationDelay: "0.2s" }}>validação de que operamos com excelência</span>.{" "}
+          Para a sua empresa, é a{" "}
+          <span className="highlight-marker highlight-yellow" style={{ animationDelay: "0.5s" }}>garantia</span>{" "}
+          de que você está contratando uma{" "}
+          <span className="highlight-marker highlight-orange" style={{ animationDelay: "0.8s" }}>consultoria de ponta</span>,{" "}
+          blindada por três grandes pilares:
         </p>
       </div>
 
