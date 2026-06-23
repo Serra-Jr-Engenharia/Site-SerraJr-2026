@@ -4,85 +4,98 @@ import Membros2 from "../../../../Assets/SobreNos/membros-2.webp";
 import Membros3 from "../../../../Assets/SobreNos/membros-3.jpeg";
 import ImageModal from "../../../../Components/ImageModal";
 
-import { Navigation, Pagination } from "swiper/modules";
-import { Swiper, SwiperSlide } from "swiper/react";
-import "./swiper.css";
-
 interface HistoriaItem {
   id: number;
   texto: string;
   image: string;
   caption: string;
+  rotation: string;
+  bgColor: string;
+  tapeColor: string;
 }
+
+const CARDS: HistoriaItem[] = [
+  {
+    id: 1,
+    texto:
+      "A Serra Jr. Engenharia, é uma Empresa Júnior vinculada ao Instituto Politécnico da Universidade do Estado do Rio de Janeiro, localizada em Nova Friburgo. Tem como escopo a prestação de serviços como prototipagem, automação, desenho técnico industrial, projeto e manutenção de equipamentos e o desenvolvimento de websites e sistemas web.",
+    image: Membros3,
+    caption: "Time de 2026",
+    rotation: "-rotate-2",
+    bgColor: "bg-tertiary-fixed",
+    tapeColor: "bg-primary-fixed",
+  },
+  {
+    id: 2,
+    texto:
+      "Tem como membros alunos dos cursos de Engenharia Mecânica e de Computação atuando em regime de voluntariado, determinados a adquirir experiência colocando seus conhecimentos em prática, com o objetivo de trazer inovação e excelência ao mercado. Além disso, conta com o suporte e orientação dos professores doutores e técnicos da instituição.",
+    image: Membros2,
+    caption: "Time de 2024",
+    rotation: "rotate-1",
+    bgColor: "bg-primary-fixed",
+    tapeColor: "bg-secondary-fixed-dim",
+  },
+  {
+    id: 3,
+    texto:
+      "O faturamento é integralmente destinado à manutenção financeira da empresa e para o desenvolvimento técnico e intelectual de seus membros, com cursos, treinamentos ou outras oportunidades que contribuam para a capacitação profissional, além das vivências experienciadas na Universidade.",
+    image: Membros,
+    caption: "Time de 2023",
+    rotation: "-rotate-3",
+    bgColor: "bg-secondary-fixed-dim",
+    tapeColor: "bg-tertiary-fixed",
+  },
+];
 
 const Historia: React.FC = () => {
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
-  const content: HistoriaItem[] = [
-    {
-      id: 1,
-      texto:
-        "A Serra Jr. Engenharia, é uma Empresa Júnior vinculada ao Instituto Politécnico da Universidade do Estado do Rio de Janeiro, localizada em Nova Friburgo. Tem como escopo a prestação de serviços como prototipagem, automação, desenho técnico industrial, projeto e manutenção de equipamentos e o desenvolvimento de websites e sistemas web.",
-      image: Membros3,
-      caption: "Time de 2026",
-    },
-    {
-      id: 2,
-      texto:
-        "Tem como membros alunos dos cursos de Engenharia Mecânica e de Computação atuando em regime de voluntariado, determinados a adquirir experiência colocando seus conhecimentos em prática, com o objetivo de trazer inovação e excelência ao mercado. Além disso, conta com o suporte e orientação dos professores doutores e técnicos da instituição.",
-      image: Membros2,
-      caption: "Time de 2024",
-    },
-    {
-      id: 3,
-      texto:
-        "O faturamento é integralmente destinado à manutenção financeira da empresa e para o desenvolvimento técnico e intelectual de seus membros, com cursos, treinamentos ou outras oportunidades que contribuam para a capacitação profissional, além das vivências experienciadas na Universidade.",
-      image: Membros,
-      caption: "Time de 2023",
-    },
-  ];
 
   return (
-    <section aria-label="Nossa história" className="w-full max-w-7xl mx-auto px-margin-mobile min-[1101px]:px-margin-desktop my-20 min-[1101px]:my-24 flex flex-col items-center">
-      <h2 className="bg-tertiary-fixed text-black font-black text-base min-[1101px]:text-xl uppercase tracking-wider py-2 px-5 border-4 border-black shadow-brutalist-2 rotate-1 mb-10">
-        Nossa História
-      </h2>
+    <section
+      aria-label="Nossa história"
+      className="w-full graph-paper-bg graph-paper-fade py-20 min-[1101px]:py-24"
+    >
+      <div className="max-w-7xl mx-auto px-margin-mobile min-[1101px]:px-margin-desktop">
+        <h2 className="bg-tertiary-fixed text-black font-black text-base min-[1101px]:text-xl uppercase tracking-wider py-2 px-5 border-4 border-black shadow-brutalist-2 rotate-1 mb-10 min-[1101px]:mb-12 inline-block">
+          Nossa História
+        </h2>
 
-      <div className="w-full bg-black border-[6px] border-black shadow-brutalist-heavy">
-        <Swiper
-          modules={[Navigation, Pagination]}
-          slidesPerView={1}
-          navigation
-          pagination={{ clickable: true }}
-          aria-label="Carrossel com a história da Serra Jr."
-          className="w-full"
-        >
-          {content.map((item) => (
-            <SwiperSlide key={item.id}>
-              <div className="flex items-center justify-center gap-8 w-full p-8 min-[1101px]:p-12 max-[1100px]:flex-col-reverse max-[1100px]:gap-6">
-                <p className="text-lg min-[1101px]:text-xl font-bold text-justify w-[420px] shrink-0 text-white max-[1100px]:w-full leading-relaxed">
-                  {item.texto}
-                </p>
-                <div className="flex flex-col items-center gap-3 shrink-0">
-                  <button
-                    type="button"
-                    onClick={() => setSelectedImage(item.image)}
-                    aria-label={`Ampliar foto — ${item.caption}`}
-                    className="p-0 m-0 border-0 bg-transparent cursor-pointer"
-                  >
-                    <img
-                      src={item.image}
-                      alt={`Equipe da Serra Jr. — ${item.caption}`}
-                      className="w-[420px] h-[310px] object-cover border-4 border-black max-[1100px]:w-full max-[1100px]:h-auto max-[1100px]:max-h-[260px] cursor-pointer hover:opacity-90 transition-opacity"
-                    />
-                  </button>
-                  <span className="bg-secondary-fixed-dim text-black font-black text-xs uppercase tracking-widest px-3 py-1 border-2 border-black">
-                    {item.caption}
-                  </span>
-                </div>
+        <div className="grid grid-cols-1 min-[1101px]:grid-cols-3 gap-10 min-[1101px]:gap-8">
+          {CARDS.map((item) => (
+            <div
+              key={item.id}
+              className={`relative ${item.bgColor} border-[6px] border-black shadow-brutalist-3 ${item.rotation} hover:rotate-0 hover:-translate-y-2 hover:shadow-brutalist-heavy transition-all p-5`}
+            >
+              <div
+                className={`washi-tape ${item.tapeColor}`}
+                aria-hidden="true"
+              />
+
+              <button
+                type="button"
+                onClick={() => setSelectedImage(item.image)}
+                aria-label={`Ampliar foto — ${item.caption}`}
+                className="p-0 m-0 border-0 bg-transparent cursor-pointer block w-full mb-4"
+              >
+                <img
+                  src={item.image}
+                  alt={`Equipe da Serra Jr. — ${item.caption}`}
+                  className="w-full aspect-4/3 object-cover border-4 border-black block hover:opacity-90 transition-opacity"
+                />
+              </button>
+
+              <p className="text-sm min-[1101px]:text-base font-bold text-black leading-relaxed text-justify">
+                {item.texto}
+              </p>
+
+              <div className="mt-4 bg-white border-2 border-black px-3 py-1.5 inline-block -rotate-1 shadow-brutalist-1">
+                <span className="font-black text-xs uppercase tracking-widest text-black">
+                  {item.caption}
+                </span>
               </div>
-            </SwiperSlide>
+            </div>
           ))}
-        </Swiper>
+        </div>
       </div>
 
       <ImageModal

@@ -205,6 +205,42 @@ html, body{
   background-color: #004ac6;
 }
 
+.graph-paper-bg {
+  background-color: #fcf9f8;
+  background-image:
+    linear-gradient(#e5e2e1 1px, transparent 1px),
+    linear-gradient(90deg, #e5e2e1 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.washi-tape {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-3deg);
+  width: 80px;
+  height: 26px;
+  border: 2px solid rgba(0, 0, 0, 0.12);
+  opacity: 0.9;
+  z-index: 10;
+}
+.washi-tape::before,
+.washi-tape::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 10px;
+  background: rgba(0, 0, 0, 0.04);
+}
+.washi-tape::before { left: 0; }
+.washi-tape::after { right: 0; }
+
+.graph-paper-fade {
+  mask-image: radial-gradient(ellipse 85% 75% at center, black 50%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 75% at center, black 50%, transparent 100%);
+}
+
 h1, h2, h3, h4, h5, h6 {
   font-weight: 900;
   letter-spacing: -0.05em;
