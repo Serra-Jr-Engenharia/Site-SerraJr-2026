@@ -24,17 +24,10 @@ const Header: React.FC = () => {
       }`}
     >
       <DesktopNavBar />
-      <button
-        className="ml-auto bg-transparent border-0 p-0 cursor-pointer max-[1100px]:block hidden"
-        onClick={() => {
-          setToggleMenu(!toggleMenu);
-        }}
-        aria-label={toggleMenu ? "Fechar menu" : "Abrir menu"}
-        aria-expanded={toggleMenu}
-        aria-controls="mobile-nav"
-      >
-        <MenuButton status={toggleMenu} />
-      </button>
+      <MenuButton
+        status={toggleMenu}
+        onClick={() => setToggleMenu(!toggleMenu)}
+      />
       <MobileNavBar status={toggleMenu} toogle={setToggleMenu} />
     </nav>
   );
