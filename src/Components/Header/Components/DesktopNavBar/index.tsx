@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from "react";
 import LogoSiteSerra from "../../../../Assets/Global/LogoSiteSerraJr.svg";
-import { Link } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 
 interface ServiceItem {
   label: string;
@@ -36,10 +36,10 @@ const DesktopNavBar: React.FC = () => {
 
       <ul className="flex items-center gap-6 list-none m-0 p-0">
         <li className="flex justify-center items-center list-none">
-          <Link to="/" className="text-black font-black text-base uppercase px-2 py-1 border-b-4 border-black bg-tertiary-fixed no-underline transition-all">HOME</Link>
+          <NavLink to="/" className={({ isActive }) => `text-black font-black text-base uppercase px-2 py-1 border-b-4 border-black no-underline transition-all ${isActive ? 'bg-tertiary-fixed' : 'border-transparent hover:bg-primary-container hover:text-white hover:border-black hover:-translate-x-1 hover:-translate-y-1 hover:shadow-brutalist-1'}`}>HOME</NavLink>
         </li>
         <li className="flex justify-center items-center list-none">
-          <Link to="/SobreNos" className="text-black font-black text-base uppercase px-2 py-1 border-[3px] border-transparent no-underline hover:bg-primary-container hover:text-white hover:border-black hover:-translate-x-1 hover:-translate-y-1 hover:shadow-brutalist-1 transition-all">SOBRE NÓS</Link>
+          <NavLink to="/SobreNos" className={({ isActive }) => `text-black font-black text-base uppercase px-2 py-1 no-underline transition-all ${isActive ? 'bg-tertiary-fixed border-b-4 border-black' : 'border-[3px] border-transparent hover:bg-primary-container hover:text-white hover:border-black hover:-translate-x-1 hover:-translate-y-1 hover:shadow-brutalist-1'}`}>SOBRE NÓS</NavLink>
         </li>
         <li className="flex justify-center items-center list-none">
           <div
