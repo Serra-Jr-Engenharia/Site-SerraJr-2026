@@ -1,7 +1,3 @@
-import gabiPresidente from "../../../../Assets/membros/gabi-presidente.png";
-import membro1 from "../../../../Assets/membros/membro1.png";
-import membra2 from "../../../../Assets/membros/membra2.png";
-
 export interface ServiceCard {
   icon: string;
   label: string;
@@ -15,7 +11,6 @@ export interface Slide {
   titleParts: { before: string; highlight: string; after: string };
   subtitle: string;
   cards: ServiceCard[];
-  memberImage: string;
 }
 
 export const SLIDES: Slide[] = [
@@ -37,7 +32,6 @@ export const SLIDES: Slide[] = [
       { icon: "smartphone", label: "Aplicativos Mobile" },
       { icon: "memory", label: "Desenvolvimento de Hardware" },
     ],
-    memberImage: gabiPresidente,
   },
   {
     badge: "MECÂNICA",
@@ -57,7 +51,6 @@ export const SLIDES: Slide[] = [
       { icon: "architecture", label: "Desenho Técnico e Industrial" },
       { icon: "view_in_ar", label: "Prototipagem 3D" },
     ],
-    memberImage: membro1,
   },
   {
     badge: "SERRA LAB",
@@ -77,6 +70,5 @@ export const SLIDES: Slide[] = [
       { icon: "electrical_services", label: "Eletrônica e Soldagem" },
       { icon: "smart_toy", label: "Automação e Robótica" },
     ],
-    memberImage: membra2,
   },
 ];

@@ -1,17 +1,27 @@
-import React, { useState, useEffect, useRef, useCallback } from "react";
+import React, { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import { Link } from "react-router-dom";
 import { SLIDES } from "./slidesData";
-import gabiPresidente from "../../../../Assets/membros/gabi-presidente.png";
-import membro1 from "../../../../Assets/membros/membro1.png";
-import membra2 from "../../../../Assets/membros/membra2.png";
 
-const MEMBER_IMAGES = [gabiPresidente, membro1, membra2];
+const memberModules = import.meta.glob("../../../../Assets/membros/*.png", {
+  eager: true,
+  query: "?url",
+  import: "default",
+});
+const MEMBER_IMAGES = Object.values(memberModules) as string[];
 
-const SLIDE_IMAGE_ORDERS: number[][] = [
-  [0, 1, 2],
-  [1, 2, 0],
-  [2, 0, 1],
-];
+function randomOrders(count: number): number[][] {
+  const pick3 = () => {
+    const pool = Array.from({ length: count }, (_, i) => i);
+    const result: number[] = [];
+    for (let i = 0; i < 3; i++) {
+      const idx = Math.floor(Math.random() * pool.length);
+      result.push(pool[idx]);
+      pool.splice(idx, 1);
+    }
+    return result;
+  };
+  return SLIDES.map(() => pick3());
+}
 
 const AUTOPLAY_MS = 5000;
 
@@ -20,6 +30,7 @@ const Banner: React.FC = () => {
   const [isPaused, setIsPaused] = useState(false);
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const slideCount = SLIDES.length;
+  const slideImageOrders = useMemo(() => randomOrders(MEMBER_IMAGES.length), []);
 
   const next = useCallback(
     () => setCurrentSlide((prev) => (prev + 1) % slideCount),
@@ -120,21 +131,21 @@ const Banner: React.FC = () => {
                 <div className="relative min-[1101px]:col-span-5 flex items-center justify-center py-12 min-h-130">
                   <div className="brutalist-card bg-tertiary-fixed p-2.5 shadow-brutalist-2 -rotate-12 z-30 absolute left-[-12%] top-2 w-[78%]">
                     <img
-                      src={MEMBER_IMAGES[SLIDE_IMAGE_ORDERS[idx][0]]}
+                      src={MEMBER_IMAGES[slideImageOrders[idx][0]]}
                       alt="Membro Serra Jr"
                       className="w-full h-auto block border-4 border-black object-cover aspect-3/4"
                     />
                   </div>
                   <div className="brutalist-card bg-secondary-fixed-dim p-2.5 shadow-brutalist-3 z-40 relative w-[42%]">
                     <img
-                      src={MEMBER_IMAGES[SLIDE_IMAGE_ORDERS[idx][1]]}
+                      src={MEMBER_IMAGES[slideImageOrders[idx][1]]}
                       alt="Membro Serra Jr"
                       className="w-full h-auto block border-4 border-black object-cover aspect-3/4"
                     />
                   </div>
                   <div className="brutalist-card bg-primary-fixed p-2.5 shadow-brutalist-2 rotate-12 z-30 absolute right-[-12%] bottom-2 w-[78%]">
                     <img
-                      src={MEMBER_IMAGES[SLIDE_IMAGE_ORDERS[idx][2]]}
+                      src={MEMBER_IMAGES[slideImageOrders[idx][2]]}
                       alt="Membro Serra Jr"
                       className="w-full h-auto block border-4 border-black object-cover aspect-3/4"
                     />
