@@ -7,7 +7,6 @@ import MEJSection from "./Components/MEJSection";
 import Beneficios from "./Components/Beneficios";
 import Cultura from "./Components/Cultura";
 import Equipe from "./Components/Equipe";
-import Slider from "../../Components/Slider";
 
 const Sobre: React.FC = () => {
   return (
@@ -19,7 +18,6 @@ const Sobre: React.FC = () => {
       <Beneficios />
       <Cultura />
       <Equipe />
-      <Slider />
     </div>
   );
 };
