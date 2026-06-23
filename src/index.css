@@ -215,6 +215,10 @@ h1, h2, h3, h4, h5, h6 {
   outline-offset: 4px;
 }
 
+.rfm-marquee-container {
+  overflow-y: hidden !important;
+}
+
 .skip-link {
   position: absolute;
   left: -9999px;
