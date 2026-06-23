@@ -42,10 +42,10 @@ const Historia: React.FC = () => {
   ];
 
   return (
-    <section className="w-full max-w-7xl mx-auto px-margin-mobile min-[1101px]:px-margin-desktop my-20 min-[1101px]:my-24 flex flex-col items-center">
-      <div className="bg-tertiary-fixed text-black font-black text-base min-[1101px]:text-xl uppercase tracking-wider py-2 px-5 border-4 border-black shadow-brutalist-2 rotate-1 mb-10">
+    <section aria-label="Nossa história" className="w-full max-w-7xl mx-auto px-margin-mobile min-[1101px]:px-margin-desktop my-20 min-[1101px]:my-24 flex flex-col items-center">
+      <h2 className="bg-tertiary-fixed text-black font-black text-base min-[1101px]:text-xl uppercase tracking-wider py-2 px-5 border-4 border-black shadow-brutalist-2 rotate-1 mb-10">
         Nossa História
-      </div>
+      </h2>
 
       <div className="w-full bg-black border-[6px] border-black shadow-brutalist-heavy">
         <Swiper
@@ -53,6 +53,7 @@ const Historia: React.FC = () => {
           slidesPerView={1}
           navigation
           pagination={{ clickable: true }}
+          aria-label="Carrossel com a história da Serra Jr."
           className="w-full"
         >
           {content.map((item) => (
@@ -62,12 +63,18 @@ const Historia: React.FC = () => {
                   {item.texto}
                 </p>
                 <div className="flex flex-col items-center gap-3 shrink-0">
-                  <img
-                    src={item.image}
-                    alt="Membros Serra Jr."
+                  <button
+                    type="button"
                     onClick={() => setSelectedImage(item.image)}
-                    className="w-[420px] h-[310px] object-cover border-4 border-black max-[1100px]:w-full max-[1100px]:h-auto max-[1100px]:max-h-[260px] cursor-pointer hover:opacity-90 transition-opacity"
-                  />
+                    aria-label={`Ampliar foto — ${item.caption}`}
+                    className="p-0 m-0 border-0 bg-transparent cursor-pointer"
+                  >
+                    <img
+                      src={item.image}
+                      alt={`Equipe da Serra Jr. — ${item.caption}`}
+                      className="w-[420px] h-[310px] object-cover border-4 border-black max-[1100px]:w-full max-[1100px]:h-auto max-[1100px]:max-h-[260px] cursor-pointer hover:opacity-90 transition-opacity"
+                    />
+                  </button>
                   <span className="bg-secondary-fixed-dim text-black font-black text-xs uppercase tracking-widest px-3 py-1 border-2 border-black">
                     {item.caption}
                   </span>
@@ -80,7 +87,7 @@ const Historia: React.FC = () => {
 
       <ImageModal
         src={selectedImage ?? ""}
-        alt="Membros Serra Jr."
+        alt="Foto ampliada da equipe Serra Jr."
         isOpen={selectedImage !== null}
         onClose={() => setSelectedImage(null)}
       />

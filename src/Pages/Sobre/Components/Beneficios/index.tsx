@@ -34,7 +34,7 @@ const CARDS: BenefitCard[] = [
 
 const Beneficios: React.FC = () => {
   return (
-    <section className="w-full dot-grid-bg border-y-[6px] border-black py-20 min-[1101px]:py-24">
+    <section aria-label="Benefícios da federação" className="w-full dot-grid-bg border-y-[6px] border-black py-20 min-[1101px]:py-24">
       <div className="max-w-7xl mx-auto px-margin-mobile min-[1101px]:px-margin-desktop">
       <div className="mb-12 min-[1101px]:mb-16">
         <h2 className="text-[28px] min-[1101px]:text-[40px] font-black uppercase text-black mb-6 max-w-4xl tracking-tighter leading-[0.95]">
@@ -56,7 +56,7 @@ const Beneficios: React.FC = () => {
             <div
               className={`${card.headerColor} p-4 border-b-[6px] border-black flex items-center gap-2`}
             >
-              <span className="material-symbols-outlined text-black text-2xl">
+              <span className="material-symbols-outlined text-black text-2xl" aria-hidden="true">
                 {card.icon}
               </span>
               <h4 className="font-black text-sm uppercase tracking-wider text-black">

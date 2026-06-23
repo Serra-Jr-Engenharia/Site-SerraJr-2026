@@ -40,31 +40,31 @@ const CARDS: CultureCard[] = [
     body: (
       <ul className="text-base font-medium text-black space-y-2">
         <li className="flex items-center gap-2">
-          <span className="material-symbols-outlined text-primary text-xl">
+          <span className="material-symbols-outlined text-primary text-xl" aria-hidden="true">
             bolt
           </span>
           Dedicação por excelência
         </li>
         <li className="flex items-center gap-2">
-          <span className="material-symbols-outlined text-primary text-xl">
+          <span className="material-symbols-outlined text-primary text-xl" aria-hidden="true">
             bolt
           </span>
           Gestão segura
         </li>
         <li className="flex items-center gap-2">
-          <span className="material-symbols-outlined text-primary text-xl">
+          <span className="material-symbols-outlined text-primary text-xl" aria-hidden="true">
             bolt
           </span>
           Impactar nossa era
         </li>
         <li className="flex items-center gap-2">
-          <span className="material-symbols-outlined text-primary text-xl">
+          <span className="material-symbols-outlined text-primary text-xl" aria-hidden="true">
             bolt
           </span>
           Evolução constante
         </li>
         <li className="flex items-center gap-2">
-          <span className="material-symbols-outlined text-primary text-xl">
+          <span className="material-symbols-outlined text-primary text-xl" aria-hidden="true">
             bolt
           </span>
           Responsabilidade com os clientes
@@ -76,7 +76,7 @@ const CARDS: CultureCard[] = [
 
 const Cultura: React.FC = () => {
   return (
-    <section className="w-full bg-black border-t-[8px] border-primary-container border-b-[8px] border-primary-container py-20 min-[1101px]:py-24">
+    <section aria-label="Nossa cultura: missão, visão e valores" className="w-full bg-black border-t-[8px] border-primary-container border-b-[8px] border-primary-container py-20 min-[1101px]:py-24">
       <div className="max-w-7xl mx-auto px-margin-mobile min-[1101px]:px-margin-desktop">
         <h2 className="text-[32px] min-[1101px]:text-[56px] font-black uppercase mb-12 min-[1101px]:mb-16 text-center text-primary-fixed tracking-tighter">
           Nossa Cultura
@@ -92,7 +92,7 @@ const Cultura: React.FC = () => {
               <div
                 className={`absolute -top-6 -left-6 ${card.badgeColor} border-4 border-black shadow-brutalist-2 z-10 flex items-center justify-center w-16 h-16`}
               >
-                <span className="material-symbols-outlined text-black text-3xl">
+                <span className="material-symbols-outlined text-black text-3xl" aria-hidden="true">
                   {card.icon}
                 </span>
               </div>

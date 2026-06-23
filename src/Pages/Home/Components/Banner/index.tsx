@@ -42,8 +42,13 @@ const Banner: React.FC = () => {
   );
   const goTo = useCallback((i: number) => setCurrentSlide(i), []);
 
+  const prefersReducedMotion = useRef(
+    typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+  );
+
   useEffect(() => {
-    if (isPaused) {
+    if (isPaused || prefersReducedMotion.current) {
       if (intervalRef.current) clearInterval(intervalRef.current);
       return;
     }
@@ -60,6 +65,8 @@ const Banner: React.FC = () => {
 
   return (
     <section
+      aria-label="Apresentação dos serviços"
+      aria-roledescription="carrossel"
       className="relative w-full min-h-[90vh] border-b-[6px] border-black overflow-hidden dot-grid-bg flex items-center"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
@@ -67,6 +74,7 @@ const Banner: React.FC = () => {
       <div
         className="flex transition-transform duration-500 ease-in-out w-full relative z-10"
         style={{ transform: `translateX(-${currentSlide * 100}%)` }}
+        aria-live="polite"
       >
         {SLIDES.map((slide, idx) => (
           <div
@@ -102,7 +110,7 @@ const Banner: React.FC = () => {
                         key={i}
                         className={`flex items-center gap-3 p-2.5 border-4 border-black ${slide.cardColors[i]} shadow-brutalist-1 hover:-translate-x-1 hover:-translate-y-1 hover:shadow-brutalist-2 transition-all`}
                       >
-                        <span className="material-symbols-outlined text-black text-2xl">
+                        <span className="material-symbols-outlined text-black text-2xl" aria-hidden="true">
                           {card.icon}
                         </span>
                         <span className="font-bold text-sm min-[1101px]:text-base uppercase tracking-tight text-black">
@@ -132,21 +140,21 @@ const Banner: React.FC = () => {
                   <div className="brutalist-card bg-tertiary-fixed p-2.5 shadow-brutalist-2 -rotate-12 z-30 absolute left-[-12%] top-2 w-[78%]">
                     <img
                       src={MEMBER_IMAGES[slideImageOrders[idx][0]]}
-                      alt="Membro Serra Jr"
+                      alt={`Membro da Serra Jr. Engenharia — área de ${slide.badge.toLowerCase()}`}
                       className="w-full h-auto block border-4 border-black object-cover aspect-3/4"
                     />
                   </div>
                   <div className="brutalist-card bg-secondary-fixed-dim p-2.5 shadow-brutalist-3 z-40 relative w-[42%]">
                     <img
                       src={MEMBER_IMAGES[slideImageOrders[idx][1]]}
-                      alt="Membro Serra Jr"
+                      alt={`Membro da Serra Jr. Engenharia — área de ${slide.badge.toLowerCase()}`}
                       className="w-full h-auto block border-4 border-black object-cover aspect-3/4"
                     />
                   </div>
                   <div className="brutalist-card bg-primary-fixed p-2.5 shadow-brutalist-2 rotate-12 z-30 absolute right-[-12%] bottom-2 w-[78%]">
                     <img
                       src={MEMBER_IMAGES[slideImageOrders[idx][2]]}
-                      alt="Membro Serra Jr"
+                      alt={`Membro da Serra Jr. Engenharia — área de ${slide.badge.toLowerCase()}`}
                       className="w-full h-auto block border-4 border-black object-cover aspect-3/4"
                     />
                   </div>
@@ -162,7 +170,7 @@ const Banner: React.FC = () => {
         aria-label="Slide anterior"
         className="absolute left-4 top-1/2 -translate-y-1/2 brutalist-button bg-white p-1.5 shadow-brutalist-1 z-20 flex items-center justify-center"
       >
-        <span className="material-symbols-outlined text-xl text-black">
+        <span className="material-symbols-outlined text-xl text-black" aria-hidden="true">
           chevron_left
         </span>
       </button>
@@ -171,7 +179,7 @@ const Banner: React.FC = () => {
         aria-label="Próximo slide"
         className="absolute right-4 top-1/2 -translate-y-1/2 brutalist-button bg-white p-1.5 shadow-brutalist-1 z-20 flex items-center justify-center"
       >
-        <span className="material-symbols-outlined text-xl text-black">
+        <span className="material-symbols-outlined text-xl text-black" aria-hidden="true">
           chevron_right
         </span>
       </button>
@@ -182,6 +190,7 @@ const Banner: React.FC = () => {
             key={i}
             onClick={() => goTo(i)}
             aria-label={`Ir para slide ${i + 1}`}
+            aria-current={i === currentSlide}
             className={`w-3 h-3 border-2 border-black cursor-pointer transition-all ${i === currentSlide ? "bg-black" : "bg-white hover:bg-tertiary-fixed"}`}
           />
         ))}

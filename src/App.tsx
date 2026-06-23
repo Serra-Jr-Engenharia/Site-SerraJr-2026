@@ -17,8 +17,10 @@ export default function App() {
   return (
     <div className='App'>
       <Router basename="">
+        <a href="#main-content" className="skip-link">Pular para o conteúdo</a>
         <ScrollToTop />
         <Header />
+        <main id="main-content">
         <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/SobreNos" element={<Sobre />} />
@@ -28,6 +30,7 @@ export default function App() {
             <Route path="/serraLab" element={<SerraLab />} />
             <Route path="*" element={<ErrorPage />} />
         </Routes>
+        </main>
         <Footer />
         <WhatsAppButton />
       </Router> 

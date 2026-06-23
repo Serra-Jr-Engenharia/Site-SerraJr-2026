@@ -21,41 +21,44 @@ const Footer: React.FC = () => {
             <Link
               to={"https://www.instagram.com/serrajreng/?hl=pt"}
               target="blank"
+              aria-label="Instagram da Serra Jr. Engenharia"
               className="bg-tertiary-fixed border-4 border-black p-2 shadow-brutalist-1 hover:-translate-x-1 hover:-translate-y-1 hover:shadow-brutalist-2 transition-all"
             >
-              <img src={Instagram} alt="Logo do instagram" width={24} height={24} className="block" />
+              <img src={Instagram} alt="" aria-hidden="true" width={24} height={24} className="block" />
             </Link>
             <Link
               to={"https://www.facebook.com/serrajreng/?locale=pt_BR"}
               target="blank"
+              aria-label="Facebook da Serra Jr. Engenharia"
               className="bg-primary-fixed border-4 border-black p-2 shadow-brutalist-1 hover:-translate-x-1 hover:-translate-y-1 hover:shadow-brutalist-2 transition-all"
             >
-              <img src={Facebook} alt="Logo do Facebook" width={24} height={24} className="block" />
+              <img src={Facebook} alt="" aria-hidden="true" width={24} height={24} className="block" />
             </Link>
             <Link
               to={"https://www.linkedin.com/company/serra-jr--engenharia/?originalSubdomain=br"}
               target="blank"
+              aria-label="LinkedIn da Serra Jr. Engenharia"
               className="bg-secondary-fixed-dim border-4 border-black p-2 shadow-brutalist-1 hover:-translate-x-1 hover:-translate-y-1 hover:shadow-brutalist-2 transition-all"
             >
-              <img src={Linkedin} alt="Logo do linkedin" width={24} height={24} className="block" />
+              <img src={Linkedin} alt="" aria-hidden="true" width={24} height={24} className="block" />
             </Link>
           </div>
         </div>
 
         {/* Coluna direita */}
         <div className="grid grid-cols-2 gap-8 min-[1101px]:flex min-[1101px]:flex-row min-[1101px]:gap-16">
-          <div className="flex flex-col gap-3 min-[1101px]:gap-4">
+          <nav aria-label="Navegação do rodapé" className="flex flex-col gap-3 min-[1101px]:gap-4">
             <h4 className="text-tertiary-fixed font-black text-base min-[1101px]:text-lg uppercase tracking-tight">Navegação</h4>
             <Link to="/" className="text-base min-[1101px]:text-xl font-black text-tertiary-fixed hover:text-black hover:bg-tertiary-fixed px-2 py-0.5 transition-all uppercase w-fit no-underline">Home</Link>
             <Link to="/SobreNos" className="text-base min-[1101px]:text-xl font-black text-white hover:text-black hover:bg-tertiary-fixed px-2 py-0.5 transition-all uppercase w-fit no-underline">Sobre Nós</Link>
             <Link to="/computacao" className="text-base min-[1101px]:text-xl font-black text-white hover:text-black hover:bg-primary-fixed px-2 py-0.5 transition-all uppercase w-fit no-underline">Computação</Link>
             <Link to="/mecanica" className="text-base min-[1101px]:text-xl font-black text-white hover:text-black hover:bg-primary-fixed px-2 py-0.5 transition-all uppercase w-fit no-underline">Mecânica</Link>
             <Link to="/serraLab" className="text-base min-[1101px]:text-xl font-black text-white hover:text-black hover:bg-primary-fixed px-2 py-0.5 transition-all uppercase w-fit no-underline">Serra Lab</Link>
-          </div>
+          </nav>
 
           <div className="flex flex-col gap-3 min-[1101px]:gap-4">
             <h4 className="text-tertiary-fixed font-black text-base min-[1101px]:text-lg uppercase tracking-tight">Contato</h4>
-            <a href="mailto:SERRAJR@IPRJ.UERJ.BR" className="text-sm min-[1101px]:text-lg font-bold text-white hover:text-black hover:bg-secondary-fixed-dim px-2 py-0.5 transition-all w-fit no-underline wrap-break-word">SERRAJR@IPRJ.UERJ.BR</a>
+            <a href="mailto:SERRAJR@IPRJ.UERJ.BR" aria-label="E-mail de contato: serrajr@iprj.uerj.br" className="text-sm min-[1101px]:text-lg font-bold text-white hover:text-black hover:bg-secondary-fixed-dim px-2 py-0.5 transition-all w-fit no-underline wrap-break-word">SERRAJR@IPRJ.UERJ.BR</a>
             <div className="flex flex-col gap-1 mt-1 min-[1101px]:mt-2">
               <h5 className="text-tertiary-fixed font-black text-sm min-[1101px]:text-base uppercase tracking-tight">Atendimento</h5>
               <p className="text-sm min-[1101px]:text-base font-bold text-white">Segunda à Sexta</p>

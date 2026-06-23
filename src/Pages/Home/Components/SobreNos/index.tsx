@@ -5,7 +5,7 @@ import Membros2024 from '../../../../Assets/SobreNos/membros-2.webp';
 
 const SobreNos: React.FC = () => {
     return (
-        <section className="relative w-full py-20 px-margin-mobile min-[1101px]:px-margin-desktop dot-grid-bg-yellow">
+        <section aria-label="Sobre a Serra Jr. Engenharia" className="relative w-full py-20 px-margin-mobile min-[1101px]:px-margin-desktop dot-grid-bg-yellow">
             <div className="w-full max-w-360 mx-auto relative z-10">
                 <div className="grid grid-cols-1 min-[1101px]:grid-cols-12 gap-8 items-start">
                     {/* Fotos P&B à esquerda */}
@@ -76,7 +76,7 @@ const SobreNos: React.FC = () => {
                             {/* INOVAÇÃO */}
                             <div className="brutalist-card bg-primary-container text-white p-6 shadow-brutalist-3 transform hover:-translate-y-2 hover:-translate-x-2 transition-all">
                                 <div className="bg-tertiary-fixed w-16 h-16 border-4 border-black shadow-brutalist-1 flex items-center justify-center mb-6">
-                                    <span className="material-symbols-outlined text-black text-4xl">rocket_launch</span>
+                                    <span className="material-symbols-outlined text-black text-4xl" aria-hidden="true">rocket_launch</span>
                                 </div>
                                 <h3 className="text-2xl font-black mb-3 uppercase tracking-tight">INOVAÇÃO</h3>
                                 <p className="text-base font-bold">Não seguimos tendências, nós as construímos. Abordagens não convencionais para problemas clássicos de engenharia.</p>
@@ -85,7 +85,7 @@ const SobreNos: React.FC = () => {
                             {/* EXCELÊNCIA */}
                             <div className="brutalist-card bg-secondary-container text-white p-6 shadow-brutalist-3 transform hover:-translate-y-2 hover:-translate-x-2 transition-all">
                                 <div className="bg-tertiary-fixed w-16 h-16 border-4 border-black shadow-brutalist-1 flex items-center justify-center mb-6">
-                                    <span className="material-symbols-outlined text-black text-4xl">workspace_premium</span>
+                                    <span className="material-symbols-outlined text-black text-4xl" aria-hidden="true">workspace_premium</span>
                                 </div>
                                 <h3 className="text-2xl font-black mb-3 uppercase tracking-tight">EXCELÊNCIA</h3>
                                 <p className="text-base font-bold">Padrões rígidos de qualidade em cada linha de código e projeto estrutural entregue.</p>

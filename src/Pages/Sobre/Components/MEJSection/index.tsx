@@ -2,7 +2,7 @@ import React from "react";
 
 const MEJSection: React.FC = () => {
   return (
-    <section className="w-full py-20 min-[1101px]:py-24 bg-primary border-y-[6px] border-black">
+    <section aria-label="Movimento Empresa Júnior" className="w-full py-20 min-[1101px]:py-24 bg-primary border-y-[6px] border-black">
       <div className="max-w-7xl mx-auto px-margin-mobile min-[1101px]:px-margin-desktop text-center">
         <h2 className="text-base min-[1101px]:text-xl font-black uppercase text-tertiary-fixed tracking-widest mb-4">
           Movimento Empresa Júnior
