@@ -76,7 +76,7 @@ const CARDS: CultureCard[] = [
 
 const Cultura: React.FC = () => {
   return (
-    <section aria-label="Nossa cultura: missão, visão e valores" className="w-full bg-black border-t-[8px] border-primary-container border-b-[8px] border-primary-container py-20 min-[1101px]:py-24">
+    <section aria-label="Nossa cultura: missão, visão e valores" className="w-full dark-grid-bg border-t-[8px] border-primary-container border-b-[8px] border-primary-container py-20 min-[1101px]:py-24">
       <div className="max-w-7xl mx-auto px-margin-mobile min-[1101px]:px-margin-desktop">
         <h2 className="text-[32px] min-[1101px]:text-[56px] font-black uppercase mb-12 min-[1101px]:mb-16 text-center text-primary-fixed tracking-tighter">
           Nossa Cultura

@@ -241,6 +241,27 @@ html, body{
   -webkit-mask-image: radial-gradient(ellipse 85% 75% at center, black 50%, transparent 100%);
 }
 
+.orange-texture {
+  background-image: radial-gradient(rgba(0, 0, 0, 0.08) 1.5px, transparent 1.5px);
+  background-size: 28px 28px;
+}
+
+.orange-grid-bg {
+  background-color: #fd761a;
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.12) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.dark-grid-bg {
+  background-color: #000000;
+  background-image:
+    linear-gradient(rgba(37, 99, 235, 0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(37, 99, 235, 0.12) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
 h1, h2, h3, h4, h5, h6 {
   font-weight: 900;
   letter-spacing: -0.05em;
