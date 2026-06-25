@@ -25,6 +25,9 @@
   --color-error-container: #ffdad6;
   --color-on-surface-variant: #434655;
   --color-outline: #737686;
+  --color-surface: #fcf9f8;
+  --color-on-surface: #1c1b1b;
+  --color-surface-container-highest: #e5e2e1;
 
   --radius-brutalist: 0px;
 
@@ -203,6 +206,12 @@ html, body{
   background-image: radial-gradient(#fff 1.5px, transparent 1.5px);
   background-size: 32px 32px;
   background-color: #004ac6;
+}
+
+.blueprint-bg {
+  background-color: #fcf9f8;
+  background-image: radial-gradient(rgba(0, 74, 198, 0.8) 1px, transparent 1px);
+  background-size: 20px 20px;
 }
 
 .graph-paper-bg {
