@@ -47,7 +47,7 @@ const Servicos: React.FC = () => {
   return (
     <section
       id="servicos"
-      className="py-24 px-margin-mobile min-[1101px]:px-margin-desktop bg-background"
+      className="py-24 px-margin-mobile min-[1101px]:px-margin-desktop dot-grid-bg-yellow"
     >
       <div className="max-w-7xl mx-auto">
         <div className="border-b-6 border-black pb-8 mb-16 flex flex-col min-[1101px]:flex-row min-[1101px]:items-end min-[1101px]:justify-between gap-8">
@@ -56,8 +56,23 @@ const Servicos: React.FC = () => {
               Nossos <span className="text-primary">Serviços</span>
             </h2>
             <p className="text-base text-on-surface-variant max-w-xl">
-              Módulos de engenharia de software desenvolvidos sob medida para otimizar
-              processos e escalar operações.
+              Módulos de{" "}
+              <span className="highlight-marker highlight-blue" style={{ animationDelay: "0.2s" }}>
+                engenharia de software
+              </span>{" "}
+              desenvolvidos{" "}
+              <span className="highlight-marker highlight-yellow" style={{ animationDelay: "0.5s" }}>
+                sob medida
+              </span>{" "}
+              para{" "}
+              <span className="highlight-marker highlight-orange" style={{ animationDelay: "0.8s" }}>
+                otimizar processos
+              </span>{" "}
+              e{" "}
+              <span className="highlight-marker highlight-blue" style={{ animationDelay: "1.1s" }}>
+                escalar operações
+              </span>
+              .
             </p>
           </div>
         </div>

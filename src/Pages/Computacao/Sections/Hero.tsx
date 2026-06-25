@@ -4,7 +4,7 @@ import Img from "../../../Assets/Computacao/comp1.png";
 const Hero: React.FC = () => {
   return (
     <header className="relative w-full min-h-[80vh] flex items-center border-b-6 border-black overflow-hidden">
-      <div className="absolute inset-0 blueprint-bg z-0" />
+      <div className="absolute inset-0 dot-grid-bg z-0" />
       <div className="relative z-10 w-full max-w-7xl mx-auto px-margin-mobile min-[1101px]:px-margin-desktop grid grid-cols-1 min-[1101px]:grid-cols-12 gap-gutter items-center">
         <div className="min-[1101px]:col-span-7 flex flex-col justify-center items-start py-12 min-[1101px]:py-0">
           <div className="inline-flex items-center gap-2 px-4 py-2 bg-tertiary-fixed border-2 border-black rounded-full mb-6 shadow-brutalist-1">
@@ -21,9 +21,23 @@ const Hero: React.FC = () => {
             </span>
           </h1>
           <p className="text-lg min-[1101px]:text-xl text-on-surface-variant max-w-2xl mb-8 border-l-6 border-secondary-container pl-6">
-            Desenvolvemos soluções digitais robustas, escaláveis e de alta performance.
-            Da estruturação de banco de dados à interface do usuário, construímos o motor
-            que impulsiona o seu negócio.
+            Desenvolvemos{" "}
+            <span className="highlight-marker highlight-yellow" style={{ animationDelay: "0.2s" }}>
+              soluções digitais robustas
+            </span>
+            , escaláveis e de{" "}
+            <span className="highlight-marker highlight-blue" style={{ animationDelay: "0.5s" }}>
+              alta performance
+            </span>
+            . Da estruturação de banco de dados à{" "}
+            <span className="highlight-marker highlight-orange" style={{ animationDelay: "0.8s" }}>
+              interface do usuário
+            </span>
+            , construímos o{" "}
+            <span className="highlight-marker highlight-yellow" style={{ animationDelay: "1.1s" }}>
+              motor que impulsiona
+            </span>{" "}
+            o seu negócio.
           </p>
           <a
             href="#servicos"
