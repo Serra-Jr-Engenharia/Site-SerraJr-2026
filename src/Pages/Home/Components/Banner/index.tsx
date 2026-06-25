@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef, useCallback, useMemo } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { SLIDES } from "./slidesData";
 
 const memberModules = import.meta.glob("../../../../Assets/membros/*.png", {
@@ -26,6 +26,7 @@ function randomOrders(count: number): number[][] {
 const AUTOPLAY_MS = 5000;
 
 const Banner: React.FC = () => {
+  const navigate = useNavigate();
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
@@ -59,8 +60,12 @@ const Banner: React.FC = () => {
   }, [isPaused, next]);
 
   const scrollToPortfolio = () => {
-    const el = document.getElementById("portfolio");
-    if (el) el.scrollIntoView({ behavior: "smooth" });
+    if (currentSlide === 0) {
+      navigate("/computacao#projetos");
+    } else {
+      const el = document.getElementById("portfolio");
+      if (el) el.scrollIntoView({ behavior: "smooth" });
+    }
   };
 
   return (
@@ -129,7 +134,7 @@ const Banner: React.FC = () => {
                     </Link>
                     <button
                       onClick={scrollToPortfolio}
-                      className="brutalist-button bg-secondary-container text-white text-base min-[1101px]:text-lg py-3 px-7 uppercase w-full min-[1101px]:w-auto"
+                      className="brutalist-button bg-secondary-container text-white text-base min-[1101px]:text-lg py-3 px-7 uppercase w-full min-[1101px]:w-auto cursor-pointer"
                     >
                       Portfólio
                     </button>

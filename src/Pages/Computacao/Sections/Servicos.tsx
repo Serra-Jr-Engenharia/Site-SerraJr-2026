@@ -52,7 +52,7 @@ const Servicos: React.FC = () => {
   return (
     <section
       id="servicos"
-      className="py-24 px-margin-mobile min-[1101px]:px-margin-desktop bg-secondary-container relative overflow-hidden"
+      className="py-24 px-margin-mobile min-[1101px]:px-margin-desktop orange-grid-bg relative overflow-hidden"
     >
       <div className="absolute top-8 right-8 min-[1101px]:top-16 min-[1101px]:right-16 z-[0] flex flex-col gap-2 font-mono text-[10px] text-black/10 select-none pointer-events-none" aria-hidden="true">
         <span>10110001</span>

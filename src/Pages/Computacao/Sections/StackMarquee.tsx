@@ -22,20 +22,21 @@ const StackMarquee: React.FC = () => {
   return (
     <section className="py-12 bg-on-surface text-surface overflow-hidden border-y-6 border-black">
       <Marquee autoFill gradient={false} speed={40}>
-        {techStack.map((tech, index) => (
-          <React.Fragment key={tech.name}>
-            <div className="flex items-center gap-4 px-6">
-              <span className="material-symbols-outlined text-4xl">{tech.icon}</span>
-              <span className="text-2xl min-[1101px]:text-3xl font-black uppercase tracking-tighter">
-                {tech.name}
-              </span>
-            </div>
-            {index < techStack.length - 1 && (
-              <div className={`w-4 h-4 rounded-full ${techStack[index].dotColor}`} />
-            )}
-          </React.Fragment>
-        ))}
-        <div className={`w-4 h-4 rounded-full ${techStack[techStack.length - 1].dotColor}`} />
+        <div className="flex items-center">
+          {techStack.map((tech) => (
+            <React.Fragment key={tech.name}>
+              <div className="flex items-center gap-4 px-6 shrink-0">
+                <span className="material-symbols-outlined text-4xl leading-none shrink-0">{tech.icon}</span>
+                <span className="text-2xl min-[1101px]:text-3xl font-black uppercase tracking-tighter leading-none">
+                  {tech.name}
+                </span>
+              </div>
+              <div className="flex items-center shrink-0">
+                <span className={`w-4 h-4 rounded-full ${tech.dotColor}`} />
+              </div>
+            </React.Fragment>
+          ))}
+        </div>
       </Marquee>
     </section>
   );

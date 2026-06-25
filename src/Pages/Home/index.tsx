@@ -2,6 +2,7 @@ import React from 'react'
 import SobreNos from './Components/SobreNos'
 import Banner from "./Components/Banner"
 import Slider from '../../Components/Slider';
+import ExitIntentModal from './Components/ExitIntentModal';
 
 const Home: React.FC = () =>{
     return(
@@ -11,6 +12,7 @@ const Home: React.FC = () =>{
             <div id="portfolio" className="w-full">
               <Slider/>
             </div>
+            <ExitIntentModal/>
         </div>
     )
 }
