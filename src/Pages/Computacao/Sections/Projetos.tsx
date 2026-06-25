@@ -65,6 +65,14 @@ const Projetos: React.FC = () => {
   return (
     <section className="py-24 px-margin-mobile min-[1101px]:px-margin-desktop bg-surface-container-highest border-y-6 border-black relative overflow-hidden">
       <div className="absolute inset-0 blueprint-bg opacity-30 z-0" />
+      <div className="absolute top-12 left-8 min-[1101px]:left-16 z-[0] font-black text-black/8 text-[100px] min-[1101px]:text-[150px] leading-none select-none pointer-events-none rotate-[-4deg]" aria-hidden="true">
+        {"</>"}
+      </div>
+      <div className="absolute bottom-12 right-8 min-[1101px]:bottom-20 min-[1101px]:right-16 z-[0] font-mono text-[11px] text-black/10 select-none pointer-events-none leading-relaxed" aria-hidden="true">
+        <span>git commit -m "deploy"</span><br/>
+        <span>npm run build</span><br/>
+        <span>{"> deploy --prod"}</span>
+      </div>
       <div className="max-w-7xl mx-auto relative z-10">
         <h2 className="text-[32px] min-[1101px]:text-[40px] font-black text-black uppercase mb-12 text-center">
           Projetos de{" "}

@@ -4,7 +4,20 @@ import Img from "../../../Assets/Computacao/comp1.png";
 const Hero: React.FC = () => {
   return (
     <header className="relative w-full min-h-[80vh] flex items-center border-b-6 border-black overflow-hidden">
-      <div className="absolute inset-0 dot-grid-bg z-0" />
+      <div className="absolute inset-0 bg-primary z-0" />
+      <div className="absolute top-8 left-8 min-[1101px]:top-16 min-[1101px]:left-16 z-[1] font-black text-white/10 text-[120px] min-[1101px]:text-[200px] leading-none select-none pointer-events-none" aria-hidden="true">
+        {"< />"}
+      </div>
+      <div className="absolute bottom-4 right-4 min-[1101px]:bottom-8 min-[1101px]:right-8 z-[1] font-black text-tertiary-fixed/15 text-[80px] min-[1101px]:text-[140px] leading-none select-none pointer-events-none rotate-12" aria-hidden="true">
+        {"{ }"}
+      </div>
+      <div className="absolute top-1/2 right-4 min-[1101px]:right-12 -translate-y-1/2 z-[1] hidden min-[1101px]:flex flex-col gap-1 font-mono text-[10px] text-white/10 select-none pointer-events-none" aria-hidden="true">
+        <span>01001000</span>
+        <span>01100101</span>
+        <span>01101100</span>
+        <span>01101100</span>
+        <span>01101111</span>
+      </div>
       <div className="relative z-10 w-full max-w-7xl mx-auto px-margin-mobile min-[1101px]:px-margin-desktop grid grid-cols-1 min-[1101px]:grid-cols-12 gap-gutter items-center">
         <div className="min-[1101px]:col-span-7 flex flex-col justify-center items-start py-12 min-[1101px]:py-0">
           <div className="inline-flex items-center gap-2 px-4 py-2 bg-tertiary-fixed border-2 border-black rounded-full mb-6 shadow-brutalist-1">
@@ -13,35 +26,35 @@ const Hero: React.FC = () => {
               Arquitetura Digital
             </span>
           </div>
-          <h1 className="text-[48px] min-[1101px]:text-[72px] font-black text-black mb-6 uppercase leading-[1.1] tracking-tighter">
+          <h1 className="text-[48px] min-[1101px]:text-[72px] font-black text-white mb-6 uppercase leading-[1.1] tracking-tighter">
             Engenharia de
             <br />
-            <span className="text-primary bg-tertiary-fixed px-2 border-6 border-black shadow-brutalist-1 inline-block -rotate-1 mt-2">
+            <span className="text-black bg-tertiary-fixed px-2 border-6 border-black shadow-brutalist-1 inline-block -rotate-1 mt-2">
               Computação
             </span>
           </h1>
-          <p className="text-lg min-[1101px]:text-xl text-on-surface-variant max-w-2xl mb-8 border-l-6 border-secondary-container pl-6">
+          <p className="text-lg min-[1101px]:text-xl text-white max-w-2xl mb-8 border-l-6 border-secondary-container pl-6">
             Desenvolvemos{" "}
             <span className="highlight-marker highlight-yellow" style={{ animationDelay: "0.2s" }}>
               soluções digitais robustas
             </span>
             , escaláveis e de{" "}
-            <span className="highlight-marker highlight-blue" style={{ animationDelay: "0.5s" }}>
+            <span className="highlight-marker highlight-orange" style={{ animationDelay: "0.5s" }}>
               alta performance
             </span>
             . Da estruturação de banco de dados à{" "}
-            <span className="highlight-marker highlight-orange" style={{ animationDelay: "0.8s" }}>
+            <span className="highlight-marker highlight-yellow" style={{ animationDelay: "0.8s" }}>
               interface do usuário
             </span>
             , construímos o{" "}
-            <span className="highlight-marker highlight-yellow" style={{ animationDelay: "1.1s" }}>
+            <span className="highlight-marker highlight-orange" style={{ animationDelay: "1.1s" }}>
               motor que impulsiona
             </span>{" "}
             o seu negócio.
           </p>
           <a
             href="#servicos"
-            className="brutalist-button bg-primary text-white px-8 py-4 inline-flex items-center gap-2"
+            className="brutalist-button bg-tertiary-fixed text-black px-8 py-4 inline-flex items-center gap-2"
           >
             Explorar Soluções
             <span className="material-symbols-outlined">arrow_downward</span>

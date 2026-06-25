@@ -14,6 +14,12 @@ const CTA: React.FC = () => {
         className="absolute -bottom-24 -right-24 w-96 h-96 border-6 border-black rotate-45 opacity-20"
         aria-hidden="true"
       />
+      <div className="absolute top-16 right-16 z-[0] flex flex-col items-center gap-4 opacity-10 select-none pointer-events-none" aria-hidden="true">
+        <span className="material-symbols-outlined text-[140px] text-black">memory</span>
+      </div>
+      <div className="absolute bottom-16 left-16 z-[0] flex items-center gap-3 opacity-10 select-none pointer-events-none" aria-hidden="true">
+        <span className="material-symbols-outlined text-[100px] text-black">code</span>
+      </div>
       <h2 className="text-[48px] min-[1101px]:text-[72px] font-black uppercase mb-8 relative z-10 max-w-4xl leading-[1.1] tracking-tighter">
         Quer colocar seu{" "}
         <span className="bg-on-surface text-secondary-container px-4">PROJETO</span>{" "}

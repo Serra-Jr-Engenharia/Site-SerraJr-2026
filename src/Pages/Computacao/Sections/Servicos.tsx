@@ -1,6 +1,7 @@
 import React from "react";
 
 interface ServiceCard {
+  prompt: string;
   headerColor: string;
   icon: string;
   title: string;
@@ -10,6 +11,7 @@ interface ServiceCard {
 
 const services: ServiceCard[] = [
   {
+    prompt: "npm run websites",
     headerColor: "bg-tertiary-fixed",
     icon: "language",
     title: "Websites",
@@ -18,6 +20,7 @@ const services: ServiceCard[] = [
     items: ["Landing Pages", "Portfólios Corporativos"],
   },
   {
+    prompt: "npm run sistemas",
     headerColor: "bg-secondary-fixed-dim",
     icon: "dataset",
     title: "Sistemas Web",
@@ -26,6 +29,7 @@ const services: ServiceCard[] = [
     items: ["ERPs e CRMs Customizados", "Dashboards Analíticos"],
   },
   {
+    prompt: "npm run mobile",
     headerColor: "bg-primary-fixed",
     icon: "smartphone",
     title: "App Mobile",
@@ -34,6 +38,7 @@ const services: ServiceCard[] = [
     items: ["iOS & Android", "Integração com APIs"],
   },
   {
+    prompt: "npm run hardware",
     headerColor: "bg-surface-variant",
     icon: "memory",
     title: "Hardware",
@@ -47,73 +52,146 @@ const Servicos: React.FC = () => {
   return (
     <section
       id="servicos"
-      className="py-24 px-margin-mobile min-[1101px]:px-margin-desktop dot-grid-bg-yellow"
+      className="py-24 px-margin-mobile min-[1101px]:px-margin-desktop bg-secondary-container relative overflow-hidden"
     >
-      <div className="max-w-7xl mx-auto">
-        <div className="border-b-6 border-black pb-8 mb-16 flex flex-col min-[1101px]:flex-row min-[1101px]:items-end min-[1101px]:justify-between gap-8">
-          <div>
-            <h2 className="text-[32px] min-[1101px]:text-[40px] font-black text-black uppercase mb-4">
-              Nossos <span className="text-primary">Serviços</span>
-            </h2>
-            <p className="text-base text-on-surface-variant max-w-xl">
-              Módulos de{" "}
-              <span className="highlight-marker highlight-blue" style={{ animationDelay: "0.2s" }}>
-                engenharia de software
-              </span>{" "}
-              desenvolvidos{" "}
-              <span className="highlight-marker highlight-yellow" style={{ animationDelay: "0.5s" }}>
-                sob medida
-              </span>{" "}
-              para{" "}
-              <span className="highlight-marker highlight-orange" style={{ animationDelay: "0.8s" }}>
-                otimizar processos
-              </span>{" "}
-              e{" "}
-              <span className="highlight-marker highlight-blue" style={{ animationDelay: "1.1s" }}>
-                escalar operações
-              </span>
-              .
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 min-[1101px]:grid-cols-2 gap-8">
-          {services.map((service) => (
-            <div
-              key={service.title}
-              className="brutalist-card bg-background flex flex-col"
-            >
-              <div
-                className={`${service.headerColor} border-b-6 border-black p-6 flex justify-between items-center`}
-              >
-                <h3 className="font-black text-2xl text-black uppercase">
-                  {service.title}
-                </h3>
-                <span
-                  className="material-symbols-outlined text-4xl text-black"
-                  style={{ fontVariationSettings: "'FILL' 1" }}
-                >
-                  {service.icon}
-                </span>
-              </div>
-              <div className="p-8 flex-1">
-                <p className="text-base text-on-surface-variant mb-6">
-                  {service.description}
-                </p>
-                <ul className="space-y-4 border-t-6 border-black pt-6">
-                  {service.items.map((item) => (
-                    <li
-                      key={item}
-                      className="flex items-center gap-3 font-black text-sm uppercase text-black"
-                    >
-                      <span className="w-2 h-2 bg-primary shrink-0" />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
+      <div className="absolute top-8 right-8 min-[1101px]:top-16 min-[1101px]:right-16 z-[0] flex flex-col gap-2 font-mono text-[10px] text-black/10 select-none pointer-events-none" aria-hidden="true">
+        <span>10110001</span>
+        <span>11001110</span>
+        <span>00111010</span>
+        <span>11100101</span>
+      </div>
+      <div className="max-w-7xl mx-auto relative z-10">
+        {/* Terminal Window */}
+        <div className="brutalist-card bg-black p-0 overflow-hidden">
+          {/* Terminal Header Bar */}
+          <div className="bg-on-surface border-b-6 border-black flex items-center gap-3 px-4 py-3">
+            <div className="flex gap-2">
+              <span className="w-4 h-4 bg-secondary-container border-2 border-black" />
+              <span className="w-4 h-4 bg-tertiary-fixed border-2 border-black" />
+              <span className="w-4 h-4 bg-primary border-2 border-black" />
             </div>
-          ))}
+            <div className="flex-1 text-center font-mono text-sm min-[1101px]:text-base text-tertiary-fixed font-bold tracking-tight">
+              <span className="text-primary-fixed">serra@computacao</span>
+              <span className="text-surface-variant">:</span>
+              <span className="text-tertiary-fixed">~/servicos</span>
+              <span className="text-surface-variant">$</span>
+            </div>
+            <div className="hidden min-[1101px]:flex items-center gap-2">
+              <span className="material-symbols-outlined text-white text-base border-2 border-white px-0.5">
+                minimize
+              </span>
+              <span className="material-symbols-outlined text-white text-base border-2 border-white px-0.5">
+                crop_square
+              </span>
+              <span className="material-symbols-outlined text-white text-base border-2 border-white px-0.5">
+                close
+              </span>
+            </div>
+          </div>
+
+          {/* Terminal Body */}
+          <div className="bg-black p-6 min-[1101px]:p-10 font-mono">
+            {/* Intro lines */}
+            <div className="mb-8 text-sm min-[1101px]:text-base leading-relaxed">
+              <p className="text-tertiary-fixed">
+                <span className="text-primary-fixed">serra@computacao</span>
+                <span className="text-surface-variant">:</span>
+                <span className="text-tertiary-fixed">~</span>
+                <span className="text-surface-variant">$ </span>
+                <span className="text-white">ls ./servicos</span>
+              </p>
+              <p className="text-white mt-1">
+                <span className="text-primary">{">"}</span> Listando módulos de{" "}
+                <span className="highlight-marker highlight-yellow" style={{ animationDelay: "0.2s" }}>
+                  engenharia de software
+                </span>{" "}
+                desenvolvidos{" "}
+                <span className="highlight-marker highlight-orange" style={{ animationDelay: "0.5s" }}>
+                  sob medida
+                </span>{" "}
+                para{" "}
+                <span className="highlight-marker highlight-blue" style={{ animationDelay: "0.8s" }}>
+                  otimizar processos
+                </span>{" "}
+                e{" "}
+                <span className="highlight-marker highlight-yellow" style={{ animationDelay: "1.1s" }}>
+                  escalar operações
+                </span>
+                <span className="text-white">.</span>
+              </p>
+            </div>
+
+            {/* Service Cards Grid */}
+            <div className="grid grid-cols-1 min-[1101px]:grid-cols-2 gap-6">
+              {services.map((service) => (
+                <div
+                  key={service.title}
+                  className="bg-background border-4 border-black shadow-brutalist-1 hover:shadow-brutalist-2 hover:translate-y-[-2px] transition-all duration-200 flex flex-col overflow-hidden"
+                >
+                  {/* Card header with prompt */}
+                  <div
+                    className={`${service.headerColor} border-b-4 border-black px-4 py-3 flex items-center gap-3`}
+                  >
+                    <span className="font-mono text-xs text-black font-bold shrink-0">
+                      <span className="text-primary">$</span> {service.prompt}
+                    </span>
+                  </div>
+
+                  {/* Card title row */}
+                  <div className="px-6 pt-5 flex justify-between items-center">
+                    <h3 className="font-black text-2xl text-black uppercase tracking-tight">
+                      {service.title}
+                    </h3>
+                    <span
+                      className="material-symbols-outlined text-4xl text-black"
+                      style={{ fontVariationSettings: "'FILL' 1" }}
+                    >
+                      {service.icon}
+                    </span>
+                  </div>
+
+                  {/* Card body */}
+                  <div className="p-6 flex-1 flex flex-col">
+                    <p className="text-base text-on-surface-variant mb-6 leading-relaxed">
+                      {service.description}
+                    </p>
+                    <ul className="space-y-3 border-t-4 border-black pt-4 mt-auto">
+                      {service.items.map((item) => (
+                        <li
+                          key={item}
+                          className="flex items-center gap-3 font-mono text-sm text-black"
+                        >
+                          <span className="text-primary font-bold shrink-0">{"//"}</span>
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Terminal footer line */}
+            <div className="mt-8 text-sm min-[1101px]:text-base">
+              <p className="text-tertiary-fixed">
+                <span className="text-primary-fixed">serra@computacao</span>
+                <span className="text-surface-variant">:</span>
+                <span className="text-tertiary-fixed">~</span>
+                <span className="text-surface-variant">$ </span>
+                <span className="text-white">echo "4 módulos encontrados"</span>
+              </p>
+              <p className="text-white mt-1">
+                <span className="text-tertiary-fixed">4 módulos encontrados</span>
+              </p>
+              <p className="text-tertiary-fixed mt-3">
+                <span className="text-primary-fixed">serra@computacao</span>
+                <span className="text-surface-variant">:</span>
+                <span className="text-tertiary-fixed">~</span>
+                <span className="text-surface-variant">$ </span>
+                <span className="inline-block w-4 h-5 bg-tertiary-fixed align-middle animate-pulse" />
+              </p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
