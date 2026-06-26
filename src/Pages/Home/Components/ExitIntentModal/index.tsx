@@ -32,10 +32,7 @@ const ExitIntentModal: React.FC = () => {
 
   const handlePortfolio = () => {
     dismiss();
-    setTimeout(() => {
-      const el = document.getElementById("portfolio");
-      if (el) el.scrollIntoView({ behavior: "smooth" });
-    }, 100);
+    setTimeout(() => navigate("/computacao#projetos"), 100);
   };
 
   const handleOrcamento = () => {
@@ -92,8 +89,8 @@ const ExitIntentModal: React.FC = () => {
               onClick={handlePortfolio}
               className="brutalist-button bg-primary text-white px-8 py-4 uppercase font-black text-sm min-[1101px]:text-base flex items-center gap-2 justify-center"
             >
-              Ver Portfólio
-              <span className="material-symbols-outlined">arrow_downward</span>
+              Ver Projetos
+              <span className="material-symbols-outlined">arrow_forward</span>
             </button>
             <button
               onClick={handleOrcamento}
