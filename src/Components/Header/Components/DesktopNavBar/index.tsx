@@ -9,6 +9,7 @@ interface ServiceItem {
 }
 
 const SERVICES: ServiceItem[] = [
+  { label: "Todos os Serviços", to: "/servicos", icon: "apps" },
   { label: "Computação", to: "/computacao", icon: "memory" },
   { label: "Mecânica", to: "/mecanica", icon: "settings" },
   { label: "Serra Lab", to: "/serraLab", icon: "science" },
@@ -40,6 +41,9 @@ const DesktopNavBar: React.FC = () => {
         </li>
         <li className="flex justify-center items-center list-none">
           <NavLink to="/SobreNos" className={({ isActive }) => `text-black font-black text-base uppercase px-2 py-1 no-underline transition-all ${isActive ? 'bg-tertiary-fixed border-b-4 border-black' : 'border-[3px] border-transparent hover:bg-primary-container hover:text-white hover:border-black hover:-translate-x-1 hover:-translate-y-1 hover:shadow-brutalist-1'}`}>SOBRE NÓS</NavLink>
+        </li>
+        <li className="flex justify-center items-center list-none">
+          <NavLink to="/servicos" className={({ isActive }) => `text-black font-black text-base uppercase px-2 py-1 no-underline transition-all ${isActive ? 'bg-tertiary-fixed border-b-4 border-black' : 'border-[3px] border-transparent hover:bg-primary-container hover:text-white hover:border-black hover:-translate-x-1 hover:-translate-y-1 hover:shadow-brutalist-1'}`}>SERVIÇOS</NavLink>
         </li>
         <li className="flex justify-center items-center list-none">
           <div
