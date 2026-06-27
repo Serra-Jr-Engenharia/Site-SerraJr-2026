@@ -1,22 +1,19 @@
 import React from 'react'
-import Img from '../../../../Assets/Contact/imagemContato.png'
-import background from "../../../../Assets/Global/bannerOnda3.png";
 
-const Banner: React.FC = () => {
+const HeroSection: React.FC = () => {
   return (
-    <div
-      className="bg-cover bg-bottom bg-no-repeat flex flex-row justify-around w-full h-[65vh] max-[950px]:flex-col max-[950px]:items-center max-[950px]:justify-start"
-      style={{ backgroundImage: `url(${background})` }}
-    >
-      <p className="text-5xl font-['Poppins'] font-semibold m-0 mt-[100px] max-[600px]:text-[2rem] max-[600px]:mt-0">
-        Entre em Contato
+    <div className="flex flex-col items-start text-left gap-6 w-full">
+      <span className="inline-block bg-tertiary-fixed text-black font-black text-sm uppercase tracking-wider py-1.5 px-3 border-4 border-black shadow-brutalist-1 -rotate-2">
+        CONTATO
+      </span>
+      <h1 className="text-black font-black uppercase text-5xl min-[1101px]:text-7xl tracking-tighter leading-none">
+        FALE CONOSCO
+      </h1>
+      <p className="text-black/70 text-lg min-[1101px]:text-xl font-bold max-w-2xl">
+        Pronto para iniciar seu próximo projeto de engenharia? Preencha o formulário abaixo ou entre em contato diretamente. Nossa equipe de especialistas está pronta para transformar suas ideias em estruturas sólidas.
       </p>
-      <img
-        src={Img}
-        className="w-[400px] h-[400px] max-[600px]:w-[350px] max-[600px]:h-[350px] max-[450px]:w-[250px] max-[450px]:h-[250px]"
-      />
     </div>
   )
 }
 
-export default Banner
+export default HeroSection
