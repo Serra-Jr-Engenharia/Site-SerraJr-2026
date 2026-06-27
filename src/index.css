@@ -160,10 +160,6 @@ html, body{
   font-variation-settings: 'FILL' 1, 'wght' 700, 'GRAD' 0, 'opsz' 24;
 }
 
-.font-mono-jb {
-  font-family: 'JetBrains Mono', monospace;
-}
-
 .brutalist-border {
   border: 6px solid #000;
 }
