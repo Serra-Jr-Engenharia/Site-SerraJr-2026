@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from "react";
 import LogoSiteSerra from "../../../../Assets/Global/LogoSiteSerraJr.svg";
-import { Link, NavLink } from "react-router-dom";
+import { Link, NavLink, useNavigate } from "react-router-dom";
 
 interface ServiceItem {
   label: string;
@@ -18,6 +18,7 @@ const SERVICES: ServiceItem[] = [
 const DesktopNavBar: React.FC = () => {
   const [subMenu, setSubMenu] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
+  const navigate = useNavigate();
 
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
@@ -72,10 +73,19 @@ const DesktopNavBar: React.FC = () => {
 
             <div className={`absolute top-[calc(100%+12px)] left-1/2 -translate-x-1/2 min-w-48 w-max bg-white border-[6px] border-black shadow-brutalist-3 overflow-hidden z-50 ${subMenu ? 'opacity-100 visible pointer-events-auto animate-[fade-down_0.25s_ease_forwards]' : 'opacity-0 invisible pointer-events-none transition-[opacity,visibility] duration-200'}`}>
               {SERVICES.map((svc) => (
-                <div key={svc.to} onClick={() => setSubMenu(false)} className="flex items-center gap-3 px-4 py-2.5 border-b-2 border-black/10 hover:bg-tertiary-fixed hover:-translate-x-1 transition-all cursor-pointer last:border-b-0">
+                <button
+                  key={svc.to}
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setSubMenu(false);
+                    navigate(svc.to);
+                  }}
+                  className="flex items-center gap-3 px-4 py-2.5 border-b-2 border-black/10 hover:bg-tertiary-fixed hover:-translate-x-1 transition-all cursor-pointer last:border-b-0 w-full text-left"
+                >
                   <span className="material-symbols-outlined text-black text-lg" aria-hidden="true">{svc.icon}</span>
-                  <Link to={svc.to} className="text-black font-bold text-sm uppercase no-underline">{svc.label}</Link>
-                </div>
+                  <span className="text-black font-bold text-sm uppercase">{svc.label}</span>
+                </button>
               ))}
             </div>
           </div>
