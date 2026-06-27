@@ -9,7 +9,6 @@ interface ServiceItem {
 }
 
 const SERVICES: ServiceItem[] = [
-  { label: "Todos os Serviços", to: "/servicos", icon: "apps" },
   { label: "Computação", to: "/computacao", icon: "memory" },
   { label: "Mecânica", to: "/mecanica", icon: "settings" },
   { label: "Serra Lab", to: "/serraLab", icon: "science" },
