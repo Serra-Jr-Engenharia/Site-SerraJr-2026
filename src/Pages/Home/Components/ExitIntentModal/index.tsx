@@ -30,9 +30,9 @@ const ExitIntentModal: React.FC = () => {
     if (e.target === e.currentTarget) dismiss();
   };
 
-  const handlePortfolio = () => {
+  const handleServicos = () => {
     dismiss();
-    setTimeout(() => navigate("/computacao#projetos"), 100);
+    setTimeout(() => navigate("/servicos"), 100);
   };
 
   const handleOrcamento = () => {
@@ -81,15 +81,15 @@ const ExitIntentModal: React.FC = () => {
 
           <p className="text-base min-[1101px]:text-lg text-black font-bold max-w-md">
             Nossa equipe de engenharia está pronta para tirar seu projeto do papel.
-            Veja nosso portfólio ou peça um orçamento sem compromisso.
+            Conheça nossos serviços ou peça um orçamento sem compromisso.
           </p>
 
           <div className="flex flex-col min-[1101px]:flex-row gap-4 w-full min-[1101px]:w-auto">
             <button
-              onClick={handlePortfolio}
+              onClick={handleServicos}
               className="brutalist-button bg-primary text-white px-8 py-4 uppercase font-black text-sm min-[1101px]:text-base flex items-center gap-2 justify-center"
             >
-              Ver Projetos
+              Ver Serviços
               <span className="material-symbols-outlined">arrow_forward</span>
             </button>
             <button

@@ -11,16 +11,16 @@ const ServiceCards: React.FC = () => {
         ))}
       </div>
 
-      <div className="mt-8 brutalist-card bg-white flex max-[1100px]:flex-col items-center justify-between gap-4">
+      <div className="mt-8 brutalist-card bg-white flex max-[1100px]:flex-col items-center justify-between gap-4 px-8 py-10">
         <div>
-          <span className="bg-secondary-fixed-dim border-3 border-black px-2 py-0.5 inline-block font-black text-xs">
+          <span className="bg-secondary-fixed-dim border-3 border-black px-3 py-1 inline-block font-black text-sm">
             TEM UM PROJETO EM MENTE?
           </span>
-          <p className="m-0 mt-2 text-sm">Solicite um orçamento sem compromisso</p>
+          <p className="m-0 mt-3 text-base">Solicite um orçamento sem compromisso</p>
         </div>
         <Link
           to="/contatos"
-          className="brutalist-button bg-primary text-white py-3 px-6 no-underline whitespace-nowrap"
+          className="brutalist-button bg-primary text-white py-4 px-8 no-underline whitespace-nowrap text-base"
         >
           FAÇA SEU PROJETO →
         </Link>
