@@ -136,6 +136,15 @@ html, body{
   animation: waFadeIn 0.3s ease-in;
 }
 
+@keyframes waPulse {
+  0%, 100% { transform: translateY(0); box-shadow: 4px 4px 0 0 #000; }
+  50% { transform: translateY(-3px); box-shadow: 6px 6px 0 0 #000; }
+}
+
+.animate-wa-pulse {
+  animation: waPulse 2s ease-in-out infinite;
+}
+
 .popup-content-veil::before {
   content: "";
   position: absolute;
