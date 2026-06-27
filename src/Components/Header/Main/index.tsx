@@ -2,7 +2,6 @@ import React, { useState, useEffect } from "react";
 import DesktopNavBar from "../Components/DesktopNavBar";
 import MobileNavBar from "../Components/MobileNavBar";
 import MenuButton from "../Components/MenuButton";
-
 const Header: React.FC = () => {
   const [toggleMenu, setToggleMenu] = useState(false);
   const [scrolled, setScrolled] = useState(false);

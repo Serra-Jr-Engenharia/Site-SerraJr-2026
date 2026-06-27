@@ -28,6 +28,7 @@
   --color-surface: #fcf9f8;
   --color-on-surface: #1c1b1b;
   --color-surface-container-highest: #e5e2e1;
+  --color-purple-dark: #2D1547;
 
   --radius-brutalist: 0px;
 
@@ -202,9 +203,21 @@ html, body{
 }
 
 .dot-grid-bg-yellow {
-  background-image: radial-gradient(#000 1.5px, transparent 1.5px);
-  background-size: 32px 32px;
   background-color: #ffe083;
+  background-image: radial-gradient(rgba(0, 0, 0, 1) 1.5px, transparent 1.5px);
+  background-size: 32px 32px;
+}
+
+.dot-grid-bg-purple {
+  background-color: #7c3aed;
+  background-image: radial-gradient(rgba(0, 0, 0, 1) 1.5px, transparent 1.5px);
+  background-size: 32px 32px;
+}
+
+.dot-grid-bg-navy {
+  background-color: #0a1628;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1.5px, transparent 1.5px);
+  background-size: 32px 32px;
 }
 
 .dot-grid-bg-primary {
