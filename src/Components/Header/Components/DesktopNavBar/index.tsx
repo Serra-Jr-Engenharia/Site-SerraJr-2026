@@ -43,7 +43,7 @@ const DesktopNavBar: React.FC = () => {
           <NavLink to="/SobreNos" className={({ isActive }) => `text-black font-black text-base uppercase px-2 py-1 no-underline transition-all ${isActive ? 'bg-tertiary-fixed border-b-4 border-black' : 'border-[3px] border-transparent hover:bg-primary-container hover:text-white hover:border-black hover:-translate-x-1 hover:-translate-y-1 hover:shadow-brutalist-1'}`}>SOBRE NÓS</NavLink>
         </li>
         <li className="flex justify-center items-center list-none">
-          <NavLink to="/servicos" className={({ isActive }) => `text-black font-black text-base uppercase px-2 py-1 no-underline transition-all ${isActive ? 'bg-tertiary-fixed border-b-4 border-black' : 'border-[3px] border-transparent hover:bg-primary-container hover:text-white hover:border-black hover:-translate-x-1 hover:-translate-y-1 hover:shadow-brutalist-1'}`}>SERVIÇOS</NavLink>
+          <NavLink to="/servicos" className={({ isActive }) => `text-black font-black text-base uppercase px-2 py-1 no-underline transition-all ${isActive ? 'bg-tertiary-fixed border-b-4 border-black' : 'border-[3px] border-transparent hover:bg-primary-container hover:text-white hover:border-black hover:-translate-x-1 hover:-translate-y-1 hover:shadow-brutalist-1'}`}>ÁREAS</NavLink>
         </li>
         <li className="flex justify-center items-center list-none">
           <div
@@ -60,11 +60,11 @@ const DesktopNavBar: React.FC = () => {
             tabIndex={0}
             aria-expanded={subMenu}
             aria-haspopup="true"
-            aria-label="Áreas de atuação"
+            aria-label="Serviços"
             className="flex justify-center items-center cursor-pointer relative group"
           >
             <div className="flex justify-center items-center">
-              <p className="text-black font-black text-base uppercase px-2 py-1 border-[3px] border-transparent group-hover:bg-primary-container group-hover:text-white group-hover:border-black group-hover:-translate-x-1 group-hover:-translate-y-1 group-hover:shadow-brutalist-1 transition-all">ÁREAS</p>
+              <p className="text-black font-black text-base uppercase px-2 py-1 border-[3px] border-transparent group-hover:bg-primary-container group-hover:text-white group-hover:border-black group-hover:-translate-x-1 group-hover:-translate-y-1 group-hover:shadow-brutalist-1 transition-all">SERVIÇOS</p>
               <span className={`material-symbols-outlined text-black text-lg transition-transform duration-300 ${subMenu ? 'rotate-180' : ''}`} aria-hidden="true">
                 expand_more
               </span>
