@@ -35,7 +35,7 @@ const DATA = [
   },
   {
     image: telefone,
-    text: "(22) 2533-2265",
+    text: "(22) 99998-8267",
   },
   {
     image: email,
