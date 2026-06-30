@@ -10,6 +10,7 @@ import Footer from './Components/Footer/index';
 import WhatsAppButton from './Components/WhatsAppButton';
 import Computacao from './Pages/Computacao/index';
 import Mecanica from './Pages/Mecanica/index';
+import Websites from './Pages/Websites/index';
 import SerraLab from './Pages/SerraLab/index'
 import ErrorPage from './Pages/ErrorPage/index'
 import ScrollToTop from './Components/ScrollToTop';
@@ -29,6 +30,7 @@ export default function App() {
             <Route path="/servicos" element={<Servicos />} />
             <Route path="/computacao" element={<Computacao />} />
             <Route path="/mecanica" element={<Mecanica />} />
+            <Route path="/websites" element={<Websites />} />
             <Route path="/serraLab" element={<SerraLab />} />
             <Route path="*" element={<ErrorPage />} />
         </Routes>

@@ -15,7 +15,7 @@ const DATA: ContactInfo[] = [
   {
     icon: 'call',
     label: 'TELEFONE',
-    value: '(22) 2533-2265',
+    value: '(22) 99998-8267',
   },
   {
     icon: 'mail',
