@@ -19,6 +19,9 @@ const MobileNavBar: React.FC<MobileNavBar> = ({status, toogle}) =>{
             <Link className="flex items-center px-margin-mobile py-4 border-b-2 border-black/10 text-black font-black text-xl uppercase hover:bg-tertiary-fixed hover:px-7 transition-all no-underline" onClick={() => toogle(!status)} to='/computacao'>COMPUTAÇÃO</Link>
             <Link className="flex items-center px-margin-mobile py-4 border-b-2 border-black/10 text-black font-black text-xl uppercase hover:bg-tertiary-fixed hover:px-7 transition-all no-underline" onClick={() => toogle(!status)} to='/mecanica'>MECÂNICA</Link>
             <Link className="flex items-center px-margin-mobile py-4 border-b-2 border-black/10 text-black font-black text-xl uppercase hover:bg-tertiary-fixed hover:px-7 transition-all no-underline" onClick={() => toogle(!status)} to='/serraLab'>SERRA LAB</Link>
+            <Link className="flex items-center px-margin-mobile py-4 border-b-2 border-black/10 text-black font-black text-xl uppercase hover:bg-tertiary-fixed hover:px-7 transition-all no-underline" onClick={() => toogle(!status)} to='/websites'>WEBSITES</Link>
+            <Link className="flex items-center px-margin-mobile py-4 border-b-2 border-black/10 text-black font-black text-xl uppercase hover:bg-tertiary-fixed hover:px-7 transition-all no-underline" onClick={() => toogle(!status)} to='/sistemas-web'>SISTEMAS WEB</Link>
+            <Link className="flex items-center px-margin-mobile py-4 border-b-2 border-black/10 text-black font-black text-xl uppercase hover:bg-tertiary-fixed hover:px-7 transition-all no-underline" onClick={() => toogle(!status)} to='/app-mobile'>APP MOBILE</Link>
             <Link className="flex items-center px-margin-mobile py-4 text-black font-black text-xl uppercase hover:bg-tertiary-fixed hover:px-7 transition-all no-underline" onClick={() => toogle(!status)} to='/contatos'>CONTATO</Link>
         </nav>
     )

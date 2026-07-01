@@ -12,6 +12,9 @@ const SERVICES: ServiceItem[] = [
   { label: "Computação", to: "/computacao", icon: "memory" },
   { label: "Mecânica", to: "/mecanica", icon: "settings" },
   { label: "Serra Lab", to: "/serraLab", icon: "science" },
+  { label: "Websites", to: "/websites", icon: "language" },
+  { label: "Sistemas Web", to: "/sistemas-web", icon: "dashboard" },
+  { label: "App Mobile", to: "/app-mobile", icon: "smartphone" },
 ];
 
 const DesktopNavBar: React.FC = () => {
