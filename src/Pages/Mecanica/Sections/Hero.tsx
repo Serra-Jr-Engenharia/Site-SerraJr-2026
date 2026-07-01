@@ -28,7 +28,7 @@ const Hero: React.FC = () => {
             </span>
           </div>
           <h1 className="text-[48px] min-[1101px]:text-[72px] font-black text-white mb-6 uppercase leading-[1.1] tracking-tighter">
-            Engenharia de
+            Engenharia
             <br />
             <span className="text-black bg-tertiary-fixed px-2 border-6 border-black shadow-brutalist-1 inline-block -rotate-1 mt-2">
               Mecânica
