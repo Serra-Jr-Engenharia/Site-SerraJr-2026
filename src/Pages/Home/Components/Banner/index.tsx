@@ -72,7 +72,7 @@ const Banner: React.FC = () => {
     <section
       aria-label="Apresentação dos serviços"
       aria-roledescription="carrossel"
-      className="relative w-full min-h-[90vh] border-b-[6px] border-black overflow-hidden dot-grid-bg flex items-center"
+      className="relative w-full min-h-[90vh] border-b-[6px] border-black overflow-hidden bg-primary flex items-center"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
     >
