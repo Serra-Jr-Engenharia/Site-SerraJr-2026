@@ -13,6 +13,10 @@ import Mecanica from './Pages/Mecanica/index';
 import Websites from './Pages/Websites/index';
 import SistemasWeb from './Pages/SistemasWeb/index';
 import AppMobile from './Pages/AppMobile/index';
+import ManutencaoEquipamentos from './Pages/ManutencaoEquipamentos/index';
+import DesenhoTecnico from './Pages/DesenhoTecnico/index';
+import Prototipagem from './Pages/Prototipagem/index';
+import Automacao from './Pages/Automacao/index';
 import SerraLab from './Pages/SerraLab/index'
 import ErrorPage from './Pages/ErrorPage/index'
 import ScrollToTop from './Components/ScrollToTop';
@@ -35,6 +39,10 @@ export default function App() {
             <Route path="/websites" element={<Websites />} />
             <Route path="/sistemas-web" element={<SistemasWeb />} />
             <Route path="/app-mobile" element={<AppMobile />} />
+            <Route path="/manutencao-equipamentos" element={<ManutencaoEquipamentos />} />
+            <Route path="/desenho-tecnico" element={<DesenhoTecnico />} />
+            <Route path="/prototipagem" element={<Prototipagem />} />
+            <Route path="/automacao" element={<Automacao />} />
             <Route path="/serraLab" element={<SerraLab />} />
             <Route path="*" element={<ErrorPage />} />
         </Routes>
