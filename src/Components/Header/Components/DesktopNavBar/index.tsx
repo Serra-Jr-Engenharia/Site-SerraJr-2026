@@ -8,13 +8,39 @@ interface ServiceItem {
   icon: string;
 }
 
-const SERVICES: ServiceItem[] = [
-  { label: "Computação", to: "/computacao", icon: "memory" },
-  { label: "Mecânica", to: "/mecanica", icon: "settings" },
-  { label: "Serra Lab", to: "/serraLab", icon: "science" },
-  { label: "Websites", to: "/websites", icon: "language" },
-  { label: "Sistemas Web", to: "/sistemas-web", icon: "dashboard" },
-  { label: "App Mobile", to: "/app-mobile", icon: "smartphone" },
+interface ServiceGroup {
+  label?: string;
+  bgColor?: string;
+  items: ServiceItem[];
+}
+
+const SERVICE_GROUPS: ServiceGroup[] = [
+  {
+    items: [
+      { label: "Computação", to: "/computacao", icon: "memory" },
+      { label: "Mecânica", to: "/mecanica", icon: "settings" },
+      { label: "Serra Lab", to: "/serraLab", icon: "science" },
+    ],
+  },
+  {
+    label: "COMPUTAÇÃO",
+    bgColor: "bg-primary-fixed",
+    items: [
+      { label: "Websites", to: "/websites", icon: "language" },
+      { label: "Sistemas Web", to: "/sistemas-web", icon: "dashboard" },
+      { label: "App Mobile", to: "/app-mobile", icon: "smartphone" },
+    ],
+  },
+  {
+    label: "MECÂNICA",
+    bgColor: "bg-secondary-fixed-dim",
+    items: [
+      { label: "Manut. Equipamentos", to: "/manutencao-equipamentos", icon: "handyman" },
+      { label: "Desenho Técnico", to: "/desenho-tecnico", icon: "straighten" },
+      { label: "Prototipagem", to: "/prototipagem", icon: "print" },
+      { label: "Automação", to: "/automacao", icon: "settings_ethernet" },
+    ],
+  },
 ];
 
 const DesktopNavBar: React.FC = () => {
@@ -73,21 +99,30 @@ const DesktopNavBar: React.FC = () => {
               </span>
             </div>
 
-            <div className={`absolute top-[calc(100%+12px)] left-1/2 -translate-x-1/2 min-w-48 w-max bg-white border-[6px] border-black shadow-brutalist-3 overflow-hidden z-50 ${subMenu ? 'opacity-100 visible pointer-events-auto animate-[fade-down_0.25s_ease_forwards]' : 'opacity-0 invisible pointer-events-none transition-[opacity,visibility] duration-200'}`}>
-              {SERVICES.map((svc) => (
-                <button
-                  key={svc.to}
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    setSubMenu(false);
-                    navigate(svc.to);
-                  }}
-                  className="flex items-center gap-3 px-4 py-2.5 border-b-2 border-black/10 hover:bg-tertiary-fixed hover:-translate-x-1 transition-all cursor-pointer last:border-b-0 w-full text-left"
-                >
-                  <span className="material-symbols-outlined text-black text-lg" aria-hidden="true">{svc.icon}</span>
-                  <span className="text-black font-bold text-sm uppercase">{svc.label}</span>
-                </button>
+            <div className={`absolute top-[calc(100%+12px)] left-1/2 -translate-x-1/2 min-w-56 w-max bg-white border-[6px] border-black shadow-brutalist-3 overflow-hidden z-50 ${subMenu ? 'opacity-100 visible pointer-events-auto animate-[fade-down_0.25s_ease_forwards]' : 'opacity-0 invisible pointer-events-none transition-[opacity,visibility] duration-200'}`}>
+              {SERVICE_GROUPS.map((group, gi) => (
+                <div key={gi} className={`${group.bgColor || "bg-white"} ${gi > 0 ? "border-t-4 border-black" : ""}`}>
+                  {group.label && (
+                    <div className="px-4 pt-2 pb-1">
+                      <span className="font-black text-[10px] text-black/50 uppercase tracking-widest">{group.label}</span>
+                    </div>
+                  )}
+                  {group.items.map((svc) => (
+                    <button
+                      key={svc.to}
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setSubMenu(false);
+                        navigate(svc.to);
+                      }}
+                      className="flex items-center gap-3 px-4 py-2.5 border-b-2 border-black/10 hover:bg-black hover:text-white hover:-translate-x-1 transition-all cursor-pointer last:border-b-0 w-full text-left"
+                    >
+                      <span className="material-symbols-outlined text-lg shrink-0" aria-hidden="true">{svc.icon}</span>
+                      <span className="font-bold text-sm uppercase">{svc.label}</span>
+                    </button>
+                  ))}
+                </div>
               ))}
             </div>
           </div>
