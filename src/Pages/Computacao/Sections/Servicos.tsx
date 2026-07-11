@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 
 interface ServiceCard {
   prompt: string;
@@ -7,6 +8,7 @@ interface ServiceCard {
   title: string;
   description: string;
   items: string[];
+  route?: string;
 }
 
 const services: ServiceCard[] = [
@@ -18,6 +20,7 @@ const services: ServiceCard[] = [
     description:
       "Desenvolvemos do zero um site pensado exclusivamente para atender as necessidades do seu negócio. Utilizamos das ferramentas mais modernas do mercado para criar uma solução única que irá alavancar a visibilidade do seu produto!",
     items: ["Landing Pages", "Portfólios Corporativos"],
+    route: "/websites",
   },
   {
     prompt: "npm run sistemas",
@@ -27,6 +30,7 @@ const services: ServiceCard[] = [
     description:
       "Com auxílio das mais completas linguagens de programação, fornecemos aplicativos e sistemas próprios para a sua empresa que irão acelerar e auxiliar internamente no gerenciamento e desenvolvimento do seu negócio.",
     items: ["ERPs e CRMs Customizados", "Dashboards Analíticos"],
+    route: "/sistemas-web",
   },
   {
     prompt: "npm run mobile",
@@ -36,6 +40,7 @@ const services: ServiceCard[] = [
     description:
       "Soluções nativas e híbridas projetadas para a melhor experiência do usuário em dispositivos móveis.",
     items: ["iOS & Android", "Integração com APIs"],
+    route: "/app-mobile",
   },
   {
     prompt: "npm run hardware",
@@ -123,52 +128,87 @@ const Servicos: React.FC = () => {
 
             {/* Service Cards Grid */}
             <div className="grid grid-cols-1 min-[1101px]:grid-cols-2 gap-6">
-              {services.map((service) => (
-                <div
-                  key={service.title}
-                  className="bg-background border-4 border-black shadow-brutalist-1 hover:shadow-brutalist-2 hover:translate-y-[-2px] transition-all duration-200 flex flex-col overflow-hidden"
-                >
-                  {/* Card header with prompt */}
-                  <div
-                    className={`${service.headerColor} border-b-4 border-black px-4 py-3 flex items-center gap-3`}
-                  >
-                    <span className="font-mono text-xs text-black font-bold shrink-0">
-                      <span className="text-primary">$</span> {service.prompt}
-                    </span>
-                  </div>
-
-                  {/* Card title row */}
-                  <div className="px-6 pt-5 flex justify-between items-center">
-                    <h3 className="font-black text-2xl text-black uppercase tracking-tight">
-                      {service.title}
-                    </h3>
-                    <span
-                      className="material-symbols-outlined text-4xl text-black"
-                      style={{ fontVariationSettings: "'FILL' 1" }}
+              {services.map((service) => {
+                const cardContent = (
+                  <>
+                    {/* Card header with prompt */}
+                    <div
+                      className={`${service.headerColor} border-b-4 border-black px-4 py-3 flex items-center gap-3`}
                     >
-                      {service.icon}
-                    </span>
-                  </div>
+                      <span className="font-mono text-xs text-black font-bold shrink-0">
+                        <span className="text-primary">$</span> {service.prompt}
+                      </span>
+                    </div>
 
-                  {/* Card body */}
-                  <div className="p-6 flex-1 flex flex-col">
-                    <p className="text-base text-on-surface-variant mb-6 leading-relaxed">
-                      {service.description}
-                    </p>
-                    <ul className="space-y-3 border-t-4 border-black pt-4 mt-auto">
-                      {service.items.map((item) => (
-                        <li
-                          key={item}
-                          className="flex items-center gap-3 font-mono text-sm text-black"
-                        >
-                          <span className="text-primary font-bold shrink-0">{"//"}</span>
-                          {item}
-                        </li>
-                      ))}
-                    </ul>
+                    {/* Card title row */}
+                    <div className="px-6 pt-5 flex justify-between items-center">
+                      <h3 className="font-black text-2xl text-black uppercase tracking-tight">
+                        {service.title}
+                      </h3>
+                      <span
+                        className="material-symbols-outlined text-4xl text-black"
+                        style={{ fontVariationSettings: "'FILL' 1" }}
+                      >
+                        {service.icon}
+                      </span>
+                    </div>
+
+                    {/* Card body */}
+                    <div className="p-6 flex-1 flex flex-col">
+                      <p className="text-base text-on-surface-variant mb-6 leading-relaxed">
+                        {service.description}
+                      </p>
+                      <ul className="space-y-3 border-t-4 border-black pt-4 mt-auto">
+                        {service.items.map((item) => (
+                          <li
+                            key={item}
+                            className="flex items-center gap-3 font-mono text-sm text-black"
+                          >
+                            <span className="text-primary font-bold shrink-0">{"//"}</span>
+                            {item}
+                          </li>
+                        ))}
+                      </ul>
+                      {service.route ? (
+                        <div className="mt-4 pt-4 border-t-4 border-black flex items-center justify-between">
+                          <span className="font-black text-sm text-black uppercase tracking-wider">
+                            Ver Detalhes
+                          </span>
+                          <span className="material-symbols-outlined text-xl text-primary">
+                            arrow_forward
+                          </span>
+                        </div>
+                      ) : (
+                        <div className="mt-4 pt-4 border-t-4 border-black">
+                          <span className="inline-flex items-center gap-1 bg-surface-variant border-2 border-black px-2 py-1 font-mono text-xs text-black font-bold uppercase">
+                            <span className="material-symbols-outlined text-sm">schedule</span>
+                            Página em breve
+                          </span>
+                        </div>
+                      )}
+                    </div>
+                  </>
+                );
+
+                const cardClass = "bg-background border-4 border-black shadow-brutalist-1 hover:shadow-brutalist-2 hover:translate-y-[-2px] transition-all duration-200 flex flex-col overflow-hidden";
+
+                return service.route ? (
+                  <Link
+                    key={service.title}
+                    to={service.route}
+                    className={`${cardClass} hover:border-primary cursor-pointer`}
+                  >
+                    {cardContent}
+                  </Link>
+                ) : (
+                  <div
+                    key={service.title}
+                    className={cardClass}
+                  >
+                    {cardContent}
                   </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
 
             {/* Terminal footer line */}
