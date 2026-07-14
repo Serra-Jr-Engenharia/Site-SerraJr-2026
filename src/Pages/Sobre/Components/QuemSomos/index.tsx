@@ -1,7 +1,7 @@
 import React from "react";
 import Marquee from "react-fast-marquee";
 
-const memberModules = import.meta.glob("../../../../Assets/Membros/*.png", {
+const memberModules = import.meta.glob("../../../../Assets/Membros/banner/*.webp", {
   eager: true,
   query: "?url",
   import: "default",
@@ -79,6 +79,8 @@ const QuemSomos: React.FC = () => {
                 <img
                   src={member.src}
                   alt={`Membro ${member.name}`}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full aspect-square object-cover border-2 border-black block"
                 />
                 <span className="font-black text-xs uppercase text-black text-center leading-tight tracking-tight">

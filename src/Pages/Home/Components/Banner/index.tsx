@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef, useCallback, useMemo } from "react"
 import { Link, useNavigate } from "react-router-dom";
 import { SLIDES } from "./slidesData";
 
-const memberModules = import.meta.glob("../../../../Assets/membros/*.png", {
+const memberModules = import.meta.glob("../../../../Assets/Membros/banner/*.webp", {
   eager: true,
   query: "?url",
   import: "default",
@@ -146,6 +146,8 @@ const Banner: React.FC = () => {
                     <img
                       src={MEMBER_IMAGES[slideImageOrders[idx][0]]}
                       alt={`Membro da Serra Jr. Engenharia — área de ${slide.badge.toLowerCase()}`}
+                      loading="lazy"
+                      decoding="async"
                       className="w-full h-auto block border-4 border-black object-cover aspect-3/4"
                     />
                   </div>
@@ -153,6 +155,8 @@ const Banner: React.FC = () => {
                     <img
                       src={MEMBER_IMAGES[slideImageOrders[idx][1]]}
                       alt={`Membro da Serra Jr. Engenharia — área de ${slide.badge.toLowerCase()}`}
+                      loading="lazy"
+                      decoding="async"
                       className="w-full h-auto block border-4 border-black object-cover aspect-3/4"
                     />
                   </div>
@@ -160,6 +164,8 @@ const Banner: React.FC = () => {
                     <img
                       src={MEMBER_IMAGES[slideImageOrders[idx][2]]}
                       alt={`Membro da Serra Jr. Engenharia — área de ${slide.badge.toLowerCase()}`}
+                      loading="lazy"
+                      decoding="async"
                       className="w-full h-auto block border-4 border-black object-cover aspect-3/4"
                     />
                   </div>
