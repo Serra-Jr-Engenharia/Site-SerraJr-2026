@@ -8,15 +8,15 @@ interface FormValues {
   message: string
 }
 
-function requireEnv(key: string): string {
-  const val = (import.meta as { env: Record<string, string> }).env?.[key]
-  if (!val) throw new Error(`Variável de ambiente ausente: ${key}`)
-  return val
+function getEnv(key: string): string {
+  const env = (import.meta as { env?: Record<string, string | undefined> }).env
+  return env?.[key] ?? ''
 }
 
-const SERVICE_ID = requireEnv('VITE_EMAILJS_SERVICE_ID')
-const TEMPLATE_ID = requireEnv('VITE_EMAILJS_TEMPLATE_ID')
-const PUBLIC_KEY = requireEnv('VITE_EMAILJS_PUBLIC_KEY')
+const SERVICE_ID = getEnv('VITE_EMAILJS_SERVICE_ID')
+const TEMPLATE_ID = getEnv('VITE_EMAILJS_TEMPLATE_ID')
+const PUBLIC_KEY = getEnv('VITE_EMAILJS_PUBLIC_KEY')
+const EMAILJS_CONFIGURED = Boolean(SERVICE_ID && TEMPLATE_ID && PUBLIC_KEY)
 
 const Form: React.FC = () => {
   const [formValues, setFormValues] = useState<FormValues>({
@@ -61,6 +61,11 @@ const Form: React.FC = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     if (!validate() || sending) return
+
+    if (!EMAILJS_CONFIGURED) {
+      alert('O envio de e-mail não está disponível porque as credenciais do EmailJS ainda não foram configuradas.')
+      return
+    }
 
     setSending(true)
 
@@ -108,6 +113,12 @@ const Form: React.FC = () => {
         </h2>
       </div>
       <form onSubmit={handleSubmit} className="p-8 min-[1101px]:p-10">
+        {!EMAILJS_CONFIGURED && (
+          <div className="mb-6 border-4 border-warning-container bg-yellow-100 p-4 text-sm font-black uppercase tracking-wide text-black">
+            Envio de e-mail temporariamente indisponível.
+          </div>
+        )}
+
         {fields.map(({ name, label, type }) => (
           <div key={name} className="mb-6">
             <label htmlFor={name} className="block font-black text-xs uppercase tracking-wider mb-2">
@@ -152,7 +163,7 @@ const Form: React.FC = () => {
 
         <button
           type="submit"
-          disabled={sending}
+          disabled={sending || !EMAILJS_CONFIGURED}
           className="brutalist-button bg-primary-container text-white w-full text-lg py-4 px-8 flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed"
         >
           {sending ? (

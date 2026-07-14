@@ -17,11 +17,6 @@ const MobileNavBar: React.FC<MobileNavBar> = ({status, toogle}) =>{
             <Link className="flex items-center px-margin-mobile py-4 border-b-2 border-black/10 text-black font-black text-xl uppercase hover:bg-tertiary-fixed hover:px-7 transition-all no-underline" onClick={() => toogle(!status)} to='/SobreNos'>SOBRE NÓS</Link>
             <Link className="flex items-center px-margin-mobile py-4 border-b-6 border-black text-black font-black text-xl uppercase hover:bg-tertiary-fixed hover:px-7 transition-all no-underline" onClick={() => toogle(!status)} to='/servicos'>ÁREAS</Link>
 
-            <div className="bg-white">
-                <Link className="flex items-center px-margin-mobile py-4 border-b-2 border-black/10 text-black font-black text-xl uppercase hover:bg-tertiary-fixed hover:px-7 transition-all no-underline" onClick={() => toogle(!status)} to='/computacao'>COMPUTAÇÃO</Link>
-                <Link className="flex items-center px-margin-mobile py-4 border-b-2 border-black/10 text-black font-black text-xl uppercase hover:bg-tertiary-fixed hover:px-7 transition-all no-underline" onClick={() => toogle(!status)} to='/mecanica'>MECÂNICA</Link>
-                <Link className="flex items-center px-margin-mobile py-4 text-black font-black text-xl uppercase hover:bg-tertiary-fixed hover:px-7 transition-all no-underline" onClick={() => toogle(!status)} to='/serraLab'>SERRA LAB</Link>
-            </div>
 
             <div className="bg-primary-fixed border-t-6 border-black">
                 <div className="px-margin-mobile pt-3 pb-1">

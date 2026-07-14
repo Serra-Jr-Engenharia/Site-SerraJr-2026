@@ -16,13 +16,6 @@ interface ServiceGroup {
 
 const SERVICE_GROUPS: ServiceGroup[] = [
   {
-    items: [
-      { label: "Computação", to: "/computacao", icon: "memory" },
-      { label: "Mecânica", to: "/mecanica", icon: "settings" },
-      { label: "Serra Lab", to: "/serraLab", icon: "science" },
-    ],
-  },
-  {
     label: "COMPUTAÇÃO",
     bgColor: "bg-primary-fixed",
     items: [
