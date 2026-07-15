@@ -6,7 +6,7 @@ import Mapa from './Components/Map'
 
 const Contato: React.FC = () => {
   return (
-    <div className="bg-background text-black flex flex-col w-full">
+    <div aria-label="Contato" className="bg-background text-black flex flex-col w-full">
       <section className="w-full diagonal-stripe-bg py-20 px-margin-mobile min-[1101px]:px-margin-desktop border-b-[6px] border-black">
         <div className="max-w-7xl mx-auto flex flex-col items-center gap-16">
           <HeroSection />

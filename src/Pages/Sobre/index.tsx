@@ -10,7 +10,7 @@ import Equipe from "./Components/Equipe";
 
 const Sobre: React.FC = () => {
   return (
-    <div className="bg-background text-black flex flex-col w-full">
+    <div aria-label="Sobre nós" className="bg-background text-black flex flex-col w-full">
       <HeroSection />
       <QuemSomos />
       <Historia />

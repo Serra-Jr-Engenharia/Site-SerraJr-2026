@@ -63,18 +63,18 @@ const GearsBackground: React.FC = () => {
   }, []);
 
   return (
-    <div className="gears-background">
+    <div className="gears-background" aria-hidden="true">
       <div className="gears-container">
-        <img src={gear1} alt="Engrenagem 1" className="gear gear1" />
-        <img src={gear2} alt="Engrenagem 2" className="gear gear2" />
-        <img src={gear3} alt="Engrenagem 3" className="gear gear3" />
-        <img src={gear4} alt="Engrenagem 4" className="gear gear4" />
-        <img src={gear5} alt="Engrenagem 5" className="gear gear5" />
-        <img src={gear6} alt="Engrenagem 6" className="gear gear6" />
-        <img src={gear7} alt="Engrenagem 7" className="gear gear7" />
-        <img src={gear8} alt="Engrenagem 8" className="gear gear8" />
-        <img src={gear9} alt="Engrenagem 9" className="gear gear9" />
-        <img src={gear10} alt="Engrenagem 10" className="gear gear10" />
+        <img src={gear1} alt="" className="gear gear1" />
+        <img src={gear2} alt="" className="gear gear2" />
+        <img src={gear3} alt="" className="gear gear3" />
+        <img src={gear4} alt="" className="gear gear4" />
+        <img src={gear5} alt="" className="gear gear5" />
+        <img src={gear6} alt="" className="gear gear6" />
+        <img src={gear7} alt="" className="gear gear7" />
+        <img src={gear8} alt="" className="gear gear8" />
+        <img src={gear9} alt="" className="gear gear9" />
+        <img src={gear10} alt="" className="gear gear10" />
       </div>
     </div>
   );

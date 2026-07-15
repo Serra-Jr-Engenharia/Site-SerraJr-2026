@@ -13,6 +13,7 @@ const Banner: React.FC = () =>{
             </p>
             <img
                 src={Img}
+                alt="Ilustração representando Engenharia da Computação"
                 className="w-[400px] h-[400px] mr-[5%] max-md:w-[300px] max-md:h-[300px] max-md:m-0"
             />
         </div>

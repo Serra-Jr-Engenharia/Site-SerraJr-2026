@@ -69,7 +69,7 @@ const Footer: React.FC = () => {
       </div>
 
       {/* Copyright */}
-      <div className="text-xs min-[1101px]:text-lg font-bold text-gray-400 mt-10 min-[1101px]:mt-12 pt-6 min-[1101px]:pt-8 border-t border-white/10">
+      <div aria-label="Copyright" className="text-xs min-[1101px]:text-lg font-bold text-gray-400 mt-10 min-[1101px]:mt-12 pt-6 min-[1101px]:pt-8 border-t border-white/10">
         © {currentYear} Serra Jr. Engenharia. Todos os direitos reservados.
       </div>
     </footer>

@@ -12,7 +12,7 @@ const ServiceCards: React.FC = () => {
       </div>
 
       <div className="mt-8 brutalist-card bg-white flex max-[1100px]:flex-col items-center justify-between gap-4 px-8 py-10">
-        <div>
+    <div aria-label="Cards de serviços">
           <span className="bg-secondary-fixed-dim border-3 border-black px-3 py-1 inline-block font-black text-sm">
             TEM UM PROJETO EM MENTE?
           </span>

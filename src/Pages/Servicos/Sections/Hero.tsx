@@ -1,6 +1,6 @@
 const Hero: React.FC = () => {
   return (
-    <div className="mb-12">
+    <div aria-label="Herói de serviços" className="mb-12">
       <span className="bg-tertiary-fixed border-4 border-black shadow-brutalist-1 px-3 py-1 inline-block -rotate-1 font-black text-xs mb-4">
         SERRA JR ENGENHARIA
       </span>
