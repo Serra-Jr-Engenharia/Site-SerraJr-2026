@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef, useCallback, useMemo } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { SLIDES } from "./slidesData";
+import { useReducedMotion } from "../../../../hooks/useReducedMotion";
 
 const memberModules = import.meta.glob("../../../../Assets/Membros/banner/*.webp", {
   eager: true,
@@ -26,7 +27,6 @@ function randomOrders(count: number): number[][] {
 const AUTOPLAY_MS = 5000;
 
 const Banner: React.FC = () => {
-  const navigate = useNavigate();
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
@@ -43,13 +43,10 @@ const Banner: React.FC = () => {
   );
   const goTo = useCallback((i: number) => setCurrentSlide(i), []);
 
-  const prefersReducedMotion = useRef(
-    typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches,
-  );
+  const reducedMotion = useReducedMotion();
 
   useEffect(() => {
-    if (isPaused || prefersReducedMotion.current) {
+    if (isPaused || reducedMotion) {
       if (intervalRef.current) clearInterval(intervalRef.current);
       return;
     }
@@ -59,22 +56,23 @@ const Banner: React.FC = () => {
     };
   }, [isPaused, next]);
 
-  const scrollToPortfolio = () => {
-    if (currentSlide === 0) {
-      navigate("/computacao#projetos");
-    } else {
-      const el = document.getElementById("portfolio");
-      if (el) el.scrollIntoView({ behavior: "smooth" });
-    }
-  };
+  const handleKeyDown = useCallback(
+    (e: React.KeyboardEvent) => {
+      if (e.key === "ArrowLeft") prev();
+      if (e.key === "ArrowRight") next();
+    },
+    [prev, next],
+  );
 
   return (
     <section
       aria-label="Apresentação dos serviços"
       aria-roledescription="carrossel"
+      tabIndex={0}
       className="relative w-full min-h-[90vh] border-b-[6px] border-black overflow-hidden bg-primary flex items-center"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
+      onKeyDown={handleKeyDown}
     >
       <div
         className="flex transition-transform duration-500 ease-in-out w-full relative z-10"
@@ -132,16 +130,16 @@ const Banner: React.FC = () => {
                     >
                       Iniciar Projeto
                     </Link>
-                    <button
-                      onClick={scrollToPortfolio}
-                      className="brutalist-button bg-secondary-container text-white text-base min-[1101px]:text-lg py-3 px-7 uppercase w-full min-[1101px]:w-auto cursor-pointer"
+                    <Link
+                      to={slide.portfolioUrl}
+                      className="brutalist-button bg-secondary-container text-black font-black text-base min-[1101px]:text-lg py-3 px-7 uppercase w-full min-[1101px]:w-auto cursor-pointer text-center no-underline"
                     >
                       Portfólio
-                    </button>
+                    </Link>
                   </div>
                 </div>
 
-                <div className="relative min-[1101px]:col-span-5 flex items-center justify-center py-12 min-h-130">
+                <div className="relative min-[1101px]:col-span-5 hidden min-[1101px]:flex items-center justify-center py-12 min-h-130">
                   <div className="brutalist-card bg-tertiary-fixed p-2.5 shadow-brutalist-2 -rotate-12 z-30 absolute left-[-12%] top-2 w-[78%]">
                     <img
                       src={MEMBER_IMAGES[slideImageOrders[idx][0]]}
