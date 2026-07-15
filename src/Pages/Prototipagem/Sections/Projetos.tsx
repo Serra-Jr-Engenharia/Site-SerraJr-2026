@@ -69,7 +69,7 @@ const Projetos: React.FC = () => {
   if (projectsData.length === 0) return null;
 
   return (
-    <section id="projetos" className="py-24 px-margin-mobile min-[1101px]:px-margin-desktop bg-surface-container-highest border-y-6 border-black relative overflow-hidden">
+    <section aria-label="Projetos de prototipagem" id="projetos" className="py-24 px-margin-mobile min-[1101px]:px-margin-desktop bg-surface-container-highest border-y-6 border-black relative overflow-hidden">
       <div className="absolute inset-0 graph-paper-bg opacity-30 z-0" />
       <div className="absolute top-12 left-8 min-[1101px]:left-16 z-[0] font-mono text-black/8 text-[100px] min-[1101px]:text-[150px] leading-none select-none pointer-events-none rotate-[-4deg]" aria-hidden="true">
         ⌀

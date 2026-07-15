@@ -77,7 +77,7 @@ const services: ServiceCard[] = [
 
 const Servicos: React.FC = () => {
   return (
-    <section
+    <section aria-label="Serviços do Serra Lab"
       id="servicos"
       className="py-24 px-margin-mobile min-[1101px]:px-margin-desktop bg-tertiary-fixed text-black relative overflow-hidden"
     >

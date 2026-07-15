@@ -71,7 +71,7 @@ const Projetos: React.FC = () => {
 
   if (projectsData.length === 0) {
     return (
-      <section
+      <section aria-label="Projetos de sistemas web"
         id="projetos"
         className="py-24 px-margin-mobile min-[1101px]:px-margin-desktop bg-surface-container-highest border-y-6 border-black relative overflow-hidden"
       >
