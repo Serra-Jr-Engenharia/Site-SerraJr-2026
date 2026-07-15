@@ -73,7 +73,7 @@ const Hero: React.FC = () => {
           </a>
         </div>
 
-        <div className="desktop:col-span-5 relative mt-12 desktop:mt-0 flex items-center justify-center">
+        <div className="desktop:col-span-5 relative mt-12 desktop:mt-0 max-desktop:hidden flex items-center justify-center">
           <div className="relative w-full aspect-square border-6 border-black bg-surface-variant p-4 shadow-brutalist-2 rotate-2 hover:rotate-0 transition-transform duration-500">
             <div className="absolute inset-0 m-4 border-2 border-dashed border-black" />
             <img
