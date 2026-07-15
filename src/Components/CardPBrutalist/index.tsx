@@ -31,12 +31,20 @@ const CardPBrutalist: React.FC<CardPBrutalistProps> = ({
 }) => {
   return (
     <div
+      role="button"
+      tabIndex={0}
       className={`relative cursor-pointer transition-all duration-300 flex flex-col items-center overflow-hidden font-black border-6 border-black shadow-brutalist-2
         ${isExpanded
           ? "w-[230px] h-[350px] bg-background justify-center"
           : "w-[100px] h-[350px] bg-primary justify-end"
         }`}
       onClick={onClick}
+      onKeyDown={(e: React.KeyboardEvent) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          onClick();
+        }
+      }}
     >
       {img && (
         <img
