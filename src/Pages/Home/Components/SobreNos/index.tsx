@@ -94,7 +94,7 @@ const SobreNos: React.FC = () => {
                             </div>
 
                             {/* EXCELÊNCIA */}
-                            <div className="brutalist-card bg-secondary-container text-white p-6 shadow-brutalist-3 transform hover:-translate-y-2 hover:-translate-x-2 transition-all">
+                            <div className="brutalist-card bg-secondary-container text-black font-black p-6 shadow-brutalist-3 transform hover:-translate-y-2 hover:-translate-x-2 transition-all">
                                 <div className="bg-tertiary-fixed w-16 h-16 border-4 border-black shadow-brutalist-1 flex items-center justify-center mb-6">
                                     <span className="material-symbols-outlined text-black text-4xl" aria-hidden="true">workspace_premium</span>
                                 </div>

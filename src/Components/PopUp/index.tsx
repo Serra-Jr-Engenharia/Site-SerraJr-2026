@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import { useFocusTrap } from "../../hooks/useFocusTrap";
 import linkedin from "../../Assets/Linkedin.svg";
 
 interface MemberInfo {
@@ -34,24 +35,21 @@ const Popup: React.FC<PopupProps> = ({
     setFullscreen(false);
   }, [title]);
 
+  useFocusTrap({ active: true, dialogRef: contentRef, onClose });
+
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
       if (e.key === "ArrowLeft") onPrev?.();
       if (e.key === "ArrowRight") onNext?.();
     };
     document.addEventListener("keydown", onKeyDown);
-
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-
-    contentRef.current?.focus();
-
     return () => {
       document.removeEventListener("keydown", onKeyDown);
       document.body.style.overflow = prevOverflow;
     };
-  }, [onClose, onPrev, onNext]);
+  }, [onPrev, onNext]);
 
   const handleOverlayClick: React.MouseEventHandler<HTMLDivElement> = (e) => {
     if (e.target === e.currentTarget) onClose();
@@ -117,7 +115,7 @@ const Popup: React.FC<PopupProps> = ({
           {title}
         </h2>
 
-        <div className="flex flex-col gap-4 px-6 pb-4 mb-2 flex-1 overflow-auto max-[500px]:px-4 max-[500px]:pb-3">
+        <div aria-live="polite" className="flex flex-col gap-4 px-6 pb-4 mb-2 flex-1 overflow-auto max-[500px]:px-4 max-[500px]:pb-3">
           {info && (
             <div className="relative z-[1] bg-tertiary-fixed border-4 border-black p-4">
               <p className="m-0 leading-relaxed text-black" style={{ fontSize: "clamp(0.9rem, 1.6vw, 1rem)" }}>

@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { useExitIntent } from "./useExitIntent";
+import { useFocusTrap } from "../../../../hooks/useFocusTrap";
 
 const ExitIntentModal: React.FC = () => {
   const { shouldShow, dismiss } = useExitIntent();
@@ -9,20 +10,11 @@ const ExitIntentModal: React.FC = () => {
 
   useEffect(() => {
     if (!shouldShow) return;
-
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") dismiss();
-    };
-
-    document.addEventListener("keydown", onKeyDown);
     document.body.style.overflow = "hidden";
-    dialogRef.current?.focus();
+    return () => { document.body.style.overflow = ""; };
+  }, [shouldShow]);
 
-    return () => {
-      document.removeEventListener("keydown", onKeyDown);
-      document.body.style.overflow = "";
-    };
-  }, [shouldShow, dismiss]);
+  useFocusTrap({ active: shouldShow, dialogRef, onClose: dismiss });
 
   if (!shouldShow) return null;
 
@@ -73,7 +65,7 @@ const ExitIntentModal: React.FC = () => {
             className="text-3xl min-[1101px]:text-4xl font-black uppercase text-black leading-[1.1] tracking-tighter max-w-lg"
           >
             Pronto para transformar sua{" "}
-            <span className="bg-secondary-container text-white px-3 border-4 border-black inline-block -rotate-1 shadow-brutalist-1">
+            <span className="bg-secondary-container text-black font-black px-3 border-4 border-black inline-block -rotate-1 shadow-brutalist-1">
               ideia
             </span>{" "}
             em projeto?
@@ -94,7 +86,7 @@ const ExitIntentModal: React.FC = () => {
             </button>
             <button
               onClick={handleOrcamento}
-              className="brutalist-button bg-secondary-container text-white px-8 py-4 uppercase font-black text-sm min-[1101px]:text-base flex items-center gap-2 justify-center"
+              className="brutalist-button bg-secondary-container text-black px-8 py-4 uppercase font-black text-sm min-[1101px]:text-base flex items-center gap-2 justify-center"
             >
               Pedir Orçamento
               <span className="material-symbols-outlined">arrow_forward</span>
