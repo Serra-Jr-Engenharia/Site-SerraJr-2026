@@ -35,8 +35,8 @@ const CardPBrutalist: React.FC<CardPBrutalistProps> = ({
       tabIndex={0}
       className={`relative cursor-pointer transition-all duration-300 flex flex-col items-center overflow-hidden font-black border-6 border-black shadow-brutalist-2
         ${isExpanded
-          ? "w-[230px] h-[350px] bg-background justify-center"
-          : "w-[100px] h-[350px] bg-primary justify-end"
+          ? "w-57.5 h-87.5 bg-background justify-center"
+          : "w-25 h-87.5 bg-primary justify-end"
         }`}
       onClick={onClick}
       onKeyDown={(e: React.KeyboardEvent) => {
@@ -51,7 +51,7 @@ const CardPBrutalist: React.FC<CardPBrutalistProps> = ({
           src={img}
           alt={title}
           className={`w-auto max-w-[85%] object-contain mb-4
-            h-[120px]
+            h-30
             ${isExpanded ? "block" : "hidden"}`}
         />
       )}
