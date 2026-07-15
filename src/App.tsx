@@ -20,8 +20,10 @@ import Automacao from './Pages/Automacao/index';
 import SerraLab from './Pages/SerraLab/index'
 import ErrorPage from './Pages/ErrorPage/index'
 import ScrollToTop from './Components/ScrollToTop';
+import { useReducedMotion } from './hooks/useReducedMotion';
 
 export default function App() {
+  useReducedMotion();
   return (
     <div className='App'>
       <Router basename="">

@@ -365,3 +365,13 @@ h1, h2, h3, h4, h5, h6 {
     background-size: 100% 90%;
   }
 }
+
+html.motion-reduce * {
+  animation-duration: 0.01ms !important;
+  transition-duration: 0.01ms !important;
+}
+
+html.motion-reduce .highlight-marker {
+  background-size: 100% 90% !important;
+  animation: none !important;
+}
