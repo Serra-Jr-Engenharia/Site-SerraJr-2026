@@ -89,6 +89,14 @@ src/
 └── 🚀 main.tsx         # Entry point
 ```
 
+<div align="center" style="border: 6px solid #000; padding: 24px; background: #fcf9f8; color: #000; margin: 32px 0;">
+
+## 📚 DOCUMENTAÇÃO
+
+</div>
+
+A documentação técnica completa do projeto está em [`documentacao/`](documentacao/), incluindo stack, arquitetura, rotas, componentes, hooks, design system e guia de manutenção.
+
 <div align="center" style="border: 6px solid #000; padding: 24px; background: #000; color: #fff; margin: 32px 0;">
 
 ## 🚀 COMO RODAR
@@ -119,8 +127,8 @@ npm run preview
 
 <div align="center">
 
-| Membro                                                                                                                                                       | Papel                       |
-| :----------------------------------------------------------------------------------------------------------------------------------------------------------- | :-------------------------- |
+| Membro                                                       | Papel                       |
+| :----------------------------------------------------------- | :-------------------------- |
 | [**Igor Carvalhaes**](https://github.com/igcarvalhaes)       | 🎨 Design e Desenvolvimento |
 | [**Kamay**](https://github.com/Kamay821)                     | 💻 Desenvolvimento          |
 | [**João Victor de Oliveira**](https://github.com/TheVicttor) | 💻 Desenvolvimento          |
@@ -135,19 +143,19 @@ npm run preview
 | Membro                                                       | Papel              |
 | :----------------------------------------------------------- | :----------------- |
 | [**João Victor de Oliveira**](https://github.com/TheVicttor) | 💻 Desenvolvimento |
-| [**Carolina Dornellas**](https://github.com/cdornellas)       | 💻 Desenvolvimento |
-| [**Matheus Lopes**](https://github.com/lopesmatheus1) | 💻 Desenvolvimento |
-| [**Bryan Angel**](https://github.com/BryanDevil12)    | 💻 Desenvolvimento |
+| [**Carolina Dornellas**](https://github.com/cdornellas)      | 💻 Desenvolvimento |
+| [**Matheus Lopes**](https://github.com/lopesmatheus1)        | 💻 Desenvolvimento |
+| [**Bryan Angel**](https://github.com/BryanDevil12)           | 💻 Desenvolvimento |
 | [**Wanessa de Souza**](https://github.com/wanessasfernandes) | 💻 Desenvolvimento |
-| [**Victor Hugo**](https://github.com/arsvictorhugo)    | 💻 Desenvolvimento |
-| [**Luis Eduardo**](https://github.com/EduH3435)        | 💻 Desenvolvimento |
-| [**Lorena**](https://github.com/lenaalves)             | 💻 Desenvolvimento |
+| [**Victor Hugo**](https://github.com/arsvictorhugo)          | 💻 Desenvolvimento |
+| [**Luis Eduardo**](https://github.com/EduH3435)              | 💻 Desenvolvimento |
+| [**Lorena**](https://github.com/lenaalves)                   | 💻 Desenvolvimento |
 
 </div>
 
 ---
 
 <div align="center" style="border: 6px solid #000; padding: 24px; background: #fcf9f8; margin: 24px 0;">
-Feito com ❤️ pela equipe de desenvolvimento da **Serra Jr. Engenharia**
+Feito com ❤️ pela equipe de desenvolvimento da Serra Jr. Engenharia
 
 </div>
