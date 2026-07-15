@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
+import { useReducedMotion } from "../../hooks/useReducedMotion";
 
 const TERMINAL_LINES = [
   "serra-jr@uerj:~$ cd /esta-pagina",
@@ -18,7 +19,7 @@ type TerminalState = {
 };
 
 export default function ErrorPage() {
-  const reduceMotion = usePrefersReducedMotion();
+  const reduceMotion = useReducedMotion();
   const [state, setState] = useState<TerminalState>(() => ({
     currentLineIndex: reduceMotion ? TERMINAL_LINES.length : 0,
     charCount: reduceMotion ? TERMINAL_LINES[0]?.length ?? 0 : 0,
@@ -79,6 +80,7 @@ export default function ErrorPage() {
 
       <div
         aria-label="Log do terminal"
+        aria-live="polite"
         className="w-full max-w-xl bg-black border-4 border-black shadow-brutalist-2"
       >
         <div className="flex items-center gap-2 px-3 py-2 bg-[#1a1a1a] border-b-2 border-[#333]">
@@ -139,17 +141,3 @@ function LinhaParcial({ linha, textoParcial }: { linha: string; textoParcial: st
   return <div className="text-[#7CFC7C]">{textoParcial}</div>;
 }
 
-function usePrefersReducedMotion(): boolean {
-  const [reduce, setReduce] = useState<boolean>(() =>
-    typeof window !== "undefined"
-      ? window.matchMedia("(prefers-reduced-motion: reduce)").matches
-      : false,
-  );
-  useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const handler = (e: MediaQueryListEvent) => setReduce(e.matches);
-    mq.addEventListener("change", handler);
-    return () => mq.removeEventListener("change", handler);
-  }, []);
-  return reduce;
-}
