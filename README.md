@@ -121,10 +121,10 @@ npm run preview
 
 | Membro                                                                                                                                                       | Papel                       |
 | :----------------------------------------------------------------------------------------------------------------------------------------------------------- | :-------------------------- |
-| [**Igor Carvalhaes**](https://github.com/igcarvalhaes) | 🎨 Design e Desenvolvimento |
-| [**Kamay**](https://github.com/Kamay821)               | 💻 Desenvolvimento          |
-| [**João Victor**](https://github.com/TheVicttor)       | 💻 Desenvolvimento          |
-| **João Henrique**                                       | 📢 Marketing                |
+| [**Igor Carvalhaes**](https://github.com/igcarvalhaes)       | 🎨 Design e Desenvolvimento |
+| [**Kamay**](https://github.com/Kamay821)                     | 💻 Desenvolvimento          |
+| [**João Victor de Oliveira**](https://github.com/TheVicttor) | 💻 Desenvolvimento          |
+| **João Henrique**                                            | 📢 Marketing                |
 
 </div>
 
@@ -132,10 +132,10 @@ npm run preview
 
 <div align="center">
 
-| Membro                  | Papel              |
-| :---------------------- | :----------------- |
-| João Victor de Oliveira | 💻 Desenvolvimento |
-| [**Carolina Dornellas**](https://github.com/cdornellas) | 💻 Desenvolvimento |
+| Membro                                                       | Papel              |
+| :----------------------------------------------------------- | :----------------- |
+| [**João Victor de Oliveira**](https://github.com/TheVicttor) | 💻 Desenvolvimento |
+| [**Carolina Dornellas**](https://github.com/cdornellas)       | 💻 Desenvolvimento |
 | [**Matheus Lopes**](https://github.com/lopesmatheus1) | 💻 Desenvolvimento |
 | [**Bryan Angel**](https://github.com/BryanDevil12)    | 💻 Desenvolvimento |
 | [**Wanessa de Souza**](https://github.com/wanessasfernandes) | 💻 Desenvolvimento |
