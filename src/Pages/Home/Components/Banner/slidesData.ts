@@ -11,6 +11,7 @@ export interface Slide {
   titleParts: { before: string; highlight: string; after: string };
   subtitle: string;
   cards: ServiceCard[];
+  portfolioUrl: string;
 }
 
 export const SLIDES: Slide[] = [
@@ -32,6 +33,7 @@ export const SLIDES: Slide[] = [
       { icon: "smartphone", label: "Aplicativos Mobile" },
       { icon: "memory", label: "Desenvolvimento de Hardware" },
     ],
+    portfolioUrl: "/websites#projetos",
   },
   {
     badge: "MECÂNICA",
@@ -51,6 +53,7 @@ export const SLIDES: Slide[] = [
       { icon: "architecture", label: "Desenho Técnico e Industrial" },
       { icon: "view_in_ar", label: "Prototipagem 3D" },
     ],
+    portfolioUrl: "/desenho-tecnico#projetos",
   },
   {
     badge: "SERRA LAB",
@@ -70,5 +73,6 @@ export const SLIDES: Slide[] = [
       { icon: "electrical_services", label: "Eletrônica e Soldagem" },
       { icon: "smart_toy", label: "Automação e Robótica" },
     ],
+    portfolioUrl: "/prototipagem#projetos",
   },
 ];
