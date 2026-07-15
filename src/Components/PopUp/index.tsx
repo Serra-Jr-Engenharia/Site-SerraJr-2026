@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { useFocusTrap } from "../../hooks/useFocusTrap";
-import linkedin from "../../Assets/Linkedin.svg";
+import linkedin from "../../Assets/Global/linkedin-orange.svg";
 
 interface MemberInfo {
   name: string;

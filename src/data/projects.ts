@@ -17,7 +17,7 @@ import prownovar from "../Assets/Computacao/prownovar.png";
 import etar from "../Assets/Computacao/etarserra 2023.png";
 import friburguense from "../Assets/Computacao/Friburguense.svg";
 import ppgctm from "../Assets/Computacao/Logo-PPG-CTM.png";
-import serra from "../Assets/serra.png";
+import serra from "../Assets/Projects/serra.png";
 import pagil from "../Assets/CompPage/pagil.svg";
 
 // ---------------------------------------------------------------------------
