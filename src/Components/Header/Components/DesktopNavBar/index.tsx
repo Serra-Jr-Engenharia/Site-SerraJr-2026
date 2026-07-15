@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from "react";
 import LogoSiteSerra from "../../../../Assets/Global/LogoSiteSerraJr.svg";
-import { Link, NavLink, useNavigate } from "react-router-dom";
+import { Link, NavLink, useNavigate, useMatch } from "react-router-dom";
 
 interface ServiceItem {
   label: string;
@@ -38,8 +38,11 @@ const SERVICE_GROUPS: ServiceGroup[] = [
 
 const DesktopNavBar: React.FC = () => {
   const [subMenu, setSubMenu] = useState(false);
-  const containerRef = useRef<HTMLDivElement>(null);
+  const containerRef = useRef<HTMLButtonElement>(null);
   const navigate = useNavigate();
+  const isHome = useMatch("/");
+  const isSobre = useMatch("/SobreNos");
+  const isAreas = useMatch("/servicos");
 
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
@@ -59,31 +62,26 @@ const DesktopNavBar: React.FC = () => {
 
       <ul className="flex items-center gap-6 list-none m-0 p-0">
         <li className="flex justify-center items-center list-none">
-          <NavLink to="/" className={({ isActive }) => `text-black font-black text-base uppercase px-2 py-1 border-b-4 border-black no-underline transition-all ${isActive ? 'bg-tertiary-fixed' : 'border-transparent hover:bg-primary-container hover:text-white hover:border-black hover:-translate-x-1 hover:-translate-y-1 hover:shadow-brutalist-1'}`}>HOME</NavLink>
+          <NavLink to="/" className={({ isActive }) => `text-black font-black text-base uppercase px-2 py-1 border-b-4 border-black no-underline transition-all ${isActive ? 'bg-tertiary-fixed' : 'border-transparent hover:bg-primary-container hover:text-white hover:border-black hover:-translate-x-1 hover:-translate-y-1 hover:shadow-brutalist-1'}`} aria-current={isHome ? "page" : undefined}>HOME</NavLink>
         </li>
         <li className="flex justify-center items-center list-none">
-          <NavLink to="/SobreNos" className={({ isActive }) => `text-black font-black text-base uppercase px-2 py-1 no-underline transition-all ${isActive ? 'bg-tertiary-fixed border-b-4 border-black' : 'border-[3px] border-transparent hover:bg-primary-container hover:text-white hover:border-black hover:-translate-x-1 hover:-translate-y-1 hover:shadow-brutalist-1'}`}>SOBRE NÓS</NavLink>
+          <NavLink to="/SobreNos" className={({ isActive }) => `text-black font-black text-base uppercase px-2 py-1 no-underline transition-all ${isActive ? 'bg-tertiary-fixed border-b-4 border-black' : 'border-[3px] border-transparent hover:bg-primary-container hover:text-white hover:border-black hover:-translate-x-1 hover:-translate-y-1 hover:shadow-brutalist-1'}`} aria-current={isSobre ? "page" : undefined}>SOBRE NÓS</NavLink>
         </li>
         <li className="flex justify-center items-center list-none">
-          <NavLink to="/servicos" className={({ isActive }) => `text-black font-black text-base uppercase px-2 py-1 no-underline transition-all ${isActive ? 'bg-tertiary-fixed border-b-4 border-black' : 'border-[3px] border-transparent hover:bg-primary-container hover:text-white hover:border-black hover:-translate-x-1 hover:-translate-y-1 hover:shadow-brutalist-1'}`}>ÁREAS</NavLink>
+          <NavLink to="/servicos" className={({ isActive }) => `text-black font-black text-base uppercase px-2 py-1 no-underline transition-all ${isActive ? 'bg-tertiary-fixed border-b-4 border-black' : 'border-[3px] border-transparent hover:bg-primary-container hover:text-white hover:border-black hover:-translate-x-1 hover:-translate-y-1 hover:shadow-brutalist-1'}`} aria-current={isAreas ? "page" : undefined}>ÁREAS</NavLink>
         </li>
         <li className="flex justify-center items-center list-none">
-          <div
+          <button
             ref={containerRef}
+            type="button"
             onClick={() => setSubMenu((prev) => !prev)}
             onKeyDown={(e) => {
-              if (e.key === "Enter" || e.key === " " || e.key === "Spacebar") {
-                e.preventDefault();
-                setSubMenu((prev) => !prev);
-              }
               if (e.key === "Escape") setSubMenu(false);
             }}
-            role="button"
-            tabIndex={0}
             aria-expanded={subMenu}
             aria-haspopup="true"
             aria-label="Serviços"
-            className="flex justify-center items-center cursor-pointer relative group"
+            className="flex justify-center items-center cursor-pointer relative group bg-transparent border-0 p-0"
           >
             <div className="flex justify-center items-center">
               <p className="text-black font-black text-base uppercase px-2 py-1 border-[3px] border-transparent group-hover:bg-primary-container group-hover:text-white group-hover:border-black group-hover:-translate-x-1 group-hover:-translate-y-1 group-hover:shadow-brutalist-1 transition-all">SERVIÇOS</p>
@@ -113,13 +111,13 @@ const DesktopNavBar: React.FC = () => {
                     >
                       <span className="material-symbols-outlined text-lg shrink-0" aria-hidden="true">{svc.icon}</span>
                       <span className="font-bold text-sm uppercase">{svc.label}</span>
-                    </button>
+          </button>
                   ))}
                 </div>
               ))}
             </div>
-          </div>
-        </li>
+            </button>
+          </li>
       </ul>
 
       <Link to="/contatos" className="brutalist-button bg-primary-container text-white text-base py-2 px-6 no-underline">
