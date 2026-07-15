@@ -68,13 +68,13 @@ export default function ErrorPage() {
   return (
     <section
       aria-label="Página não encontrada"
-      className="dot-grid-bg flex flex-col items-center justify-center min-h-[calc(100vh-90px-280px)] px-margin-mobile py-16 max-[1100px]:py-12 min-[1101px]:px-margin-desktop gap-8"
+      className="dot-grid-bg flex flex-col items-center justify-center min-h-[calc(100vh-90px-280px)] px-margin-mobile py-16 max-desktop:py-12 desktop:px-margin-desktop gap-8"
     >
       <span className="bg-tertiary-fixed text-black font-black text-sm uppercase tracking-wider py-1.5 px-3 border-4 border-black shadow-brutalist-1 rotate-3 inline-block">
         Página não encontrada
       </span>
 
-      <h1 className="text-primary font-black uppercase leading-[0.85] tracking-tighter text-[80px] min-[1101px]:text-[160px] [text-shadow:6px_6px_0_#000]">
+      <h1 className="text-primary font-black uppercase leading-[0.85] tracking-tighter text-[80px] desktop:text-[160px] [text-shadow:6px_6px_0_#000]">
         404
       </h1>
 
@@ -90,7 +90,7 @@ export default function ErrorPage() {
           <span className="ml-2 text-[11px] text-[#888]">serra-jr@uerj — bash</span>
         </div>
 
-        <div className="px-4 py-3 text-[10px] min-[1101px]:text-sm leading-relaxed">
+        <div className="px-4 py-3 text-[10px] desktop:text-sm leading-relaxed">
           {completedLines.map((linha, i) => (
             <LinhaTerminal key={i} linha={linha} />
           ))}

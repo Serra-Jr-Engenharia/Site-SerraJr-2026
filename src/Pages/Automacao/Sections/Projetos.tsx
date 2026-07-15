@@ -69,18 +69,18 @@ const Projetos: React.FC = () => {
   if (projectsData.length === 0) return null;
 
   return (
-    <section aria-label="Projetos de automação" id="projetos" className="py-24 px-margin-mobile min-[1101px]:px-margin-desktop bg-surface-container-highest border-y-6 border-black relative overflow-hidden">
+    <section aria-label="Projetos de automação" id="projetos" className="py-24 px-margin-mobile desktop:px-margin-desktop bg-surface-container-highest border-y-6 border-black relative overflow-hidden">
       <div className="absolute inset-0 graph-paper-bg opacity-30 z-0" />
-      <div className="absolute top-12 left-8 min-[1101px]:left-16 z-[0] font-mono text-black/8 text-[100px] min-[1101px]:text-[150px] leading-none select-none pointer-events-none rotate-[-4deg]" aria-hidden="true">
+      <div className="absolute top-12 left-8 desktop:left-16 z-[0] font-mono text-black/8 text-[100px] desktop:text-[150px] leading-none select-none pointer-events-none rotate-[-4deg]" aria-hidden="true">
         ⌀
       </div>
-      <div className="absolute bottom-12 right-8 min-[1101px]:bottom-20 min-[1101px]:right-16 z-[0] font-mono text-[11px] text-black/10 select-none pointer-events-none leading-relaxed" aria-hidden="true">
+      <div className="absolute bottom-12 right-8 desktop:bottom-20 desktop:right-16 z-[0] font-mono text-[11px] text-black/10 select-none pointer-events-none leading-relaxed" aria-hidden="true">
         <span>{"{"}</span><br/>
         <span>{"  \"status\": \"building\""}</span><br/>
         <span>{"}"}</span>
       </div>
       <div className="max-w-7xl mx-auto relative z-10">
-        <h2 className="text-[32px] min-[1101px]:text-[40px] font-black text-black uppercase mb-12 text-center">
+        <h2 className="text-[32px] desktop:text-[40px] font-black text-black uppercase mb-12 text-center">
           Projetos de{" "}
           <span className="bg-on-surface text-surface px-4 py-1 inline-block rotate-1">
             Impacto

@@ -27,7 +27,7 @@ const StackMarquee: React.FC = () => {
             <React.Fragment key={tool.name}>
               <div className="flex items-center gap-4 px-6 shrink-0">
                 <span className="material-symbols-outlined text-4xl leading-none shrink-0">{tool.icon}</span>
-                <span className="text-2xl min-[1101px]:text-3xl font-black uppercase tracking-tighter leading-none">{tool.name}</span>
+                <span className="text-2xl desktop:text-3xl font-black uppercase tracking-tighter leading-none">{tool.name}</span>
               </div>
               <div className="flex items-center shrink-0">
                 <span className={`w-4 h-4 rounded-full ${tool.dotColor}`} />

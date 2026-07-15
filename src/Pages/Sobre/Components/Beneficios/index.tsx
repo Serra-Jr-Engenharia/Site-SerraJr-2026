@@ -62,13 +62,13 @@ const CARDS: BenefitCard[] = [
 
 const Beneficios: React.FC = () => {
   return (
-    <section aria-label="Benefícios da federação" className="w-full dot-grid-bg border-y-[6px] border-black py-20 min-[1101px]:py-24">
-      <div className="max-w-7xl mx-auto px-margin-mobile min-[1101px]:px-margin-desktop">
-      <div className="mb-12 min-[1101px]:mb-16">
-        <h2 className="text-[28px] min-[1101px]:text-[40px] font-black uppercase text-black mb-6 max-w-4xl tracking-tighter leading-[0.95]">
+    <section aria-label="Benefícios da federação" className="w-full dot-grid-bg border-y-[6px] border-black py-20 desktop:py-24">
+      <div className="max-w-7xl mx-auto px-margin-mobile desktop:px-margin-desktop">
+      <div className="mb-12 desktop:mb-16">
+        <h2 className="text-[28px] desktop:text-[40px] font-black uppercase text-black mb-6 max-w-4xl tracking-tighter leading-[0.95]">
           O Que a Nossa Federação Significa Para o Seu Projeto?
         </h2>
-        <p className="text-lg min-[1101px]:text-xl font-bold text-black bg-white p-6 border-6 border-black shadow-brutalist-2 max-w-3xl leading-relaxed">
+        <p className="text-lg desktop:text-xl font-bold text-black bg-white p-6 border-6 border-black shadow-brutalist-2 max-w-3xl leading-relaxed">
           Para nós, a federação é a{" "}
           <span className="highlight-marker highlight-blue" style={{ animationDelay: "0.2s" }}>validação de que operamos com excelência</span>.{" "}
           Para a sua empresa, é a{" "}
@@ -79,7 +79,7 @@ const Beneficios: React.FC = () => {
         </p>
       </div>
 
-      <div className="grid grid-cols-1 min-[1101px]:grid-cols-3 gap-8">
+      <div className="grid grid-cols-1 desktop:grid-cols-3 gap-8">
         {CARDS.map((card, i) => (
           <div
             key={i}
@@ -96,7 +96,7 @@ const Beneficios: React.FC = () => {
               </h4>
             </div>
             <div className="p-6 flex-grow">
-              <h3 className="text-xl min-[1101px]:text-2xl font-black mb-4 uppercase text-black tracking-tight leading-tight">
+              <h3 className="text-xl desktop:text-2xl font-black mb-4 uppercase text-black tracking-tight leading-tight">
                 {card.title}
               </h3>
               <p className="text-base font-medium text-black leading-relaxed">

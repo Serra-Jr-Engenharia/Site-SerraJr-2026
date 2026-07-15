@@ -112,7 +112,7 @@ const Form: React.FC = () => {
           Envie uma Mensagem
         </h2>
       </div>
-      <form onSubmit={handleSubmit} className="p-8 min-[1101px]:p-10">
+      <form onSubmit={handleSubmit} className="p-8 desktop:p-10">
         {!EMAILJS_CONFIGURED && (
           <div className="mb-6 border-4 border-warning-container bg-yellow-100 p-4 text-sm font-black uppercase tracking-wide text-black">
             Envio de e-mail temporariamente indisponível.

@@ -79,35 +79,35 @@ const Servicos: React.FC = () => {
   return (
     <section aria-label="Serviços do Serra Lab"
       id="servicos"
-      className="py-24 px-margin-mobile min-[1101px]:px-margin-desktop bg-tertiary-fixed text-black relative overflow-hidden"
+      className="py-24 px-margin-mobile desktop:px-margin-desktop bg-tertiary-fixed text-black relative overflow-hidden"
     >
-      <div className="absolute top-8 right-8 min-[1101px]:top-16 min-[1101px]:right-16 z-[0] flex flex-col gap-2 font-mono text-[10px] text-on-surface/15 select-none pointer-events-none" aria-hidden="true">
+      <div className="absolute top-8 right-8 desktop:top-16 desktop:right-16 z-[0] flex flex-col gap-2 font-mono text-[10px] text-on-surface/15 select-none pointer-events-none" aria-hidden="true">
         <span>Nozzle: 210°C</span>
         <span>Bed: 60°C</span>
         <span>Layer: 124/180</span>
         <span>Fil: 12.4m</span>
       </div>
-      <div className="absolute top-16 left-16 z-[0] hidden min-[1101px]:flex items-center gap-4 text-on-surface/40 select-none pointer-events-none -rotate-12" aria-hidden="true">
+      <div className="absolute top-16 left-16 z-[0] hidden desktop:flex items-center gap-4 text-on-surface/40 select-none pointer-events-none -rotate-12" aria-hidden="true">
         <span className="material-symbols-outlined text-6xl" style={{fontVariationSettings:"'FILL' 1"}}>straighten</span>
         <span className="w-24 h-1 bg-on-surface/40" />
         <span className="font-bold text-lg font-mono">150mm</span>
       </div>
-      <div className="absolute bottom-20 left-12 min-[1101px]:bottom-32 min-[1101px]:left-20 z-[0] hidden min-[1101px]:flex items-center gap-4 text-on-surface/40 select-none pointer-events-none rotate-6" aria-hidden="true">
+      <div className="absolute bottom-20 left-12 desktop:bottom-32 desktop:left-20 z-[0] hidden desktop:flex items-center gap-4 text-on-surface/40 select-none pointer-events-none rotate-6" aria-hidden="true">
         <span className="material-symbols-outlined text-5xl" style={{fontVariationSettings:"'FILL' 1"}}>edit</span>
         <span className="font-bold text-base font-mono">2B · 0.3mm</span>
         <span className="w-16 h-1 bg-on-surface/40" />
       </div>
-      <div className="absolute top-1/3 left-8 z-[0] hidden min-[1101px]:flex flex-col items-center gap-2 text-on-surface/40 select-none pointer-events-none" aria-hidden="true">
+      <div className="absolute top-1/3 left-8 z-[0] hidden desktop:flex flex-col items-center gap-2 text-on-surface/40 select-none pointer-events-none" aria-hidden="true">
         <span className="material-symbols-outlined text-5xl" style={{fontVariationSettings:"'FILL' 1"}}>3d_rotation</span>
         <span className="w-1 h-20 bg-on-surface/40" />
         <span className="font-bold text-sm font-mono tracking-widest">XYZ</span>
       </div>
-      <div className="absolute bottom-12 right-12 min-[1101px]:bottom-24 min-[1101px]:right-24 z-[0] hidden min-[1101px]:flex items-center gap-3 text-on-surface/40 select-none pointer-events-none rotate-3" aria-hidden="true">
+      <div className="absolute bottom-12 right-12 desktop:bottom-24 desktop:right-24 z-[0] hidden desktop:flex items-center gap-3 text-on-surface/40 select-none pointer-events-none rotate-3" aria-hidden="true">
         <span className="font-bold text-base font-mono">∅ 12.7</span>
         <span className="w-14 h-1 bg-on-surface/40" />
         <span className="material-symbols-outlined text-4xl" style={{fontVariationSettings:"'FILL' 1"}}>precision_manufacturing</span>
       </div>
-      <div className="absolute top-1/2 right-12 z-[0] hidden min-[1101px]:flex flex-col gap-2 text-on-surface/40 select-none pointer-events-none -rotate-90 origin-right" aria-hidden="true">
+      <div className="absolute top-1/2 right-12 z-[0] hidden desktop:flex flex-col gap-2 text-on-surface/40 select-none pointer-events-none -rotate-90 origin-right" aria-hidden="true">
         <span className="font-bold text-xs tracking-[0.5em] uppercase font-mono">Section A-A</span>
       </div>
       <div className="max-w-7xl mx-auto relative z-10">
@@ -120,12 +120,12 @@ const Servicos: React.FC = () => {
               <span className="w-4 h-4 bg-tertiary-fixed border-2 border-black" />
               <span className="w-4 h-4 bg-primary border-2 border-black" />
             </div>
-            <div className="flex-1 text-center font-mono text-sm min-[1101px]:text-base text-tertiary-fixed font-bold tracking-tight">
+            <div className="flex-1 text-center font-mono text-sm desktop:text-base text-tertiary-fixed font-bold tracking-tight">
               <span className="text-primary-fixed">SERRALAB</span>
               <span className="text-surface-variant"> — </span>
               <span className="text-tertiary-fixed">[impressao_3D.gcode]</span>
             </div>
-            <div className="hidden min-[1101px]:flex items-center gap-2">
+            <div className="hidden desktop:flex items-center gap-2">
               <span className="material-symbols-outlined text-white text-base border-2 border-white px-0.5">minimize</span>
               <span className="material-symbols-outlined text-white text-base border-2 border-white px-0.5">crop_square</span>
               <span className="material-symbols-outlined text-white text-base border-2 border-white px-0.5">close</span>
@@ -142,9 +142,9 @@ const Servicos: React.FC = () => {
           </div>
 
           {/* Body */}
-          <div className="bg-black p-6 min-[1101px]:p-10">
+          <div className="bg-black p-6 desktop:p-10">
             {/* Status Panel */}
-            <div className="mb-8 grid grid-cols-1 min-[1101px]:grid-cols-2 gap-6 font-mono text-sm min-[1101px]:text-base">
+            <div className="mb-8 grid grid-cols-1 desktop:grid-cols-2 gap-6 font-mono text-sm desktop:text-base">
               {/* Left: Print Status */}
               <div className="border-2 border-surface-variant p-4">
                 <p className="text-primary-fixed font-bold mb-4 text-xs uppercase tracking-wider">
@@ -197,7 +197,7 @@ const Servicos: React.FC = () => {
             </div>
 
             {/* Service Cards - 4 + 3 grid */}
-            <div className="grid grid-cols-1 min-[1101px]:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 desktop:grid-cols-2 gap-6">
               {services.slice(0, 4).map((service) => (
                 <div
                   key={service.title}
@@ -228,7 +228,7 @@ const Servicos: React.FC = () => {
             </div>
 
             {/* Remaining 3 cards */}
-            <div className="grid grid-cols-1 min-[1101px]:grid-cols-3 gap-6 mt-6">
+            <div className="grid grid-cols-1 desktop:grid-cols-3 gap-6 mt-6">
               {services.slice(4).map((service) => (
                 <div
                   key={service.title}
@@ -259,7 +259,7 @@ const Servicos: React.FC = () => {
             </div>
 
             {/* Footer */}
-            <div className="mt-8 text-sm min-[1101px]:text-base">
+            <div className="mt-8 text-sm desktop:text-base">
               <p className="text-tertiary-fixed">
                 <span className="text-primary-fixed">serra@lab</span>
                 <span className="text-surface-variant">:</span>

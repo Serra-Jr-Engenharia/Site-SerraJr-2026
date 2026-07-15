@@ -41,13 +41,13 @@ const Equipe: React.FC = () => {
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
 
   return (
-    <section aria-label="Fotos de eventos" className="w-full dot-grid-bg border-y-[6px] border-black py-20 min-[1101px]:py-24">
-      <div className="max-w-7xl mx-auto px-margin-mobile min-[1101px]:px-margin-desktop">
-        <h2 className="bg-primary-container text-white font-black text-base min-[1101px]:text-xl uppercase tracking-wider py-2 px-5 border-4 border-black shadow-brutalist-2 -rotate-1 mx-auto w-fit">
+    <section aria-label="Fotos de eventos" className="w-full dot-grid-bg border-y-[6px] border-black py-20 desktop:py-24">
+      <div className="max-w-7xl mx-auto px-margin-mobile desktop:px-margin-desktop">
+        <h2 className="bg-primary-container text-white font-black text-base desktop:text-xl uppercase tracking-wider py-2 px-5 border-4 border-black shadow-brutalist-2 -rotate-1 mx-auto w-fit">
           Eventos
         </h2>
 
-        <div className="grid grid-cols-1 min-[1101px]:grid-cols-3 gap-8 mt-12">
+        <div className="grid grid-cols-1 desktop:grid-cols-3 gap-8 mt-12">
           {TEAM_PHOTOS.map((item, index) => (
             <button
               key={index}

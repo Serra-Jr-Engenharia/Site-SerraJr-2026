@@ -76,17 +76,17 @@ const CARDS: CultureCard[] = [
 
 const Cultura: React.FC = () => {
   return (
-    <section aria-label="Nossa cultura: missão, visão e valores" className="w-full dark-grid-bg border-t-[8px] border-primary-container border-b-[8px] border-primary-container py-20 min-[1101px]:py-24">
-      <div className="max-w-7xl mx-auto px-margin-mobile min-[1101px]:px-margin-desktop">
-        <h2 className="text-[32px] min-[1101px]:text-[56px] font-black uppercase mb-12 min-[1101px]:mb-16 text-center text-primary-fixed tracking-tighter">
+    <section aria-label="Nossa cultura: missão, visão e valores" className="w-full dark-grid-bg border-t-[8px] border-primary-container border-b-[8px] border-primary-container py-20 desktop:py-24">
+      <div className="max-w-7xl mx-auto px-margin-mobile desktop:px-margin-desktop">
+        <h2 className="text-[32px] desktop:text-[56px] font-black uppercase mb-12 desktop:mb-16 text-center text-primary-fixed tracking-tighter">
           Nossa Cultura
         </h2>
-        <div className="grid grid-cols-1 min-[1101px]:grid-cols-12 gap-8">
+        <div className="grid grid-cols-1 desktop:grid-cols-12 gap-8">
           {CARDS.map((card, i) => (
             <div
               key={i}
-              className={`min-[1101px]:col-span-4 bg-white border-6 border-black shadow-brutalist-3 p-8 hover:-translate-x-1 hover:-translate-y-1 hover:shadow-brutalist-heavy transition-all relative ${
-                card.offset ? "min-[1101px]:translate-y-8" : ""
+              className={`desktop:col-span-4 bg-white border-6 border-black shadow-brutalist-3 p-8 hover:-translate-x-1 hover:-translate-y-1 hover:shadow-brutalist-heavy transition-all relative ${
+                card.offset ? "desktop:translate-y-8" : ""
               }`}
             >
               <div

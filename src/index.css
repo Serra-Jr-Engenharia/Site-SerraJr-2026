@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Mobile breakpoint — todas as telas até 1100px (equivalente a max-desktop:) */
+@custom-media --mobile (max-width: 1100px);
+
 @theme {
   --color-serra-dark: #000d1a;
   --color-serra-cyan: #04add7;
@@ -45,6 +48,8 @@
   --spacing-unit: 4px;
 
   --font-display: "Space Grotesk", sans-serif;
+
+  --breakpoint-desktop: 1101px;
 }
 
 html, body{
@@ -81,7 +86,7 @@ html, body{
   font-weight: 600;
 }
 
-@media (max-width: 1100px) {
+@media (--mobile) {
   .writer {
     font-size: 16px;
   }
@@ -94,7 +99,7 @@ html, body{
   font-weight: 700;
 }
 
-@media (max-width: 1100px) {
+@media (--mobile) {
   .writer-home {
     font-size: 28px;
   }

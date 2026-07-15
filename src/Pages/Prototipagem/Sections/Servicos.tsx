@@ -50,8 +50,8 @@ const services: ServiceCard[] = [
 
 const Servicos: React.FC = () => {
   return (
-    <section aria-label="Serviços de prototipagem" id="servicos" className="py-24 px-margin-mobile min-[1101px]:px-margin-desktop bg-primary text-white relative overflow-hidden">
-      <div className="absolute top-8 right-8 min-[1101px]:top-16 min-[1101px]:right-16 z-[0] flex flex-col gap-2 font-mono text-[10px] text-white/10 select-none pointer-events-none" aria-hidden="true">
+    <section aria-label="Serviços de prototipagem" id="servicos" className="py-24 px-margin-mobile desktop:px-margin-desktop bg-primary text-white relative overflow-hidden">
+      <div className="absolute top-8 right-8 desktop:top-16 desktop:right-16 z-[0] flex flex-col gap-2 font-mono text-[10px] text-white/10 select-none pointer-events-none" aria-hidden="true">
         <span>T 210°C</span>
         <span>B 60°C</span>
         <span>± 0.10</span>
@@ -65,12 +65,12 @@ const Servicos: React.FC = () => {
               <span className="w-4 h-4 bg-tertiary-fixed border-2 border-black" />
               <span className="w-4 h-4 bg-primary border-2 border-black" />
             </div>
-            <div className="flex-1 text-center font-mono text-sm min-[1101px]:text-base text-tertiary-fixed font-bold tracking-tight">
+            <div className="flex-1 text-center font-mono text-sm desktop:text-base text-tertiary-fixed font-bold tracking-tight">
               <span className="text-primary-fixed">SERRACAD</span>
               <span className="text-surface-variant"> — </span>
               <span className="text-tertiary-fixed">[prototipagem.SLDPRT]</span>
             </div>
-            <div className="hidden min-[1101px]:flex items-center gap-2">
+            <div className="hidden desktop:flex items-center gap-2">
               <span className="material-symbols-outlined text-white text-base border-2 border-white px-0.5">minimize</span>
               <span className="material-symbols-outlined text-white text-base border-2 border-white px-0.5">crop_square</span>
               <span className="material-symbols-outlined text-white text-base border-2 border-white px-0.5">close</span>
@@ -83,8 +83,8 @@ const Servicos: React.FC = () => {
             <span className="material-symbols-outlined text-black text-xl border-2 border-black p-1 bg-background">fact_check</span>
             <span className="material-symbols-outlined text-black text-xl border-2 border-black p-1 bg-background">straighten</span>
           </div>
-          <div className="bg-black p-6 min-[1101px]:p-10">
-            <div className="grid grid-cols-1 min-[1101px]:grid-cols-2 gap-6">
+          <div className="bg-black p-6 desktop:p-10">
+            <div className="grid grid-cols-1 desktop:grid-cols-2 gap-6">
               {services.map((service) => (
                 <div key={service.title} className="bg-background border-4 border-black shadow-brutalist-1 hover:shadow-brutalist-2 hover:translate-y-[-2px] transition-all duration-200 flex flex-col overflow-hidden">
                   <div className={`${service.headerColor} border-b-4 border-black px-4 py-3 flex items-center gap-3`}>
@@ -105,7 +105,7 @@ const Servicos: React.FC = () => {
                 </div>
               ))}
             </div>
-            <div className="mt-8 text-sm min-[1101px]:text-base">
+            <div className="mt-8 text-sm desktop:text-base">
               <p className="text-tertiary-fixed">
                 <span className="text-primary-fixed">serra@mecanica</span>
                 <span className="text-surface-variant">:</span>

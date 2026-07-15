@@ -3,14 +3,14 @@ import { Link } from "react-router-dom";
 
 const CTA: React.FC = () => {
   return (
-    <section className="py-24 px-margin-mobile min-[1101px]:px-margin-desktop bg-black text-white relative overflow-hidden">
+    <section className="py-24 px-margin-mobile desktop:px-margin-desktop bg-black text-white relative overflow-hidden">
       <div className="absolute inset-0 graph-paper-bg-dark opacity-20 z-0" />
       <div className="max-w-4xl mx-auto relative z-10 text-center">
-        <h2 className="text-[40px] min-[1101px]:text-[64px] font-black uppercase leading-[1.1] mb-8">
+        <h2 className="text-[40px] desktop:text-[64px] font-black uppercase leading-[1.1] mb-8">
           Precisando de um<br />
           <span className="text-primary-fixed">website novo?</span>
         </h2>
-        <p className="text-lg min-[1101px]:text-xl text-surface-variant mb-12 max-w-2xl mx-auto">
+        <p className="text-lg desktop:text-xl text-surface-variant mb-12 max-w-2xl mx-auto">
           Deixe a nossa equipe desenvolver a presença digital perfeita para o seu negócio.
         </p>
         <Link

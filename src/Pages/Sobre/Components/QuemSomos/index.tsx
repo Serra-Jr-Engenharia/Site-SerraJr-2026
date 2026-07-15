@@ -37,36 +37,36 @@ const QuemSomos: React.FC = () => {
   return (
     <section
       aria-label="Quem nós somos"
-      className="w-full orange-grid-bg border-y-[6px] border-black py-20 min-[1101px]:py-24 relative overflow-hidden"
+      className="w-full orange-grid-bg border-y-[6px] border-black py-20 desktop:py-24 relative overflow-hidden"
     >
       {/* Carimbo "EJ FEDERADA" */}
       <div
-        className="absolute top-16 right-8 min-[1101px]:top-24 min-[1101px]:right-20 z-20 -rotate-12 pointer-events-none"
+        className="absolute top-16 right-8 desktop:top-24 desktop:right-20 z-20 -rotate-12 pointer-events-none"
         aria-hidden="true"
       >
         <div className="border-4 border-primary-container text-primary-container px-4 py-2 inline-flex flex-col items-center">
-          <span className="font-black text-2xl min-[1101px]:text-3xl uppercase tracking-tight leading-none">
+          <span className="font-black text-2xl desktop:text-3xl uppercase tracking-tight leading-none">
             EJ
           </span>
-          <span className="font-black text-sm min-[1101px]:text-base uppercase tracking-widest leading-none mt-1">
+          <span className="font-black text-sm desktop:text-base uppercase tracking-widest leading-none mt-1">
             Federada
           </span>
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-margin-mobile min-[1101px]:px-margin-desktop grid grid-cols-1 min-[1101px]:grid-cols-12 gap-gutter relative z-10 items-center">
-        <div className="min-[1101px]:col-span-5 flex flex-col justify-center">
-          <h2 className="text-[28px] min-[1101px]:text-[40px] font-black uppercase text-black bg-tertiary-fixed inline-block px-4 py-2 border-6 border-black shadow-brutalist-2 -rotate-2 w-fit">
+      <div className="max-w-7xl mx-auto px-margin-mobile desktop:px-margin-desktop grid grid-cols-1 desktop:grid-cols-12 gap-gutter relative z-10 items-center">
+        <div className="desktop:col-span-5 flex flex-col justify-center">
+          <h2 className="text-[28px] desktop:text-[40px] font-black uppercase text-black bg-tertiary-fixed inline-block px-4 py-2 border-6 border-black shadow-brutalist-2 -rotate-2 w-fit">
             Quem Nós Somos?
           </h2>
         </div>
-        <div className="relative min-[1101px]:col-span-7 bg-background p-8 border-6 border-black shadow-brutalist-heavy">
+        <div className="relative desktop:col-span-7 bg-background p-8 border-6 border-black shadow-brutalist-heavy">
           {/* Fita adesiva no topo do card */}
           <div
             className="washi-tape bg-secondary-fixed-dim"
             aria-hidden="true"
           />
-          <p className="text-lg min-[1101px]:text-xl font-bold text-black leading-relaxed">
+          <p className="text-lg desktop:text-xl font-bold text-black leading-relaxed">
             Trabalhamos com{" "}
             <span
               className="highlight-marker highlight-blue"
@@ -110,7 +110,7 @@ const QuemSomos: React.FC = () => {
 
       <div className="mt-16 relative z-10">
         <div className="text-center mb-8">
-          <span className="bg-primary-container text-white font-black text-sm min-[1101px]:text-base uppercase tracking-wider py-1.5 px-4 border-4 border-black shadow-brutalist-1 rotate-1 inline-block">
+          <span className="bg-primary-container text-white font-black text-sm desktop:text-base uppercase tracking-wider py-1.5 px-4 border-4 border-black shadow-brutalist-1 rotate-1 inline-block">
             Nossa Equipe
           </span>
         </div>

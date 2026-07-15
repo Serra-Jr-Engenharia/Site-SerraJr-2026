@@ -82,20 +82,20 @@ const Banner: React.FC = () => {
         {SLIDES.map((slide, idx) => (
           <div
             key={idx}
-            className="w-full shrink-0 flex items-center px-margin-mobile min-[1101px]:px-margin-desktop py-14"
+            className="w-full shrink-0 flex items-center px-margin-mobile desktop:px-margin-desktop py-14"
           >
             <div className="w-full max-w-360 mx-auto relative z-10">
-              <div className="grid grid-cols-1 min-[1101px]:grid-cols-12 gap-8 items-center">
+              <div className="grid grid-cols-1 desktop:grid-cols-12 gap-8 items-center">
                 <div
-                  className={`brutalist-card ${slide.cardColor} p-5 min-[1101px]:p-8 min-[1101px]:pr-14 shadow-brutalist-heavy relative min-[1101px]:col-span-7`}
+                  className={`brutalist-card ${slide.cardColor} p-5 desktop:p-8 desktop:pr-14 shadow-brutalist-heavy relative desktop:col-span-7`}
                 >
                   <div
-                    className={`absolute -top-8 -right-16 max-[1100px]:-top-4 max-[1100px]:-right-2 ${slide.badgeColor} border-[6px] border-black max-[1100px]:border-4 px-4 py-1.5 max-[1100px]:px-2 max-[1100px]:py-1 font-black text-lg max-[1100px]:text-xs rotate-3 z-10 shadow-brutalist-2`}
+                    className={`absolute -top-8 -right-16 max-desktop:-top-4 max-desktop:-right-2 ${slide.badgeColor} border-[6px] border-black max-desktop:border-4 px-4 py-1.5 max-desktop:px-2 max-desktop:py-1 font-black text-lg max-desktop:text-xs rotate-3 z-10 shadow-brutalist-2`}
                   >
                     {slide.badge}
                   </div>
 
-                  <h1 className="text-[36px] min-[1101px]:text-[44px] lg:text-[52px] font-black text-black mb-5 uppercase leading-[0.9] tracking-tighter">
+                  <h1 className="text-[36px] desktop:text-[44px] lg:text-[52px] font-black text-black mb-5 uppercase leading-[0.9] tracking-tighter">
                     {slide.titleParts.before}{" "}
                     <span className="bg-primary-container text-white px-3 border-[6px] border-black inline-block -rotate-2 my-1 shadow-brutalist-2">
                       {slide.titleParts.highlight}
@@ -103,11 +103,11 @@ const Banner: React.FC = () => {
                     {slide.titleParts.after}
                   </h1>
 
-                  <p className="text-lg min-[1101px]:text-xl font-bold text-black mb-6 max-w-full border-l-8 border-secondary-container pl-6 bg-white py-1.5">
+                  <p className="text-lg desktop:text-xl font-bold text-black mb-6 max-w-full border-l-8 border-secondary-container pl-6 bg-white py-1.5">
                     {slide.subtitle}
                   </p>
 
-                  <div className="grid grid-cols-1 min-[1101px]:grid-cols-2 gap-4 mb-6">
+                  <div className="grid grid-cols-1 desktop:grid-cols-2 gap-4 mb-6">
                     {slide.cards.map((card, i) => (
                       <div
                         key={i}
@@ -116,30 +116,30 @@ const Banner: React.FC = () => {
                         <span className="material-symbols-outlined text-black text-2xl" aria-hidden="true">
                           {card.icon}
                         </span>
-                        <span className="font-bold text-sm min-[1101px]:text-base uppercase tracking-tight text-black">
+                        <span className="font-bold text-sm desktop:text-base uppercase tracking-tight text-black">
                           {card.label}
                         </span>
                       </div>
                     ))}
                   </div>
 
-                  <div className="flex flex-col min-[1101px]:flex-row gap-4">
+                  <div className="flex flex-col desktop:flex-row gap-4">
                     <Link
                       to="/contatos"
-                      className="brutalist-button bg-primary-container text-white text-base min-[1101px]:text-lg py-3 px-7 uppercase w-full min-[1101px]:w-auto text-center"
+                      className="brutalist-button bg-primary-container text-white text-base desktop:text-lg py-3 px-7 uppercase w-full desktop:w-auto text-center"
                     >
                       Iniciar Projeto
                     </Link>
                     <Link
                       to={slide.portfolioUrl}
-                      className="brutalist-button bg-secondary-container text-black font-black text-base min-[1101px]:text-lg py-3 px-7 uppercase w-full min-[1101px]:w-auto cursor-pointer text-center no-underline"
+                      className="brutalist-button bg-secondary-container text-black font-black text-base desktop:text-lg py-3 px-7 uppercase w-full desktop:w-auto cursor-pointer text-center no-underline"
                     >
                       Portfólio
                     </Link>
                   </div>
                 </div>
 
-                <div className="relative min-[1101px]:col-span-5 hidden min-[1101px]:flex items-center justify-center py-12 min-h-130">
+                <div className="relative desktop:col-span-5 hidden desktop:flex items-center justify-center py-12 min-h-130">
                   <div className="brutalist-card bg-tertiary-fixed p-2.5 shadow-brutalist-2 -rotate-12 z-30 absolute left-[-12%] top-2 w-[78%]">
                     <img
                       src={MEMBER_IMAGES[slideImageOrders[idx][0]]}

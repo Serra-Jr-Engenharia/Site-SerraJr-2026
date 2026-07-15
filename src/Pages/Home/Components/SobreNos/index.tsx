@@ -5,11 +5,11 @@ import Membros2024 from '../../../../Assets/SobreNos/membros-2.webp';
 
 const SobreNos: React.FC = () => {
     return (
-        <section aria-label="Sobre a Serra Jr. Engenharia" className="relative w-full py-20 px-margin-mobile min-[1101px]:px-margin-desktop dot-grid-bg-yellow">
+        <section aria-label="Sobre a Serra Jr. Engenharia" className="relative w-full py-20 px-margin-mobile desktop:px-margin-desktop dot-grid-bg-yellow">
             <div className="w-full max-w-360 mx-auto relative z-10">
-                <div className="grid grid-cols-1 min-[1101px]:grid-cols-12 gap-8 items-start">
+                <div className="grid grid-cols-1 desktop:grid-cols-12 gap-8 items-start">
                     {/* Fotos P&B à esquerda */}
-                    <div className="min-[1101px]:col-span-5 max-[1100px]:order-2 flex flex-col gap-6">
+                    <div className="desktop:col-span-5 max-desktop:order-2 flex flex-col gap-6">
                         <div>
                             <div className="brutalist-card bg-white p-3 shadow-brutalist-heavy">
                                 <img
@@ -51,9 +51,9 @@ const SobreNos: React.FC = () => {
                     </div>
 
                     {/* Conteúdo à direita */}
-                    <div className="min-[1101px]:col-span-7 max-[1100px]:order-1 flex flex-col gap-8">
+                    <div className="desktop:col-span-7 max-desktop:order-1 flex flex-col gap-8">
                         {/* Badge rotacionado */}
-                        <div className="relative max-[1100px]:text-center">
+                        <div className="relative max-desktop:text-center">
                             <div className="bg-primary-container text-white border-[6px] border-black px-6 py-3 font-black text-2xl rotate-3 inline-block shadow-brutalist-2">
                                 SOBRE A SERRA JR
                             </div>
@@ -61,7 +61,7 @@ const SobreNos: React.FC = () => {
 
                         {/* Card branco com texto */}
                         <div className="brutalist-card bg-white p-8 shadow-brutalist-3">
-                            <p className="text-lg min-[1101px]:text-xl font-bold leading-relaxed text-black">
+                            <p className="text-lg desktop:text-xl font-bold leading-relaxed text-black">
                                 A Serra Jr. Engenharia é uma{" "}
                                 <span className="highlight-marker highlight-yellow" style={{ animationDelay: "0.2s" }}>empresa júnior</span>{" "}
                                 vinculada à UERJ - Instituto Politécnico do Rio de Janeiro, em Nova Friburgo, com{" "}
@@ -83,7 +83,7 @@ const SobreNos: React.FC = () => {
                         </div>
 
                         {/* Cards INOVAÇÃO e EXCELÊNCIA */}
-                        <div className="grid grid-cols-1 min-[1101px]:grid-cols-2 gap-6">
+                        <div className="grid grid-cols-1 desktop:grid-cols-2 gap-6">
                             {/* INOVAÇÃO */}
                             <div className="brutalist-card bg-primary-container text-white p-6 shadow-brutalist-3 transform hover:-translate-y-2 hover:-translate-x-2 transition-all">
                                 <div className="bg-tertiary-fixed w-16 h-16 border-4 border-black shadow-brutalist-1 flex items-center justify-center mb-6">

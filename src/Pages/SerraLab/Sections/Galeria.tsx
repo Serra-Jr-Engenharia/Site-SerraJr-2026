@@ -36,10 +36,10 @@ const Galeria: React.FC = () => {
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
 
   return (
-    <section className="py-24 px-margin-mobile min-[1101px]:px-margin-desktop bg-surface-container-highest border-y-6 border-black relative overflow-hidden">
+    <section className="py-24 px-margin-mobile desktop:px-margin-desktop bg-surface-container-highest border-y-6 border-black relative overflow-hidden">
       <div className="absolute inset-0 dot-grid-bg diagonal-stripe-bg opacity-40 z-0" />
       <div className="max-w-7xl mx-auto relative z-10">
-        <h2 className="text-[32px] min-[1101px]:text-[40px] font-black text-black uppercase mb-16 text-center">
+        <h2 className="text-[32px] desktop:text-[40px] font-black text-black uppercase mb-16 text-center">
           Conheça o{" "}
           <span className="bg-on-surface text-surface px-4 py-1 inline-block -rotate-1">
             Serra Lab
@@ -61,7 +61,7 @@ const Galeria: React.FC = () => {
                 <div className="relative w-full h-[220px] overflow-hidden border-4 border-black">
                   <img
                     src={card.image}
-                    alt="Espaço Serra Lab"
+                    alt={`Serra Lab — ${card.text.split(".")[0].toLowerCase()}`}
                     className="w-full h-full object-cover hover:opacity-85 transition-opacity"
                   />
                 </div>

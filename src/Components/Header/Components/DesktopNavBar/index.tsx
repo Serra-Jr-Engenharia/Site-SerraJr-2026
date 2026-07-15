@@ -38,7 +38,7 @@ const SERVICE_GROUPS: ServiceGroup[] = [
 
 const DesktopNavBar: React.FC = () => {
   const [subMenu, setSubMenu] = useState(false);
-  const containerRef = useRef<HTMLButtonElement>(null);
+  const containerRef = useRef<HTMLLIElement>(null);
   const navigate = useNavigate();
   const isHome = useMatch("/");
   const isSobre = useMatch("/SobreNos");
@@ -55,7 +55,7 @@ const DesktopNavBar: React.FC = () => {
   }, []);
 
   return (
-    <div className="flex items-center justify-between flex-1 w-full max-[1100px]:hidden">
+    <div className="flex items-center justify-between flex-1 w-full max-desktop:hidden">
       <Link to="/" className="bg-primary-container border-[6px] border-black shadow-brutalist-1 p-1.5 hover:-translate-x-1 hover:-translate-y-1 hover:shadow-brutalist-2 transition-all">
         <img className="w-32 h-auto block" src={LogoSiteSerra} alt="Logo Serra Jr. Engenharia - página inicial" />
       </Link>
@@ -70,9 +70,8 @@ const DesktopNavBar: React.FC = () => {
         <li className="flex justify-center items-center list-none">
           <NavLink to="/servicos" className={({ isActive }) => `text-black font-black text-base uppercase px-2 py-1 no-underline transition-all ${isActive ? 'bg-tertiary-fixed border-b-4 border-black' : 'border-[3px] border-transparent hover:bg-primary-container hover:text-white hover:border-black hover:-translate-x-1 hover:-translate-y-1 hover:shadow-brutalist-1'}`} aria-current={isAreas ? "page" : undefined}>ÁREAS</NavLink>
         </li>
-        <li className="flex justify-center items-center list-none">
+        <li className="flex justify-center items-center list-none relative" ref={containerRef}>
           <button
-            ref={containerRef}
             type="button"
             onClick={() => setSubMenu((prev) => !prev)}
             onKeyDown={(e) => {
@@ -80,44 +79,51 @@ const DesktopNavBar: React.FC = () => {
             }}
             aria-expanded={subMenu}
             aria-haspopup="true"
-            aria-label="Serviços"
-            className="flex justify-center items-center cursor-pointer relative group bg-transparent border-0 p-0"
+            aria-label={subMenu ? "Fechar menu de serviços" : "Abrir menu de serviços"}
+            className="flex justify-center items-center cursor-pointer group bg-transparent border-0 p-0"
           >
             <div className="flex justify-center items-center">
-              <p className="text-black font-black text-base uppercase px-2 py-1 border-[3px] border-transparent group-hover:bg-primary-container group-hover:text-white group-hover:border-black group-hover:-translate-x-1 group-hover:-translate-y-1 group-hover:shadow-brutalist-1 transition-all">SERVIÇOS</p>
+              <p className={`text-black font-black text-base uppercase px-2 py-1 border-[3px] transition-all ${subMenu ? 'bg-primary-container text-white border-black -translate-x-1 -translate-y-1 shadow-brutalist-1' : 'border-transparent group-hover:bg-primary-container group-hover:text-white group-hover:border-black group-hover:-translate-x-1 group-hover:-translate-y-1 group-hover:shadow-brutalist-1'}`}>SERVIÇOS</p>
               <span className={`material-symbols-outlined text-black text-lg transition-transform duration-300 ${subMenu ? 'rotate-180' : ''}`} aria-hidden="true">
                 expand_more
               </span>
             </div>
+          </button>
 
-            <div className={`absolute top-[calc(100%+12px)] left-1/2 -translate-x-1/2 min-w-56 w-max bg-white border-[6px] border-black shadow-brutalist-3 overflow-hidden z-50 ${subMenu ? 'opacity-100 visible pointer-events-auto animate-[fade-down_0.25s_ease_forwards]' : 'opacity-0 invisible pointer-events-none transition-[opacity,visibility] duration-200'}`}>
-              {SERVICE_GROUPS.map((group, gi) => (
-                <div key={gi} className={`${group.bgColor || "bg-white"} ${gi > 0 ? "border-t-4 border-black" : ""}`}>
-                  {group.label && (
-                    <div className="px-4 pt-2 pb-1">
-                      <span className="font-black text-[10px] text-black/50 uppercase tracking-widest">{group.label}</span>
-                    </div>
-                  )}
-                  {group.items.map((svc) => (
-                    <button
-                      key={svc.to}
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
+          <div className={`absolute top-[calc(100%+12px)] left-1/2 -translate-x-1/2 min-w-56 w-max bg-white border-[6px] border-black shadow-brutalist-3 overflow-hidden z-50 ${subMenu ? 'opacity-100 visible pointer-events-auto animate-[fade-down_0.25s_ease_forwards]' : 'opacity-0 invisible pointer-events-none transition-[opacity,visibility] duration-200'}`}>
+            {SERVICE_GROUPS.map((group, gi) => (
+              <div key={gi} className={`${group.bgColor || "bg-white"} ${gi > 0 ? "border-t-4 border-black" : ""}`}>
+                {group.label && (
+                  <div className="px-4 pt-2 pb-1">
+                    <span className="font-black text-[10px] text-black/50 uppercase tracking-widest">{group.label}</span>
+                  </div>
+                )}
+                {group.items.map((svc) => (
+                  <div
+                    key={svc.to}
+                    role="button"
+                    tabIndex={0}
+                    onClick={() => {
+                      setSubMenu(false);
+                      navigate(svc.to);
+                    }}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
                         setSubMenu(false);
                         navigate(svc.to);
-                      }}
-                      className="flex items-center gap-3 px-4 py-2.5 border-b-2 border-black/10 hover:bg-black hover:text-white hover:-translate-x-1 transition-all cursor-pointer last:border-b-0 w-full text-left"
-                    >
-                      <span className="material-symbols-outlined text-lg shrink-0" aria-hidden="true">{svc.icon}</span>
-                      <span className="font-bold text-sm uppercase">{svc.label}</span>
-          </button>
-                  ))}
-                </div>
-              ))}
-            </div>
-            </button>
-          </li>
+                      }
+                    }}
+                    className="flex items-center gap-3 px-4 py-2.5 border-b-2 border-black/10 hover:bg-black hover:text-white hover:-translate-x-1 transition-all cursor-pointer last:border-b-0 w-full text-left"
+                  >
+                    <span className="material-symbols-outlined text-lg shrink-0" aria-hidden="true">{svc.icon}</span>
+                    <span className="font-bold text-sm uppercase">{svc.label}</span>
+                  </div>
+                ))}
+              </div>
+            ))}
+          </div>
+        </li>
       </ul>
 
       <Link to="/contatos" className="brutalist-button bg-primary-container text-white text-base py-2 px-6 no-underline">

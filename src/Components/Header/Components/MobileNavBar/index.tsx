@@ -11,7 +11,7 @@ const MobileNavBar: React.FC<MobileNavBar> = ({status, toogle}) =>{
         <nav
             id="mobile-nav"
             aria-label="Menu mobile"
-            className={`absolute top-[90px] left-0 w-full bg-white border-b-[6px] border-black shadow-brutalist-2 min-[1101px]:hidden ${status ? 'opacity-100 visible pointer-events-auto transition-opacity duration-200' : 'opacity-0 invisible pointer-events-none transition-opacity duration-200'}`}
+            className={`absolute top-[90px] left-0 w-full bg-white border-b-[6px] border-black shadow-brutalist-2 desktop:hidden transition-all duration-300 ease-out ${status ? 'opacity-100 translate-y-0 visible pointer-events-auto' : 'opacity-0 -translate-y-4 invisible pointer-events-none duration-200'}`}
         >
             <ul role="list" className="m-0 p-0 list-none">
                 <li>

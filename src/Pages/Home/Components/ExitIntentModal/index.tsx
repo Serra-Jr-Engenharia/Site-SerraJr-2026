@@ -43,7 +43,7 @@ const ExitIntentModal: React.FC = () => {
       <div
         ref={dialogRef}
         tabIndex={-1}
-        className="brutalist-card bg-tertiary-fixed border-6 border-black shadow-brutalist-heavy max-w-2xl w-full p-8 min-[1101px]:p-12 relative outline-none animate-[scaleIn_0.3s_ease]"
+        className="brutalist-card bg-tertiary-fixed border-6 border-black shadow-brutalist-heavy max-w-2xl w-full p-8 desktop:p-12 relative outline-none animate-[scaleIn_0.3s_ease]"
         onClick={(e) => e.stopPropagation()}
       >
         <button
@@ -62,7 +62,7 @@ const ExitIntentModal: React.FC = () => {
 
           <h2
             id="exit-modal-title"
-            className="text-3xl min-[1101px]:text-4xl font-black uppercase text-black leading-[1.1] tracking-tighter max-w-lg"
+            className="text-3xl desktop:text-4xl font-black uppercase text-black leading-[1.1] tracking-tighter max-w-lg"
           >
             Pronto para transformar sua{" "}
             <span className="bg-secondary-container text-black font-black px-3 border-4 border-black inline-block -rotate-1 shadow-brutalist-1">
@@ -71,22 +71,22 @@ const ExitIntentModal: React.FC = () => {
             em projeto?
           </h2>
 
-          <p className="text-base min-[1101px]:text-lg text-black font-bold max-w-md">
+          <p className="text-base desktop:text-lg text-black font-bold max-w-md">
             Nossa equipe de engenharia está pronta para tirar seu projeto do papel.
             Conheça nossos serviços ou peça um orçamento sem compromisso.
           </p>
 
-          <div className="flex flex-col min-[1101px]:flex-row gap-4 w-full min-[1101px]:w-auto">
+          <div className="flex flex-col desktop:flex-row gap-4 w-full desktop:w-auto">
             <button
               onClick={handleServicos}
-              className="brutalist-button bg-primary text-white px-8 py-4 uppercase font-black text-sm min-[1101px]:text-base flex items-center gap-2 justify-center"
+              className="brutalist-button bg-primary text-white px-8 py-4 uppercase font-black text-sm desktop:text-base flex items-center gap-2 justify-center"
             >
               Ver Serviços
               <span className="material-symbols-outlined">arrow_forward</span>
             </button>
             <button
               onClick={handleOrcamento}
-              className="brutalist-button bg-secondary-container text-black px-8 py-4 uppercase font-black text-sm min-[1101px]:text-base flex items-center gap-2 justify-center"
+              className="brutalist-button bg-secondary-container text-black px-8 py-4 uppercase font-black text-sm desktop:text-base flex items-center gap-2 justify-center"
             >
               Pedir Orçamento
               <span className="material-symbols-outlined">arrow_forward</span>

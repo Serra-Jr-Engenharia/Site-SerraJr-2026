@@ -53,14 +53,14 @@ const Historia: React.FC = () => {
   return (
     <section
       aria-label="Nossa história"
-      className="w-full graph-paper-bg graph-paper-fade py-20 min-[1101px]:py-24"
+      className="w-full graph-paper-bg graph-paper-fade py-20 desktop:py-24"
     >
-      <div className="max-w-7xl mx-auto px-margin-mobile min-[1101px]:px-margin-desktop">
-        <h2 className="bg-tertiary-fixed text-black font-black text-base min-[1101px]:text-xl uppercase tracking-wider py-2 px-5 border-4 border-black shadow-brutalist-2 rotate-1 mb-10 min-[1101px]:mb-12 inline-block">
+      <div className="max-w-7xl mx-auto px-margin-mobile desktop:px-margin-desktop">
+        <h2 className="bg-tertiary-fixed text-black font-black text-base desktop:text-xl uppercase tracking-wider py-2 px-5 border-4 border-black shadow-brutalist-2 rotate-1 mb-10 desktop:mb-12 inline-block">
           Nossa História
         </h2>
 
-        <div className="grid grid-cols-1 min-[1101px]:grid-cols-3 gap-10 min-[1101px]:gap-8">
+        <div className="grid grid-cols-1 desktop:grid-cols-3 gap-10 desktop:gap-8">
           {CARDS.map((item) => (
             <div
               key={item.id}
@@ -84,7 +84,7 @@ const Historia: React.FC = () => {
                 />
               </button>
 
-              <p className="text-sm min-[1101px]:text-base font-bold text-black leading-relaxed text-justify">
+              <p className="text-sm desktop:text-base font-bold text-black leading-relaxed text-justify">
                 {item.texto}
               </p>
 
