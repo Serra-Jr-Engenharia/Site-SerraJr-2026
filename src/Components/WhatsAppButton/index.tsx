@@ -7,13 +7,13 @@ const WhatsAppButton: React.FC = () => {
   const whatsappLink = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
 
   return (
-    <div className="fixed bottom-[30px] right-[30px] z-[999] animate-wa-fade-in max-[768px]:bottom-5 max-[768px]:right-5">
+    <div className="fixed bottom-[30px] right-[30px] z-[999] animate-wa-pulse max-[768px]:bottom-5 max-[768px]:right-5">
       <a
         href={whatsappLink}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Abrir WhatsApp"
-        className="flex items-center justify-center w-[60px] h-[60px] bg-gradient-to-br from-[#25d366] to-[#20ba5c] rounded-full shadow-lg transition-all duration-300 hover:scale-110 hover:shadow-xl active:scale-95 max-[768px]:w-[55px] max-[768px]:h-[55px]"
+        className="flex items-center justify-center w-[60px] h-[60px] bg-[#25d366] border-4 border-black shadow-brutalist-2 transition-all duration-300 hover:animate-none hover:-translate-y-0.5 hover:shadow-brutalist-3 active:translate-y-1 active:shadow-brutalist-1 max-[768px]:w-[55px] max-[768px]:h-[55px]"
       >
         <img
           src={WhatsAppIcon}

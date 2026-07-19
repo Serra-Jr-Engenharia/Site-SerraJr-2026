@@ -1,35 +1,34 @@
-import React, { useState } from "react";
-import LogoSiteSerra from "../../../Assets/Global/LogoSiteSerraJr.svg";
-
+import React, { useState, useEffect } from "react";
 import DesktopNavBar from "../Components/DesktopNavBar";
 import MobileNavBar from "../Components/MobileNavBar";
 import MenuButton from "../Components/MenuButton";
-
-import { Link } from "react-router-dom";
-
 const Header: React.FC = () => {
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const [toggleMenu, setToggleMenu] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   return (
-    <div className="w-full h-[17vh] bg-serra-dark flex justify-center items-center gap-8 box-border max-[1024px]:justify-start">
-      <Link to="/">
-        <img className="w-48 h-44 ml-12 max-[1100px]:w-36 max-[1100px]:h-32 lg:hidden" src={LogoSiteSerra} alt="Logo Serra Jr" />
-      </Link>
-
-      <div
-        className="ml-auto mr-6"
-        onClick={() => {
-          setToggleMenu(!toggleMenu);
-        }}
-      >
-        <MenuButton status={toggleMenu} />
-      </div>
-
+    <nav
+      aria-label="Navegação principal"
+      className={`sticky top-0 w-full z-50 border-b-[6px] border-black flex justify-between items-center h-[90px] px-margin-mobile desktop:px-margin-desktop max-w-full mx-auto transition-[background-color,backdrop-filter,box-shadow] duration-300 ${
+        scrolled
+          ? "bg-white/85 backdrop-blur-md shadow-brutalist-1"
+          : "bg-white shadow-brutalist-2"
+      }`}
+    >
       <DesktopNavBar />
-
+      <MenuButton
+        status={toggleMenu}
+        onClick={() => setToggleMenu(!toggleMenu)}
+      />
       <MobileNavBar status={toggleMenu} toogle={setToggleMenu} />
-    </div>
+    </nav>
   );
 };
 

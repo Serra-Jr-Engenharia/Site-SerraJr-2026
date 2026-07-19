@@ -11,27 +11,41 @@ interface LogoItem {
   id: string;
   src: string;
   alt: string;
-  width: number;
+  bgColor: string;
 }
 
 const LOGOS: LogoItem[] = [
-  { id: "inovafri", src: InovaFri, alt: "InovaFri", width: 160 },
-  { id: "riojunior", src: RioJunior, alt: "Rio Junior", width: 160 },
-  { id: "iprj", src: Iprj, alt: "IPRJ", width: 160 },
-  { id: "ligajr", src: Ligajr, alt: "Liga Jr", width: 140 },
+  { id: "inovafri", src: InovaFri, alt: "InovaFri", bgColor: "bg-tertiary-fixed" },
+  { id: "riojunior", src: RioJunior, alt: "Rio Junior", bgColor: "bg-primary-fixed" },
+  { id: "iprj", src: Iprj, alt: "IPRJ", bgColor: "bg-secondary-fixed-dim" },
+  { id: "ligajr", src: Ligajr, alt: "Liga Jr", bgColor: "bg-error-container" },
 ];
 
 const Slider: FunctionComponent = () => {
   return (
-    <div className="overflow-hidden w-full">
-      <Marquee autoFill loop={0} speed={50} gradient={false}>
-      {LOGOS.map((logo, index) => (
-        <div key={`${logo.id}-${index}`} className="mx-4 inline-flex items-center justify-center flex-shrink-0">
-          <img src={logo.src} alt={logo.alt} width={logo.width} height={"auto"} className="block object-contain" />
-        </div>
-      ))}
-      </Marquee>
-    </div>
+    <section aria-label="Empresas que confiam na Serra Jr" className="relative w-full py-24 bg-primary border-y-[6px] border-black overflow-hidden">
+      <div className="flex justify-center mb-16">
+        <h2 className="bg-secondary-container text-black border-[6px] max-desktop:border-4 border-black px-8 max-desktop:px-5 py-4 max-desktop:py-2.5 text-xl max-desktop:text-base desktop:text-2xl font-black uppercase shadow-brutalist-3 rotate-1">
+          Empresas que confiam na Serra Jr
+        </h2>
+      </div>
+      <div className="overflow-hidden w-full py-4" role="region" aria-label="Logos das empresas em rolagem">
+        <Marquee autoFill loop={0} speed={50} gradient={false}>
+          {LOGOS.map((logo, index) => (
+            <div
+              key={`${logo.id}-${index}`}
+              className={`brutalist-card ${logo.bgColor} px-12 py-8 flex items-center gap-4 shadow-brutalist-2 mx-3 shrink-0`}
+            >
+              <img
+                src={logo.src}
+                alt={`Logo ${logo.alt}`}
+                className="block object-contain max-h-16 w-auto"
+              />
+            </div>
+          ))}
+        </Marquee>
+      </div>
+    </section>
   );
 };
 

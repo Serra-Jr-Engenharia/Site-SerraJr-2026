@@ -29,3 +29,6 @@ dist-ssr
 docs
 .playwright-mcp
 agents.md
+.superpowers
+
+.agents

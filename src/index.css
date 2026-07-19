@@ -1,14 +1,55 @@
 @import "tailwindcss";
 
+/* Mobile breakpoint — todas as telas até 1100px (equivalente a max-desktop:) */
+@custom-media --mobile (max-width: 1100px);
+
 @theme {
-  --color-serra-dark: #000d1a;
-  --color-serra-cyan: #04add7;
-  --color-serra-cyan-dark: #049fc7;
-  --color-serra-orange: #fd6300;
-  --color-serra-orange-dark: #bd3f01;
-  --color-serra-orange-light: #ffbd9d;
-  --color-serra-navy: #001830;
-  --color-serra-slate: #1a3350;
+  --color-serra-dark: #010F1D;
+  --color-serra-cyan: #4CC3D9;
+  --color-serra-cyan-dark: #3BA0B5;
+  --color-serra-orange: #F47920;
+  --color-serra-orange-dark: #C65A12;
+  --color-serra-orange-light: #FF9B4D;
+  --color-serra-navy: #010F1D;
+  --color-serra-slate: #02203F;
+
+  /* Neo-Brutalista — Serra Jr */
+  --color-background: #ffffff;
+  --color-on-background: #010F1D;
+  --color-primary: #010F1D; /* Azul Escuro */
+  --color-primary-container: #010F1D;
+  --color-on-primary: #ffffff;
+  --color-secondary-container: #F47920; /* Laranja */
+  --color-on-secondary: #ffffff;
+  --color-secondary-fixed-dim: #FF9B4D;
+  --color-tertiary-fixed: #4CC3D9; /* Azul Claro do site antigo */
+  --color-primary-fixed: #D9E2EC;
+  --color-surface-variant: #F0F4F8;
+  --color-error-container: #ffdad6;
+  --color-on-surface-variant: #010F1D;
+  --color-outline: #010F1D;
+  --color-surface: #ffffff;
+  --color-on-surface: #010F1D;
+  --color-surface-container-highest: #E5E9F0;
+  --color-purple-dark: #010F1D;
+
+  --radius-brutalist: 0px;
+
+  --shadow-brutalist-1: 4px 4px 0px 0px rgba(0,0,0,1);
+  --shadow-brutalist-2: 8px 8px 0px 0px rgba(0,0,0,1);
+  --shadow-brutalist-3: 12px 12px 0px 0px rgba(0,0,0,1);
+  --shadow-brutalist-heavy: 16px 16px 0px 0px rgba(0,0,0,1);
+
+  --spacing-gutter: 24px;
+  --spacing-margin-desktop: 64px;
+  --spacing-margin-mobile: 20px;
+  --spacing-stroke-bold: 6px;
+  --spacing-stroke-thin: 3px;
+  --spacing-unit: 4px;
+
+  --font-display: "Space Grotesk", sans-serif;
+
+  --breakpoint-desktop: 1101px;
 }
 
 html, body{
@@ -21,7 +62,7 @@ html, body{
 
 
 *{
-  font-family: 'Poppins', sans-serif;
+  font-family: 'Space Grotesk', sans-serif;
 }
 
 .swiper {
@@ -45,7 +86,7 @@ html, body{
   font-weight: 600;
 }
 
-@media (max-width: 1100px) {
+@media (--mobile) {
   .writer {
     font-size: 16px;
   }
@@ -58,7 +99,7 @@ html, body{
   font-weight: 700;
 }
 
-@media (max-width: 1100px) {
+@media (--mobile) {
   .writer-home {
     font-size: 28px;
   }
@@ -75,6 +116,10 @@ html, body{
 @keyframes blink {
   50% { opacity: 1; }
   100% { opacity: 0; }
+}
+
+.animate-blink {
+  animation: blink 1s steps(1) infinite;
 }
 
 @keyframes pulse-shadow {
@@ -94,6 +139,15 @@ html, body{
 
 .animate-wa-fade-in {
   animation: waFadeIn 0.3s ease-in;
+}
+
+@keyframes waPulse {
+  0%, 100% { transform: translateY(0); box-shadow: 4px 4px 0 0 #000; }
+  50% { transform: translateY(-3px); box-shadow: 6px 6px 0 0 #000; }
+}
+
+.animate-wa-pulse {
+  animation: waPulse 2s ease-in-out infinite;
 }
 
 .popup-content-veil::before {
@@ -116,4 +170,213 @@ html, body{
 .popup-content-inner::-webkit-scrollbar-thumb {
   background: #cfd8e3;
   border-radius: 8px;
+}
+
+/* ─── Neo-Brutalista — classes utilitárias ─── */
+
+.material-symbols-outlined {
+  font-family: 'Material Symbols Outlined';
+  font-variation-settings: 'FILL' 1, 'wght' 700, 'GRAD' 0, 'opsz' 24;
+}
+
+.brutalist-border {
+  border: 6px solid #000;
+}
+
+.brutalist-button {
+  border: 4px solid #000;
+  box-shadow: 6px 6px 0px 0px #000;
+  transition: all 0.1s ease-in-out;
+  font-weight: 800;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.brutalist-button:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 8px 8px 0px 0px #000;
+}
+.brutalist-button:active {
+  transform: translate(4px, 4px);
+  box-shadow: 2px 2px 0px 0px #000;
+}
+
+.brutalist-card {
+  border: 6px solid #000;
+  box-shadow: 12px 12px 0px 0px #000;
+  transition: all 0.2s ease;
+}
+.brutalist-card:hover {
+  transform: translate(-4px, -4px);
+  box-shadow: 16px 16px 0px 0px #000;
+}
+
+.dot-grid-bg {
+  background-image: radial-gradient(#000 1.5px, transparent 1.5px);
+  background-size: 32px 32px;
+  background-color: var(--color-primary-fixed);
+}
+
+.dot-grid-bg-yellow {
+  background-color: var(--color-tertiary-fixed);
+  background-image: radial-gradient(rgba(0, 0, 0, 1) 1.5px, transparent 1.5px);
+  background-size: 32px 32px;
+}
+
+.dot-grid-bg-purple {
+  background-color: var(--color-purple-dark);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.2) 1.5px, transparent 1.5px);
+  background-size: 32px 32px;
+}
+
+.dot-grid-bg-navy {
+  background-color: var(--color-on-background);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1.5px, transparent 1.5px);
+  background-size: 32px 32px;
+}
+
+.dot-grid-bg-primary {
+  background-image: radial-gradient(#fff 1.5px, transparent 1.5px);
+  background-size: 32px 32px;
+  background-color: var(--color-primary);
+}
+
+.blueprint-bg {
+  background-color: var(--color-background);
+  background-image: radial-gradient(rgba(1, 15, 29, 0.8) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.graph-paper-bg {
+  background-color: var(--color-background);
+  background-image:
+    linear-gradient(var(--color-surface-variant) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-surface-variant) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.washi-tape {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-3deg);
+  width: 80px;
+  height: 26px;
+  border: 2px solid rgba(0, 0, 0, 0.12);
+  opacity: 0.9;
+  z-index: 10;
+}
+.washi-tape::before,
+.washi-tape::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 10px;
+  background: rgba(0, 0, 0, 0.04);
+}
+.washi-tape::before { left: 0; }
+.washi-tape::after { right: 0; }
+
+.graph-paper-fade {
+  mask-image: radial-gradient(ellipse 85% 75% at center, black 50%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 75% at center, black 50%, transparent 100%);
+}
+
+.orange-texture {
+  background-image: radial-gradient(rgba(0, 0, 0, 0.08) 1.5px, transparent 1.5px);
+  background-size: 28px 28px;
+}
+
+.diagonal-stripe-bg {
+  background-image: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 20px,
+    rgba(0, 0, 0, 0.04) 20px,
+    rgba(0, 0, 0, 0.04) 21px
+  );
+}
+
+.orange-grid-bg {
+  background-color: var(--color-secondary-container);
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.12) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.dark-grid-bg {
+  background-color: #000000;
+  background-image:
+    linear-gradient(rgba(37, 99, 235, 0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(37, 99, 235, 0.12) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 900;
+  letter-spacing: -0.05em;
+}
+
+:focus-visible {
+  outline: 4px solid var(--color-primary);
+  outline-offset: 4px;
+}
+
+.rfm-marquee-container {
+  overflow-y: hidden !important;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 999;
+  background: var(--color-tertiary-fixed);
+  color: #000;
+  font-weight: 900;
+  padding: 12px 20px;
+  border: 4px solid #000;
+  box-shadow: 6px 6px 0 0 #000;
+}
+.skip-link:focus {
+  left: 20px;
+  top: 20px;
+}
+
+.highlight-marker {
+  display: inline;
+  background-repeat: no-repeat;
+  background-position: left center;
+  background-size: 0% 90%;
+  animation: markerReveal 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+  padding: 0 4px;
+}
+
+.highlight-yellow {
+  background-image: linear-gradient(90deg, var(--color-tertiary-fixed), var(--color-tertiary-fixed));
+}
+
+.highlight-blue {
+  background-image: linear-gradient(90deg, var(--color-primary-fixed), var(--color-primary-fixed));
+}
+
+.highlight-orange {
+  background-image: linear-gradient(90deg, var(--color-secondary-fixed-dim), var(--color-secondary-fixed-dim));
+}
+
+@keyframes markerReveal {
+  to {
+    background-size: 100% 90%;
+  }
+}
+
+html.motion-reduce * {
+  animation-duration: 0.01ms !important;
+  transition-duration: 0.01ms !important;
+}
+
+html.motion-reduce .highlight-marker {
+  background-size: 100% 90% !important;
+  animation: none !important;
 }

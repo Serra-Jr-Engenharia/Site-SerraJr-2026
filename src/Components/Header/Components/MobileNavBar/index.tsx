@@ -2,33 +2,73 @@ import { Link } from "react-router-dom";
 
 interface MobileNavBar{
     status: boolean
-    toogle: Function
+    toogle: (value: boolean) => void
 }
 
 const MobileNavBar: React.FC<MobileNavBar> = ({status, toogle}) =>{
 
     return(
-        <div className={`flex items-center justify-center flex-col bg-[rgb(4,2,28)] rounded-b-[20px] absolute top-[17vh] right-0 w-[40vw] mr-2.5 text-white min-[1024px]:invisible ${status ? 'opacity-90 visible transition-opacity duration-500' : 'opacity-0 invisible transition-opacity duration-500'}`}>
-            <div className="flex justify-center items-center text-[1.4rem] list-none py-2.5 w-full hover:opacity-70 min-[3840px]:w-full min-[3840px]:h-full min-[3840px]:text-[2.5rem]">
-                <Link className="no-underline text-white list-none opacity-100" onClick={() => toogle(!status)} to='/'>Home</Link>
+        <nav
+            id="mobile-nav"
+            aria-label="Menu mobile"
+            className={`absolute top-[90px] left-0 w-full bg-white border-b-[6px] border-black shadow-brutalist-2 desktop:hidden transition-all duration-300 ease-out ${status ? 'opacity-100 translate-y-0 visible pointer-events-auto' : 'opacity-0 -translate-y-4 invisible pointer-events-none duration-200'}`}
+        >
+            <ul role="list" className="m-0 p-0 list-none">
+                <li>
+                    <Link className="flex items-center px-margin-mobile py-4 border-b-2 border-black/10 text-black font-black text-xl uppercase hover:bg-tertiary-fixed hover:px-7 transition-all no-underline" onClick={() => toogle(!status)} to='/'>HOME</Link>
+                </li>
+                <li>
+                    <Link className="flex items-center px-margin-mobile py-4 border-b-2 border-black/10 text-black font-black text-xl uppercase hover:bg-tertiary-fixed hover:px-7 transition-all no-underline" onClick={() => toogle(!status)} to='/SobreNos'>SOBRE NÓS</Link>
+                </li>
+                <li>
+                    <Link className="flex items-center px-margin-mobile py-4 border-b-6 border-black text-black font-black text-xl uppercase hover:bg-tertiary-fixed hover:px-7 transition-all no-underline" onClick={() => toogle(!status)} to='/servicos'>ÁREAS</Link>
+                </li>
+            </ul>
+
+            <div className="bg-primary-fixed border-t-6 border-black">
+                <div className="px-margin-mobile pt-3 pb-1">
+                    <span className="font-black text-xs text-black/50 uppercase tracking-widest">COMPUTAÇÃO</span>
+                </div>
+                <ul role="list" className="m-0 p-0 list-none">
+                    <li>
+                        <Link className="flex items-center px-margin-mobile py-4 border-b-2 border-black/10 text-black font-black text-xl uppercase hover:bg-tertiary-fixed hover:px-7 transition-all no-underline" onClick={() => toogle(!status)} to='/websites'>WEBSITES</Link>
+                    </li>
+                    <li>
+                        <Link className="flex items-center px-margin-mobile py-4 border-b-2 border-black/10 text-black font-black text-xl uppercase hover:bg-tertiary-fixed hover:px-7 transition-all no-underline" onClick={() => toogle(!status)} to='/sistemas-web'>SISTEMAS WEB</Link>
+                    </li>
+                    <li>
+                        <Link className="flex items-center px-margin-mobile py-4 text-black font-black text-xl uppercase hover:bg-tertiary-fixed hover:px-7 transition-all no-underline" onClick={() => toogle(!status)} to='/app-mobile'>APP MOBILE</Link>
+                    </li>
+                </ul>
             </div>
-            <div className="flex justify-center items-center text-[1.4rem] list-none py-2.5 w-full hover:opacity-70 min-[3840px]:w-full min-[3840px]:h-full min-[3840px]:text-[2.5rem]">
-                <Link className="no-underline text-white list-none opacity-100" onClick={() => toogle(!status)} to='/SobreNos'>Sobre Nós</Link>
+
+            <div className="bg-secondary-fixed-dim border-t-6 border-black">
+                <div className="px-margin-mobile pt-3 pb-1">
+                    <span className="font-black text-xs text-black/50 uppercase tracking-widest">MECÂNICA</span>
+                </div>
+                <ul role="list" className="m-0 p-0 list-none">
+                    <li>
+                        <Link className="flex items-center px-margin-mobile py-4 border-b-2 border-black/10 text-black font-black text-xl uppercase hover:bg-tertiary-fixed hover:px-7 transition-all no-underline" onClick={() => toogle(!status)} to='/manutencao-equipamentos'>MANUT. EQUIPAMENTOS</Link>
+                    </li>
+                    <li>
+                        <Link className="flex items-center px-margin-mobile py-4 border-b-2 border-black/10 text-black font-black text-xl uppercase hover:bg-tertiary-fixed hover:px-7 transition-all no-underline" onClick={() => toogle(!status)} to='/desenho-tecnico'>DESENHO TÉCNICO</Link>
+                    </li>
+                    <li>
+                        <Link className="flex items-center px-margin-mobile py-4 border-b-2 border-black/10 text-black font-black text-xl uppercase hover:bg-tertiary-fixed hover:px-7 transition-all no-underline" onClick={() => toogle(!status)} to='/prototipagem'>PROTOTIPAGEM</Link>
+                    </li>
+                    <li>
+                        <Link className="flex items-center px-margin-mobile py-4 text-black font-black text-xl uppercase hover:bg-tertiary-fixed hover:px-7 transition-all no-underline" onClick={() => toogle(!status)} to='/automacao'>AUTOMAÇÃO</Link>
+                    </li>
+                </ul>
             </div>
-            <div className="flex justify-center items-center text-[1.4rem] list-none py-2.5 w-full hover:opacity-70 min-[3840px]:w-full min-[3840px]:h-full min-[3840px]:text-[2.5rem]">
-                <Link className="no-underline text-white list-none opacity-100" onClick={() => toogle(!status)} to='/computacao'>Computação</Link>
-            </div>
-            <div className="flex justify-center items-center text-[1.4rem] list-none py-2.5 w-full hover:opacity-70 min-[3840px]:w-full min-[3840px]:h-full min-[3840px]:text-[2.5rem]">
-                <Link className="no-underline text-white list-none opacity-100" onClick={() => toogle(!status)} to='/mecanica'>Mecânica</Link>
-            </div>
-            <div className="flex justify-center items-center text-[1.4rem] list-none py-2.5 w-full hover:opacity-70 min-[3840px]:w-full min-[3840px]:h-full min-[3840px]:text-[2.5rem]">
-                <Link className="no-underline text-white list-none opacity-100" onClick={() => toogle(!status)} to='/serralab'>Serra Lab</Link>
-            </div>
-            <div className="flex justify-center items-center text-[1.4rem] list-none py-2.5 w-full hover:opacity-70 min-[3840px]:w-full min-[3840px]:h-full min-[3840px]:text-[2.5rem]">
-                <Link className="no-underline text-white list-none opacity-100" onClick={() => toogle(!status)} to='/contatos'>Contatos</Link>
-            </div>
-        </div>
+
+            <ul role="list" className="m-0 p-0 list-none">
+                <li>
+                    <Link className="flex items-center px-margin-mobile py-4 border-t-6 border-black text-black font-black text-xl uppercase hover:bg-tertiary-fixed hover:px-7 transition-all no-underline" onClick={() => toogle(!status)} to='/contatos'>CONTATO</Link>
+                </li>
+            </ul>
+        </nav>
     )
 }
- 
+
 export default MobileNavBar

@@ -1,34 +1,118 @@
-import React from "react"
-import Membros from '../../../../Assets/SobreNos/membros-3.jpeg'
-import { useNavigate } from "react-router-dom";
+import React from "react";
+import Membros from '../../../../Assets/SobreNos/membros-3.jpeg';
+import Membros2023 from '../../../../Assets/SobreNos/membros-1.webp';
+import Membros2024 from '../../../../Assets/SobreNos/membros-2.webp';
 
 const SobreNos: React.FC = () => {
-    const navigate = useNavigate();
-
-    const handleButtonClick = () => {
-            navigate("/SobreNos"); 
-    };
-    
     return (
-        <div className="flex justify-center items-center w-[1000px] h-[460px] m-5 gap-24 px-12 pt-12 pb-12 rounded-xl bg-serra-dark shadow-[0px_10px_10px_-10px_rgba(0,0,0,1)] max-[1100px]:gap-0 max-[1100px]:px-5 max-[1100px]:w-[90%] max-[1100px]:h-fit">
-            <div className="flex flex-col h-full w-full max-[1100px]:w-full">
-                <div className="flex flex-col items-start w-full">
-                    <h1 className="text-4xl font-bold mx-auto max-[1100px]:text-lg">NOSSA HISTÓRIA</h1>
-                    <hr className="m-0 w-full h-1 bg-gray-300 border-none" />
+        <section aria-label="Sobre a Serra Jr. Engenharia" className="relative w-full py-20 px-margin-mobile desktop:px-margin-desktop dot-grid-bg-yellow">
+            <div className="w-full max-w-360 mx-auto relative z-10">
+                <div className="grid grid-cols-1 desktop:grid-cols-12 gap-8 items-start">
+                    {/* Fotos P&B à esquerda */}
+                    <div className="desktop:col-span-5 max-desktop:order-2 flex flex-col gap-6">
+                        <div>
+                            <div className="brutalist-card relative bg-white p-3 shadow-brutalist-heavy">
+                                <div className="washi-tape bg-white/80" aria-hidden="true" />
+                                <img
+                                    src={Membros}
+                                    alt="Equipe Serra Jr. Engenharia"
+                                    className="w-full h-auto block border-4 border-black object-cover aspect-4/3"
+                                />
+                            </div>
+                            <div className="bg-primary-container text-white border-4 border-black px-4 py-1.5 font-black text-sm uppercase inline-block mt-3 shadow-brutalist-1 -rotate-2">
+                                Equipe 2026
+                            </div>
+                        </div>
+                        <div className="flex gap-4">
+                            <div className="flex-1">
+                                <div className="brutalist-card relative bg-white p-2.5 shadow-brutalist-2 -rotate-3">
+                                    <div className="washi-tape bg-white/80" aria-hidden="true" />
+                                    <img
+                                        src={Membros2023}
+                                        alt="Equipe Serra Jr. 2023"
+                                        className="w-full h-auto block border-4 border-black object-cover aspect-square"
+                                    />
+                                </div>
+                                <div className="bg-primary-fixed border-4 border-black px-3 py-1 font-black text-xs uppercase inline-block mt-2 shadow-brutalist-1 -rotate-2">
+                                    Equipe 2023
+                                </div>
+                            </div>
+                            <div className="flex-1">
+                                <div className="brutalist-card relative bg-white p-2.5 shadow-brutalist-2 rotate-3">
+                                    <div className="washi-tape bg-white/80" aria-hidden="true" />
+                                    <img
+                                        src={Membros2024}
+                                        alt="Equipe Serra Jr. 2024"
+                                        className="w-full h-auto block border-4 border-black object-cover aspect-square"
+                                    />
+                                </div>
+                                <div className="bg-secondary-fixed-dim border-4 border-black px-3 py-1 font-black text-xs uppercase inline-block mt-2 shadow-brutalist-1 rotate-2">
+                                    Equipe 2024
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    {/* Conteúdo à direita */}
+                    <div className="desktop:col-span-7 max-desktop:order-1 flex flex-col gap-8">
+                        {/* Badge rotacionado */}
+                        <div className="relative max-desktop:text-center">
+                            <div className="bg-primary-container text-white border-[6px] border-black px-6 py-3 font-black text-2xl rotate-3 inline-block shadow-brutalist-2">
+                                SOBRE A SERRA JR
+                            </div>
+                        </div>
+
+                        {/* Card branco com texto */}
+                        <div className="brutalist-card relative bg-white p-8 shadow-brutalist-3">
+                            <div className="washi-tape bg-white/80" aria-hidden="true" />
+                            <p className="text-lg desktop:text-xl font-bold leading-relaxed text-black">
+                                A Serra Jr. Engenharia é uma{" "}
+                                <span className="highlight-marker highlight-yellow" style={{ animationDelay: "0.2s" }}>empresa júnior</span>{" "}
+                                vinculada à UERJ - Instituto Politécnico do Rio de Janeiro, em Nova Friburgo, com{" "}
+                                <span className="highlight-marker highlight-blue" style={{ animationDelay: "0.5s" }}>24 anos de atuação</span>{" "}
+                                e{" "}
+                                <span className="highlight-marker highlight-orange" style={{ animationDelay: "0.8s" }}>mais de 30 projetos</span>{" "}
+                                entregues em{" "}
+                                <span className="highlight-marker highlight-yellow" style={{ animationDelay: "1.1s" }}>Engenharia Mecânica e de Computação</span>.{" "}
+                                Trabalhamos com orientação direta de professores especializados, o que nos garante{" "}
+                                <span className="highlight-marker highlight-blue" style={{ animationDelay: "1.4s" }}>rigor técnico e inovação</span>{" "}
+                                em cada projeto com um custo até{" "}
+                                <span className="highlight-marker highlight-orange" style={{ animationDelay: "1.7s" }}>3x menor</span>{" "}
+                                que o mercado tradicional. Cada solução é desenvolvida{" "}
+                                <span className="highlight-marker highlight-yellow" style={{ animationDelay: "2s" }}>sob medida</span>{" "}
+                                para o seu negócio, com acompanhamento próximo, personalização total e{" "}
+                                <span className="highlight-marker highlight-blue" style={{ animationDelay: "2.3s" }}>comprometimento</span>{" "}
+                                que grandes consultorias raramente oferecem.
+                            </p>
+                        </div>
+
+                        {/* Cards INOVAÇÃO e EXCELÊNCIA */}
+                        <div className="grid grid-cols-1 desktop:grid-cols-2 gap-6">
+                            {/* INOVAÇÃO */}
+                            <div className="brutalist-card relative bg-primary-container text-white p-6 shadow-brutalist-3 transform hover:-translate-y-2 hover:-translate-x-2 transition-all">
+                                <div className="washi-tape bg-white/80" aria-hidden="true" />
+                                <div className="bg-tertiary-fixed w-16 h-16 border-4 border-black shadow-brutalist-1 flex items-center justify-center mb-6">
+                                    <span className="material-symbols-outlined text-black text-4xl" aria-hidden="true">rocket_launch</span>
+                                </div>
+                                <h3 className="text-2xl font-black mb-3 uppercase tracking-tight">INOVAÇÃO</h3>
+                                <p className="text-base font-bold">Não seguimos tendências, nós as construímos. Abordagens não convencionais para problemas clássicos de engenharia.</p>
+                            </div>
+
+                            {/* EXCELÊNCIA */}
+                            <div className="brutalist-card relative bg-secondary-container text-black font-black p-6 shadow-brutalist-3 transform hover:-translate-y-2 hover:-translate-x-2 transition-all">
+                                <div className="washi-tape bg-white/80" aria-hidden="true" />
+                                <div className="bg-tertiary-fixed w-16 h-16 border-4 border-black shadow-brutalist-1 flex items-center justify-center mb-6">
+                                    <span className="material-symbols-outlined text-black text-4xl" aria-hidden="true">workspace_premium</span>
+                                </div>
+                                <h3 className="text-2xl font-black mb-3 uppercase tracking-tight">EXCELÊNCIA</h3>
+                                <p className="text-base font-bold">Padrões rígidos de qualidade em cada linha de código e projeto estrutural entregue.</p>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-                <p className="font-semibold text-base text-justify max-[1100px]:text-sm">
-                A SERRA JR. ENGENHARIA, fundada em 2002 por alunos de Engenharia Mecânica e Engenharia da Computação do IPRJ/UERJ,
-                busca promover a inserção dos estudantes no mercado empresarial. Após uma pausa em 2011 devido à tragédia climática
-                em Nova Friburgo, retomou suas atividades em 2013 e hoje oferece soluções inovadoras em Engenharia para o mercado.
-                </p>
-                <button onClick={handleButtonClick} className="text-serra-dark bg-white border-none rounded-xl w-48 py-5 h-12 text-base my-5 mx-auto flex justify-center items-center font-bold cursor-pointer transition-all duration-300 ease-in-out hover:bg-[linear-gradient(to_right_bottom,rgb(255,173,118),rgb(250,132,13))] hover:scale-[1.01] active:scale-[0.98] max-[1100px]:self-center">
-                    Saiba Mais
-                </button>
             </div>
+        </section>
+    );
+};
 
-            <img src={Membros} alt="Membros Serra Jr." className="rounded-xl w-[90%] h-full object-cover max-[1100px]:hidden" />
-        </div>
-    )
-}
-
-export default SobreNos
+export default SobreNos;

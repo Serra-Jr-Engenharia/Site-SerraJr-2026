@@ -17,7 +17,7 @@ import prownovar from "../Assets/Computacao/prownovar.png";
 import etar from "../Assets/Computacao/etarserra 2023.png";
 import friburguense from "../Assets/Computacao/Friburguense.svg";
 import ppgctm from "../Assets/Computacao/Logo-PPG-CTM.png";
-import serra from "../Assets/serra.png";
+import serra from "../Assets/Projects/serra.png";
 import pagil from "../Assets/CompPage/pagil.svg";
 
 // ---------------------------------------------------------------------------
@@ -177,4 +177,27 @@ export const mecanicaProjects: Project[] = [
     img: laje,
     info: "O problema enfrentado foi em relação a utilização das cadeiras de rodas presente no abrigo, o qual foi constatado alto índice de oxidação e/ou rompimentos de suas peças. Após a realização de testes em laboratório, quanto a oxidação e análise estrutral e testes no próprio equipamento foi desenvolvido um manual de uso com a especificação de cada cadeira com o objetivo de aumento da durabilidade.",
   }),
+];
+
+// ---------------------------------------------------------------------------
+// Projetos por Área de Serviço
+// ---------------------------------------------------------------------------
+export const automacaoProjects: Project[] = [
+  mecanicaProjects.find(p => p.title === "Projeto Balé Literal")!,
+  mecanicaProjects.find(p => p.title === "Projeto Fazenda Soledade")!,
+];
+
+export const prototipagemProjects: Project[] = [
+  mecanicaProjects.find(p => p.title === "Projeto Balé Literal")!,
+  mecanicaProjects.find(p => p.title === "Projeto São Vicente de Paula")!,
+];
+
+export const desenhoTecnicoProjects: Project[] = [
+  mecanicaProjects.find(p => p.title === "Projeto Marmitex")!,
+  mecanicaProjects.find(p => p.title === "Projeto TMF")!,
+  mecanicaProjects.find(p => p.title === "Projeto Chassi de Moto")!,
+];
+
+export const manutencaoEquipamentosProjects: Project[] = [
+  mecanicaProjects.find(p => p.title === "Projeto Lar Abrigo Amor a Jesus")!,
 ];
