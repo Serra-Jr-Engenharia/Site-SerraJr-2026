@@ -41,14 +41,14 @@ const QuemSomos: React.FC = () => {
     >
       {/* Carimbo "EJ FEDERADA" */}
       <div
-        className="absolute top-16 right-8 desktop:top-24 desktop:right-20 z-20 -rotate-12 pointer-events-none"
+        className="absolute top-8 right-4 desktop:top-12 desktop:right-12 z-20 -rotate-12 pointer-events-none"
         aria-hidden="true"
       >
-        <div className="border-4 border-primary-container text-primary-container px-4 py-2 inline-flex flex-col items-center">
-          <span className="font-black text-2xl desktop:text-3xl uppercase tracking-tight leading-none">
+        <div className="bg-white border-[6px] border-black text-black px-4 py-2 inline-flex flex-col items-center shadow-brutalist-2">
+          <span className="font-black text-2xl desktop:text-4xl uppercase tracking-tight leading-none mb-1">
             EJ
           </span>
-          <span className="font-black text-sm desktop:text-base uppercase tracking-widest leading-none mt-1">
+          <span className="font-black text-sm desktop:text-base uppercase tracking-widest leading-none bg-black text-white px-2 py-1">
             Federada
           </span>
         </div>

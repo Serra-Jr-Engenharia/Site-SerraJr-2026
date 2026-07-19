@@ -4,34 +4,34 @@
 @custom-media --mobile (max-width: 1100px);
 
 @theme {
-  --color-serra-dark: #000d1a;
-  --color-serra-cyan: #04add7;
-  --color-serra-cyan-dark: #049fc7;
-  --color-serra-orange: #fd6300;
-  --color-serra-orange-dark: #bd3f01;
-  --color-serra-orange-light: #ffbd9d;
-  --color-serra-navy: #001830;
-  --color-serra-slate: #1a3350;
+  --color-serra-dark: #010F1D;
+  --color-serra-cyan: #4CC3D9;
+  --color-serra-cyan-dark: #3BA0B5;
+  --color-serra-orange: #F47920;
+  --color-serra-orange-dark: #C65A12;
+  --color-serra-orange-light: #FF9B4D;
+  --color-serra-navy: #010F1D;
+  --color-serra-slate: #02203F;
 
-  /* Neo-Brutalista — Stitch */
-  --color-background: #fcf9f8;
-  --color-on-background: #1c1b1b;
-  --color-primary: #004ac6;
-  --color-primary-container: #2563eb;
+  /* Neo-Brutalista — Serra Jr */
+  --color-background: #ffffff;
+  --color-on-background: #010F1D;
+  --color-primary: #010F1D; /* Azul Escuro */
+  --color-primary-container: #010F1D;
   --color-on-primary: #ffffff;
-  --color-secondary-container: #fd761a;
+  --color-secondary-container: #F47920; /* Laranja */
   --color-on-secondary: #ffffff;
-  --color-secondary-fixed-dim: #ffb690;
-  --color-tertiary-fixed: #ffe083;
-  --color-primary-fixed: #dbe1ff;
-  --color-surface-variant: #e5e2e1;
+  --color-secondary-fixed-dim: #FF9B4D;
+  --color-tertiary-fixed: #4CC3D9; /* Azul Claro do site antigo */
+  --color-primary-fixed: #D9E2EC;
+  --color-surface-variant: #F0F4F8;
   --color-error-container: #ffdad6;
-  --color-on-surface-variant: #434655;
-  --color-outline: #737686;
-  --color-surface: #fcf9f8;
-  --color-on-surface: #1c1b1b;
-  --color-surface-container-highest: #e5e2e1;
-  --color-purple-dark: #2D1547;
+  --color-on-surface-variant: #010F1D;
+  --color-outline: #010F1D;
+  --color-surface: #ffffff;
+  --color-on-surface: #010F1D;
+  --color-surface-container-highest: #E5E9F0;
+  --color-purple-dark: #010F1D;
 
   --radius-brutalist: 0px;
 
@@ -213,23 +213,23 @@ html, body{
 .dot-grid-bg {
   background-image: radial-gradient(#000 1.5px, transparent 1.5px);
   background-size: 32px 32px;
-  background-color: #dbe1ff;
+  background-color: var(--color-primary-fixed);
 }
 
 .dot-grid-bg-yellow {
-  background-color: #ffe083;
+  background-color: var(--color-tertiary-fixed);
   background-image: radial-gradient(rgba(0, 0, 0, 1) 1.5px, transparent 1.5px);
   background-size: 32px 32px;
 }
 
 .dot-grid-bg-purple {
-  background-color: #7c3aed;
-  background-image: radial-gradient(rgba(0, 0, 0, 1) 1.5px, transparent 1.5px);
+  background-color: var(--color-purple-dark);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.2) 1.5px, transparent 1.5px);
   background-size: 32px 32px;
 }
 
 .dot-grid-bg-navy {
-  background-color: #0a1628;
+  background-color: var(--color-on-background);
   background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1.5px, transparent 1.5px);
   background-size: 32px 32px;
 }
@@ -237,20 +237,20 @@ html, body{
 .dot-grid-bg-primary {
   background-image: radial-gradient(#fff 1.5px, transparent 1.5px);
   background-size: 32px 32px;
-  background-color: #004ac6;
+  background-color: var(--color-primary);
 }
 
 .blueprint-bg {
-  background-color: #fcf9f8;
-  background-image: radial-gradient(rgba(0, 74, 198, 0.8) 1px, transparent 1px);
+  background-color: var(--color-background);
+  background-image: radial-gradient(rgba(1, 15, 29, 0.8) 1px, transparent 1px);
   background-size: 20px 20px;
 }
 
 .graph-paper-bg {
-  background-color: #fcf9f8;
+  background-color: var(--color-background);
   background-image:
-    linear-gradient(#e5e2e1 1px, transparent 1px),
-    linear-gradient(90deg, #e5e2e1 1px, transparent 1px);
+    linear-gradient(var(--color-surface-variant) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-surface-variant) 1px, transparent 1px);
   background-size: 24px 24px;
 }
 
@@ -298,7 +298,7 @@ html, body{
 }
 
 .orange-grid-bg {
-  background-color: #fd761a;
+  background-color: var(--color-secondary-container);
   background-image:
     linear-gradient(rgba(0, 0, 0, 0.12) 1px, transparent 1px),
     linear-gradient(90deg, rgba(0, 0, 0, 0.12) 1px, transparent 1px);
@@ -319,7 +319,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 :focus-visible {
-  outline: 4px solid #004ac6;
+  outline: 4px solid var(--color-primary);
   outline-offset: 4px;
 }
 
@@ -332,7 +332,7 @@ h1, h2, h3, h4, h5, h6 {
   left: -9999px;
   top: 0;
   z-index: 999;
-  background: #ffe083;
+  background: var(--color-tertiary-fixed);
   color: #000;
   font-weight: 900;
   padding: 12px 20px;
@@ -354,15 +354,15 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .highlight-yellow {
-  background-image: linear-gradient(90deg, #ffe083, #ffe083);
+  background-image: linear-gradient(90deg, var(--color-tertiary-fixed), var(--color-tertiary-fixed));
 }
 
 .highlight-blue {
-  background-image: linear-gradient(90deg, #dbe1ff, #dbe1ff);
+  background-image: linear-gradient(90deg, var(--color-primary-fixed), var(--color-primary-fixed));
 }
 
 .highlight-orange {
-  background-image: linear-gradient(90deg, #ffb690, #ffb690);
+  background-image: linear-gradient(90deg, var(--color-secondary-fixed-dim), var(--color-secondary-fixed-dim));
 }
 
 @keyframes markerReveal {

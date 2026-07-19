@@ -11,11 +11,12 @@ const SobreNos: React.FC = () => {
                     {/* Fotos P&B à esquerda */}
                     <div className="desktop:col-span-5 max-desktop:order-2 flex flex-col gap-6">
                         <div>
-                            <div className="brutalist-card bg-white p-3 shadow-brutalist-heavy">
+                            <div className="brutalist-card relative bg-white p-3 shadow-brutalist-heavy">
+                                <div className="washi-tape bg-white/80" aria-hidden="true" />
                                 <img
                                     src={Membros}
                                     alt="Equipe Serra Jr. Engenharia"
-                                    className="w-full h-auto block border-4 border-black object-cover grayscale contrast-125 aspect-4/3"
+                                    className="w-full h-auto block border-4 border-black object-cover aspect-4/3"
                                 />
                             </div>
                             <div className="bg-primary-container text-white border-4 border-black px-4 py-1.5 font-black text-sm uppercase inline-block mt-3 shadow-brutalist-1 -rotate-2">
@@ -24,7 +25,8 @@ const SobreNos: React.FC = () => {
                         </div>
                         <div className="flex gap-4">
                             <div className="flex-1">
-                                <div className="brutalist-card bg-white p-2.5 shadow-brutalist-2 -rotate-3">
+                                <div className="brutalist-card relative bg-white p-2.5 shadow-brutalist-2 -rotate-3">
+                                    <div className="washi-tape bg-white/80" aria-hidden="true" />
                                     <img
                                         src={Membros2023}
                                         alt="Equipe Serra Jr. 2023"
@@ -36,7 +38,8 @@ const SobreNos: React.FC = () => {
                                 </div>
                             </div>
                             <div className="flex-1">
-                                <div className="brutalist-card bg-white p-2.5 shadow-brutalist-2 rotate-3">
+                                <div className="brutalist-card relative bg-white p-2.5 shadow-brutalist-2 rotate-3">
+                                    <div className="washi-tape bg-white/80" aria-hidden="true" />
                                     <img
                                         src={Membros2024}
                                         alt="Equipe Serra Jr. 2024"
@@ -60,7 +63,8 @@ const SobreNos: React.FC = () => {
                         </div>
 
                         {/* Card branco com texto */}
-                        <div className="brutalist-card bg-white p-8 shadow-brutalist-3">
+                        <div className="brutalist-card relative bg-white p-8 shadow-brutalist-3">
+                            <div className="washi-tape bg-white/80" aria-hidden="true" />
                             <p className="text-lg desktop:text-xl font-bold leading-relaxed text-black">
                                 A Serra Jr. Engenharia é uma{" "}
                                 <span className="highlight-marker highlight-yellow" style={{ animationDelay: "0.2s" }}>empresa júnior</span>{" "}
@@ -85,7 +89,8 @@ const SobreNos: React.FC = () => {
                         {/* Cards INOVAÇÃO e EXCELÊNCIA */}
                         <div className="grid grid-cols-1 desktop:grid-cols-2 gap-6">
                             {/* INOVAÇÃO */}
-                            <div className="brutalist-card bg-primary-container text-white p-6 shadow-brutalist-3 transform hover:-translate-y-2 hover:-translate-x-2 transition-all">
+                            <div className="brutalist-card relative bg-primary-container text-white p-6 shadow-brutalist-3 transform hover:-translate-y-2 hover:-translate-x-2 transition-all">
+                                <div className="washi-tape bg-white/80" aria-hidden="true" />
                                 <div className="bg-tertiary-fixed w-16 h-16 border-4 border-black shadow-brutalist-1 flex items-center justify-center mb-6">
                                     <span className="material-symbols-outlined text-black text-4xl" aria-hidden="true">rocket_launch</span>
                                 </div>
@@ -94,7 +99,8 @@ const SobreNos: React.FC = () => {
                             </div>
 
                             {/* EXCELÊNCIA */}
-                            <div className="brutalist-card bg-secondary-container text-black font-black p-6 shadow-brutalist-3 transform hover:-translate-y-2 hover:-translate-x-2 transition-all">
+                            <div className="brutalist-card relative bg-secondary-container text-black font-black p-6 shadow-brutalist-3 transform hover:-translate-y-2 hover:-translate-x-2 transition-all">
+                                <div className="washi-tape bg-white/80" aria-hidden="true" />
                                 <div className="bg-tertiary-fixed w-16 h-16 border-4 border-black shadow-brutalist-1 flex items-center justify-center mb-6">
                                     <span className="material-symbols-outlined text-black text-4xl" aria-hidden="true">workspace_premium</span>
                                 </div>

@@ -95,7 +95,7 @@ const Banner: React.FC = () => {
                     {slide.badge}
                   </div>
 
-                  <h1 className="text-[36px] desktop:text-[44px] lg:text-[52px] font-black text-black mb-5 uppercase leading-[0.9] tracking-tighter">
+                  <h1 className="text-[36px] desktop:text-[44px] lg:text-[52px] font-black text-black mb-5 uppercase leading-[1.2] tracking-tighter">
                     {slide.titleParts.before}{" "}
                     <span className="bg-primary-container text-white px-3 border-[6px] border-black inline-block -rotate-2 my-1 shadow-brutalist-2">
                       {slide.titleParts.highlight}
