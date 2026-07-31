@@ -73,7 +73,7 @@ const Popup: React.FC<PopupProps> = ({
           type="button"
           aria-label="Fechar"
           onClick={onClose}
-          className="absolute top-3 right-3 z-[2] bg-tertiary-fixed border-4 border-black w-10 h-10 flex items-center justify-center cursor-pointer shadow-brutalist-1 transition-transform hover:translate-y-[-2px] hover:shadow-brutalist-2"
+          className="absolute top-3 right-3 z-2 bg-tertiary-fixed border-4 border-black w-10 h-10 flex items-center justify-center cursor-pointer shadow-brutalist-1 transition-transform hover:-translate-y-0.5 hover:shadow-brutalist-2"
         >
           <span className="material-symbols-outlined text-xl">close</span>
         </button>
@@ -83,7 +83,7 @@ const Popup: React.FC<PopupProps> = ({
             type="button"
             aria-label="Projeto anterior"
             onClick={onPrev}
-            className="absolute top-[90px] left-3 z-[3] bg-background border-4 border-black w-10 h-10 flex items-center justify-center cursor-pointer shadow-brutalist-1 transition-transform hover:translate-y-[-2px] hover:shadow-brutalist-2"
+            className="absolute top-22.5 left-3 z-3 bg-background border-4 border-black w-10 h-10 flex items-center justify-center cursor-pointer shadow-brutalist-1 transition-transform hover:-translate-y-0.5 hover:shadow-brutalist-2"
           >
             <span className="material-symbols-outlined">chevron_left</span>
           </button>
@@ -93,7 +93,7 @@ const Popup: React.FC<PopupProps> = ({
             type="button"
             aria-label="Próximo projeto"
             onClick={onNext}
-            className="absolute top-[90px] right-3 z-[3] bg-background border-4 border-black w-10 h-10 flex items-center justify-center cursor-pointer shadow-brutalist-1 transition-transform hover:translate-y-[-2px] hover:shadow-brutalist-2"
+            className="absolute top-22.5 right-3 z-3 bg-background border-4 border-black w-10 h-10 flex items-center justify-center cursor-pointer shadow-brutalist-1 transition-transform hover:-translate-y-0.5 hover:shadow-brutalist-2"
           >
             <span className="material-symbols-outlined">chevron_right</span>
           </button>
@@ -103,29 +103,35 @@ const Popup: React.FC<PopupProps> = ({
           <img
             src={img}
             alt={title}
-            className="relative z-[1] self-center mt-6 h-auto object-contain"
+            className="relative z-1 self-center mt-6 h-auto object-contain"
             style={{ width: "clamp(96px, 18vw, 160px)" }}
           />
         )}
         <h2
           id="popup-title"
-          className="relative z-[1] mt-2 mb-3 px-6 text-center font-black text-black uppercase tracking-tighter"
+          className="relative z-1 mt-2 mb-3 px-6 text-center font-black text-black uppercase tracking-tighter"
           style={{ fontSize: "clamp(1.25rem, 2.5vw, 2rem)" }}
         >
           {title}
         </h2>
 
-        <div aria-live="polite" className="flex flex-col gap-4 px-6 pb-4 mb-2 flex-1 overflow-auto max-[500px]:px-4 max-[500px]:pb-3">
+        <div
+          aria-live="polite"
+          className="flex flex-col gap-4 px-6 pb-4 mb-2 flex-1 overflow-auto max-[500px]:px-4 max-[500px]:pb-3"
+        >
           {info && (
-            <div className="relative z-[1] bg-tertiary-fixed border-4 border-black p-4">
-              <p className="m-0 leading-relaxed text-black" style={{ fontSize: "clamp(0.9rem, 1.6vw, 1rem)" }}>
+            <div className="relative z-1 bg-tertiary-fixed border-4 border-black p-4">
+              <p
+                className="m-0 leading-relaxed text-black"
+                style={{ fontSize: "clamp(0.9rem, 1.6vw, 1rem)" }}
+              >
                 {info}
               </p>
             </div>
           )}
 
           {members?.length > 0 && (
-            <section className="relative z-[1]">
+            <section className="relative z-1">
               <h3 className="my-2 mx-0 text-black font-black uppercase text-lg">
                 Membros Envolvidos
               </h3>
@@ -144,7 +150,11 @@ const Popup: React.FC<PopupProps> = ({
                         aria-label={`LinkedIn de ${member.name}`}
                         className="flex items-center gap-2 w-full text-inherit no-underline"
                       >
-                        <img src={linkedin} alt="" className="w-4 h-4 flex-none" />
+                        <img
+                          src={linkedin}
+                          alt=""
+                          className="w-4 h-4 flex-none"
+                        />
                         {member.name}
                       </a>
                     ) : (
@@ -152,7 +162,7 @@ const Popup: React.FC<PopupProps> = ({
                         <img
                           src={linkedin}
                           alt=""
-                          className="w-[18px] h-[18px] flex-none"
+                          className="w-4.5 h-4.5 flex-none"
                           style={{ opacity: 0.3 }}
                         />
                         {member.name}
@@ -166,7 +176,7 @@ const Popup: React.FC<PopupProps> = ({
         </div>
 
         {siteImage && (
-          <div className="sticky bottom-0 z-[2] flex justify-center gap-3 px-4 pb-4 pt-3 bg-background border-t-6 border-black">
+          <div className="sticky bottom-0 z-2 flex justify-center gap-3 px-4 pb-4 pt-3 bg-background border-t-6 border-black">
             <button
               type="button"
               onClick={() => setFullscreen(true)}
@@ -180,14 +190,14 @@ const Popup: React.FC<PopupProps> = ({
 
       {fullscreen && siteImage && (
         <div
-          className="fixed inset-0 z-[1100] bg-black/92 flex items-center justify-center p-6 cursor-zoom-out"
+          className="fixed inset-0 z-1100 bg-black/92 flex items-center justify-center p-6 cursor-zoom-out"
           onClick={() => setFullscreen(false)}
         >
           <button
             type="button"
             aria-label="Fechar preview"
             onClick={() => setFullscreen(false)}
-            className="fixed top-4 right-5 z-[1101] bg-tertiary-fixed border-4 border-black w-12 h-12 flex items-center justify-center cursor-pointer text-black"
+            className="fixed top-4 right-5 z-1101 bg-tertiary-fixed border-4 border-black w-12 h-12 flex items-center justify-center cursor-pointer text-black"
           >
             <span className="material-symbols-outlined text-2xl">close</span>
           </button>

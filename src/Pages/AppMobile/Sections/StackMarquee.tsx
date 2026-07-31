@@ -14,7 +14,7 @@ const StackMarquee: React.FC = () => {
   ];
 
   return (
-    <div className="border-b-6 border-black bg-primary text-white py-4 desktop:py-6 overflow-hidden">
+    <div className="border-y-6 border-black bg-primary text-white py-4 desktop:py-6 overflow-hidden">
       <Marquee autoFill gradient={false} speed={40}>
         {stack.map((item, index) => (
           <div
@@ -27,6 +27,16 @@ const StackMarquee: React.FC = () => {
             <span className="font-mono text-lg desktop:text-xl font-bold uppercase tracking-wider">
               {item.name}
             </span>
+            {index < stack.length - 1 && (
+              <span
+                className={`ml-5 inline-block w-3 h-3 rounded-full border-2 border-black shrink-0 ${
+                  index % 2 === 0
+                    ? "bg-secondary-container"
+                    : "bg-tertiary-fixed"
+                }`}
+                aria-hidden="true"
+              />
+            )}
           </div>
         ))}
       </Marquee>

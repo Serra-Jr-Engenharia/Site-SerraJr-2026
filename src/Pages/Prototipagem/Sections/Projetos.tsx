@@ -21,9 +21,7 @@ const Projetos: React.FC = () => {
   };
 
   const handlePrev = () => {
-    setStartIndex((prev) =>
-      prev === 0 ? projectsData.length - 1 : prev - 1,
-    );
+    setStartIndex((prev) => (prev === 0 ? projectsData.length - 1 : prev - 1));
     setExpandedCard((prev) =>
       prev === null ? 0 : prev === 0 ? projectsData.length - 1 : prev - 1,
     );
@@ -31,7 +29,9 @@ const Projetos: React.FC = () => {
 
   const handlePopupPrev = () =>
     setExpandedCard((prev) =>
-      prev === null ? 0 : (prev - 1 + projectsData.length) % projectsData.length,
+      prev === null
+        ? 0
+        : (prev - 1 + projectsData.length) % projectsData.length,
     );
 
   const handlePopupNext = () =>
@@ -69,20 +69,31 @@ const Projetos: React.FC = () => {
   if (projectsData.length === 0) return null;
 
   return (
-    <section aria-label="Projetos de prototipagem" id="projetos" className="py-24 px-margin-mobile desktop:px-margin-desktop bg-surface-container-highest border-y-6 border-black relative overflow-hidden">
-      <div className="absolute inset-0 graph-paper-bg opacity-30 z-0" />
-      <div className="absolute top-12 left-8 desktop:left-16 z-[0] font-mono text-black/8 text-[100px] desktop:text-[150px] leading-none select-none pointer-events-none rotate-[-4deg]" aria-hidden="true">
+    <section
+      aria-label="Projetos de prototipagem"
+      id="projetos"
+      className="py-24 px-margin-mobile desktop:px-margin-desktop bg-primary text-white relative overflow-hidden"
+    >
+      <div
+        className="absolute top-12 left-8 desktop:left-16 z-0 font-mono text-white/8 text-[100px] desktop:text-[150px] leading-none select-none pointer-events-none rotate-[-4deg]"
+        aria-hidden="true"
+      >
         ⌀
       </div>
-      <div className="absolute bottom-12 right-8 desktop:bottom-20 desktop:right-16 z-[0] font-mono text-[11px] text-black/10 select-none pointer-events-none leading-relaxed" aria-hidden="true">
-        <span>{"{"}</span><br/>
-        <span>{"  \"status\": \"building\""}</span><br/>
+      <div
+        className="absolute bottom-12 right-8 desktop:bottom-20 desktop:right-16 z-0 font-mono text-[11px] text-white/10 select-none pointer-events-none leading-relaxed"
+        aria-hidden="true"
+      >
+        <span>{"{"}</span>
+        <br />
+        <span>{'  "status": "building"'}</span>
+        <br />
         <span>{"}"}</span>
       </div>
       <div className="max-w-7xl mx-auto relative z-10">
-        <h2 className="text-[32px] desktop:text-[40px] font-black text-black uppercase mb-12 text-center">
+        <h2 className="text-[32px] desktop:text-[40px] font-black text-white uppercase mb-12 text-center">
           Projetos de{" "}
-          <span className="bg-on-surface text-surface px-4 py-1 inline-block rotate-1">
+          <span className="bg-tertiary-fixed text-black px-4 py-1 inline-block rotate-1">
             Impacto
           </span>
         </h2>
@@ -98,10 +109,12 @@ const Projetos: React.FC = () => {
             </button>
           )}
 
-          <div className="flex overflow-hidden w-full max-w-[75rem] justify-center">
+          <div className="flex overflow-hidden w-full max-w-300 justify-center">
             <div className="flex gap-4 items-stretch flex-nowrap overflow-x-auto scrollbar-none">
               {visibleProjects.map((project, index) => {
-                const globalIndex = needsCarousel ? (startIndex + index) % projectsData.length : index;
+                const globalIndex = needsCarousel
+                  ? (startIndex + index) % projectsData.length
+                  : index;
                 return (
                   <CardPBrutalist
                     key={`${project.title}-${index}`}
@@ -138,7 +151,7 @@ const Projetos: React.FC = () => {
               <span
                 key={index}
                 className={`w-3 h-3 transition-colors duration-300 ${
-                  index === startIndex ? "bg-black" : "bg-surface-variant"
+                  index === startIndex ? "bg-background" : "bg-white/30"
                 }`}
               />
             ))}

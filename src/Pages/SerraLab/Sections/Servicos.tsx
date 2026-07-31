@@ -24,8 +24,7 @@ const services: ServiceCard[] = [
     headerColor: "bg-secondary-fixed-dim",
     icon: "styler",
     title: "Estamparia",
-    description:
-      "Estampagem de camisas e criação de materiais personalizados.",
+    description: "Estampagem de camisas e criação de materiais personalizados.",
     items: ["Camisas personalizadas", "Banners e adesivos"],
   },
   {
@@ -77,38 +76,79 @@ const services: ServiceCard[] = [
 
 const Servicos: React.FC = () => {
   return (
-    <section aria-label="Serviços do Serra Lab"
+    <section
+      aria-label="Serviços do Serra Lab"
       id="servicos"
       className="py-24 px-margin-mobile desktop:px-margin-desktop bg-tertiary-fixed text-black relative overflow-hidden"
     >
-      <div className="absolute top-8 right-8 desktop:top-16 desktop:right-16 z-[0] flex flex-col gap-2 font-mono text-[10px] text-on-surface/15 select-none pointer-events-none" aria-hidden="true">
+      <div
+        className="absolute top-8 right-8 desktop:top-16 desktop:right-16 z-0 flex flex-col gap-2 font-mono text-[10px] text-on-surface/15 select-none pointer-events-none"
+        aria-hidden="true"
+      >
         <span>Nozzle: 210°C</span>
         <span>Bed: 60°C</span>
         <span>Layer: 124/180</span>
         <span>Fil: 12.4m</span>
       </div>
-      <div className="absolute top-16 left-16 z-[0] hidden desktop:flex items-center gap-4 text-on-surface/40 select-none pointer-events-none -rotate-12" aria-hidden="true">
-        <span className="material-symbols-outlined text-6xl" style={{fontVariationSettings:"'FILL' 1"}}>straighten</span>
+      <div
+        className="absolute top-16 left-16 z-0 hidden desktop:flex items-center gap-4 text-on-surface/40 select-none pointer-events-none -rotate-12"
+        aria-hidden="true"
+      >
+        <span
+          className="material-symbols-outlined text-6xl"
+          style={{ fontVariationSettings: "'FILL' 1" }}
+        >
+          straighten
+        </span>
         <span className="w-24 h-1 bg-on-surface/40" />
         <span className="font-bold text-lg font-mono">150mm</span>
       </div>
-      <div className="absolute bottom-20 left-12 desktop:bottom-32 desktop:left-20 z-[0] hidden desktop:flex items-center gap-4 text-on-surface/40 select-none pointer-events-none rotate-6" aria-hidden="true">
-        <span className="material-symbols-outlined text-5xl" style={{fontVariationSettings:"'FILL' 1"}}>edit</span>
+      <div
+        className="absolute bottom-20 left-12 desktop:bottom-32 desktop:left-20 z-0 hidden desktop:flex items-center gap-4 text-on-surface/40 select-none pointer-events-none rotate-6"
+        aria-hidden="true"
+      >
+        <span
+          className="material-symbols-outlined text-5xl"
+          style={{ fontVariationSettings: "'FILL' 1" }}
+        >
+          edit
+        </span>
         <span className="font-bold text-base font-mono">2B · 0.3mm</span>
         <span className="w-16 h-1 bg-on-surface/40" />
       </div>
-      <div className="absolute top-1/3 left-8 z-[0] hidden desktop:flex flex-col items-center gap-2 text-on-surface/40 select-none pointer-events-none" aria-hidden="true">
-        <span className="material-symbols-outlined text-5xl" style={{fontVariationSettings:"'FILL' 1"}}>3d_rotation</span>
+      <div
+        className="absolute top-1/3 left-8 z-0 hidden desktop:flex flex-col items-center gap-2 text-on-surface/40 select-none pointer-events-none"
+        aria-hidden="true"
+      >
+        <span
+          className="material-symbols-outlined text-5xl"
+          style={{ fontVariationSettings: "'FILL' 1" }}
+        >
+          3d_rotation
+        </span>
         <span className="w-1 h-20 bg-on-surface/40" />
         <span className="font-bold text-sm font-mono tracking-widest">XYZ</span>
       </div>
-      <div className="absolute bottom-12 right-12 desktop:bottom-24 desktop:right-24 z-[0] hidden desktop:flex items-center gap-3 text-on-surface/40 select-none pointer-events-none rotate-3" aria-hidden="true">
+      <div
+        className="absolute bottom-12 right-12 desktop:bottom-24 desktop:right-24 z-0 hidden desktop:flex items-center gap-3 text-on-surface/40 select-none pointer-events-none rotate-3"
+        aria-hidden="true"
+      >
         <span className="font-bold text-base font-mono">∅ 12.7</span>
         <span className="w-14 h-1 bg-on-surface/40" />
-        <span className="material-symbols-outlined text-4xl" style={{fontVariationSettings:"'FILL' 1"}}>precision_manufacturing</span>
+        <span
+          className="material-symbols-outlined text-4xl"
+          style={{ fontVariationSettings: "'FILL' 1" }}
+        >
+          precision_manufacturing
+        </span>
       </div>
-      <div className="absolute top-1/2 right-12 z-[0] hidden desktop:flex flex-col gap-2 text-on-surface/40 select-none pointer-events-none -rotate-90 origin-right" aria-hidden="true">
-        <span className="font-bold text-xs tracking-[0.5em] uppercase font-mono">Section A-A</span>
+      <div
+        className="absolute top-1/2 right-12 z-0 hidden desktop:flex flex-col gap-2 text-on-surface/40 select-none pointer-events-none -rotate-90 origin-right"
+        aria-hidden="true"
+      >
+        <span className="font-bold text-xs tracking-[0.5em] uppercase font-mono">
+          Section A-A
+        </span>
       </div>
       <div className="max-w-7xl mx-auto relative z-10">
         {/* 3D Printer Control Panel */}
@@ -126,19 +166,35 @@ const Servicos: React.FC = () => {
               <span className="text-tertiary-fixed">[impressao_3D.gcode]</span>
             </div>
             <div className="hidden desktop:flex items-center gap-2">
-              <span className="material-symbols-outlined text-white text-base border-2 border-white px-0.5">minimize</span>
-              <span className="material-symbols-outlined text-white text-base border-2 border-white px-0.5">crop_square</span>
-              <span className="material-symbols-outlined text-white text-base border-2 border-white px-0.5">close</span>
+              <span className="material-symbols-outlined text-white text-base border-2 border-white px-0.5">
+                minimize
+              </span>
+              <span className="material-symbols-outlined text-white text-base border-2 border-white px-0.5">
+                crop_square
+              </span>
+              <span className="material-symbols-outlined text-white text-base border-2 border-white px-0.5">
+                close
+              </span>
             </div>
           </div>
 
           {/* Toolbar */}
           <div className="bg-surface-variant border-b-4 border-black px-4 py-2 flex gap-2 overflow-x-auto">
-            <span className="material-symbols-outlined text-black text-xl border-2 border-black p-1 bg-background">play_arrow</span>
-            <span className="material-symbols-outlined text-black text-xl border-2 border-black p-1 bg-background">pause</span>
-            <span className="material-symbols-outlined text-black text-xl border-2 border-black p-1 bg-background">stop</span>
-            <span className="material-symbols-outlined text-black text-xl border-2 border-black p-1 bg-background">refresh</span>
-            <span className="material-symbols-outlined text-black text-xl border-2 border-black p-1 bg-background">thermostat</span>
+            <span className="material-symbols-outlined text-black text-xl border-2 border-black p-1 bg-background">
+              play_arrow
+            </span>
+            <span className="material-symbols-outlined text-black text-xl border-2 border-black p-1 bg-background">
+              pause
+            </span>
+            <span className="material-symbols-outlined text-black text-xl border-2 border-black p-1 bg-background">
+              stop
+            </span>
+            <span className="material-symbols-outlined text-black text-xl border-2 border-black p-1 bg-background">
+              refresh
+            </span>
+            <span className="material-symbols-outlined text-black text-xl border-2 border-black p-1 bg-background">
+              thermostat
+            </span>
           </div>
 
           {/* Body */}
@@ -153,7 +209,9 @@ const Servicos: React.FC = () => {
                 <div className="space-y-3 text-white">
                   <div className="flex justify-between">
                     <span className="text-surface-variant">Nozzle:</span>
-                    <span className="text-secondary-container font-bold">210°C</span>
+                    <span className="text-secondary-container font-bold">
+                      210°C
+                    </span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-surface-variant">Bed:</span>
@@ -176,10 +234,12 @@ const Servicos: React.FC = () => {
               </div>
 
               {/* Right: Layer Preview */}
-              <div className="border-2 border-surface-variant p-4 bg-gradient-to-b from-surface-variant to-background flex flex-col items-center justify-center min-h-[200px] relative">
+              <div className="border-2 border-surface-variant p-4 bg-linear-to-b from-surface-variant to-background flex flex-col items-center justify-center min-h-50 relative">
                 <div className="absolute inset-4 border border-dashed border-black opacity-20" />
                 <div className="relative w-32 h-32 border-4 border-black bg-primary-fixed flex items-center justify-center">
-                  <span className="material-symbols-outlined text-6xl text-black">print</span>
+                  <span className="material-symbols-outlined text-6xl text-black">
+                    print
+                  </span>
                   {/* Layer lines */}
                   <div className="absolute inset-2 flex flex-col justify-evenly">
                     <div className="h-0.5 bg-black/30" />
@@ -201,23 +261,39 @@ const Servicos: React.FC = () => {
               {services.slice(0, 4).map((service) => (
                 <div
                   key={service.title}
-                  className="bg-background border-4 border-black shadow-brutalist-1 hover:shadow-brutalist-2 hover:translate-y-[-2px] transition-all duration-200 flex flex-col overflow-hidden"
+                  className="bg-background border-4 border-black shadow-brutalist-1 hover:shadow-brutalist-2 hover:-translate-y-0.5 transition-all duration-200 flex flex-col overflow-hidden"
                 >
-                  <div className={`${service.headerColor} border-b-4 border-black px-4 py-3 flex items-center gap-3`}>
+                  <div
+                    className={`${service.headerColor} border-b-4 border-black px-4 py-3 flex items-center gap-3`}
+                  >
                     <span className="font-mono text-xs text-black font-bold shrink-0">
                       <span className="text-primary">$</span> {service.prompt}
                     </span>
                   </div>
                   <div className="px-6 pt-5 flex justify-between items-center">
-                    <h3 className="font-black text-lg text-black uppercase tracking-tight">{service.title}</h3>
-                    <span className="material-symbols-outlined text-3xl text-black" style={{ fontVariationSettings: "'FILL' 1" }}>{service.icon}</span>
+                    <h3 className="font-black text-lg text-black uppercase tracking-tight">
+                      {service.title}
+                    </h3>
+                    <span
+                      className="material-symbols-outlined text-3xl text-black"
+                      style={{ fontVariationSettings: "'FILL' 1" }}
+                    >
+                      {service.icon}
+                    </span>
                   </div>
                   <div className="p-6 flex-1 flex flex-col">
-                    <p className="text-sm text-on-surface-variant mb-4 leading-relaxed">{service.description}</p>
+                    <p className="text-sm text-on-surface-variant mb-4 leading-relaxed">
+                      {service.description}
+                    </p>
                     <ul className="space-y-2 border-t-4 border-black pt-4 mt-auto">
                       {service.items.map((item) => (
-                        <li key={item} className="flex items-center gap-3 font-mono text-sm text-black">
-                          <span className="text-primary font-bold shrink-0">{"//"}</span>
+                        <li
+                          key={item}
+                          className="flex items-center gap-3 font-mono text-sm text-black"
+                        >
+                          <span className="text-primary font-bold shrink-0">
+                            {"//"}
+                          </span>
                           {item}
                         </li>
                       ))}
@@ -232,23 +308,39 @@ const Servicos: React.FC = () => {
               {services.slice(4).map((service) => (
                 <div
                   key={service.title}
-                  className="bg-background border-4 border-black shadow-brutalist-1 hover:shadow-brutalist-2 hover:translate-y-[-2px] transition-all duration-200 flex flex-col overflow-hidden"
+                  className="bg-background border-4 border-black shadow-brutalist-1 hover:shadow-brutalist-2 hover:-translate-y-0.5 transition-all duration-200 flex flex-col overflow-hidden"
                 >
-                  <div className={`${service.headerColor} border-b-4 border-black px-4 py-3 flex items-center gap-3`}>
+                  <div
+                    className={`${service.headerColor} border-b-4 border-black px-4 py-3 flex items-center gap-3`}
+                  >
                     <span className="font-mono text-xs text-black font-bold shrink-0">
                       <span className="text-primary">$</span> {service.prompt}
                     </span>
                   </div>
                   <div className="px-6 pt-5 flex justify-between items-center">
-                    <h3 className="font-black text-lg text-black uppercase tracking-tight">{service.title}</h3>
-                    <span className="material-symbols-outlined text-3xl text-black" style={{ fontVariationSettings: "'FILL' 1" }}>{service.icon}</span>
+                    <h3 className="font-black text-lg text-black uppercase tracking-tight">
+                      {service.title}
+                    </h3>
+                    <span
+                      className="material-symbols-outlined text-3xl text-black"
+                      style={{ fontVariationSettings: "'FILL' 1" }}
+                    >
+                      {service.icon}
+                    </span>
                   </div>
                   <div className="p-6 flex-1 flex flex-col">
-                    <p className="text-sm text-on-surface-variant mb-4 leading-relaxed">{service.description}</p>
+                    <p className="text-sm text-on-surface-variant mb-4 leading-relaxed">
+                      {service.description}
+                    </p>
                     <ul className="space-y-2 border-t-4 border-black pt-4 mt-auto">
                       {service.items.map((item) => (
-                        <li key={item} className="flex items-center gap-3 font-mono text-sm text-black">
-                          <span className="text-primary font-bold shrink-0">{"//"}</span>
+                        <li
+                          key={item}
+                          className="flex items-center gap-3 font-mono text-sm text-black"
+                        >
+                          <span className="text-primary font-bold shrink-0">
+                            {"//"}
+                          </span>
                           {item}
                         </li>
                       ))}
@@ -265,10 +357,14 @@ const Servicos: React.FC = () => {
                 <span className="text-surface-variant">:</span>
                 <span className="text-tertiary-fixed">~</span>
                 <span className="text-surface-variant">$ </span>
-                <span className="text-white">echo "7 serviços disponíveis"</span>
+                <span className="text-white">
+                  echo "7 serviços disponíveis"
+                </span>
               </p>
               <p className="text-white mt-1">
-                <span className="text-tertiary-fixed">7 serviços disponíveis</span>
+                <span className="text-tertiary-fixed">
+                  7 serviços disponíveis
+                </span>
               </p>
               <p className="text-tertiary-fixed mt-3">
                 <span className="text-primary-fixed">serra@lab</span>

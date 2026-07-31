@@ -50,11 +50,15 @@ const services: ServiceCard[] = [
 
 const Servicos: React.FC = () => {
   return (
-    <section aria-label="Serviços de mecânica"
+    <section
+      aria-label="Serviços de mecânica"
       id="servicos"
       className="py-24 px-margin-mobile desktop:px-margin-desktop bg-primary text-white relative overflow-hidden"
     >
-      <div className="absolute top-8 right-8 desktop:top-16 desktop:right-16 z-[0] flex flex-col gap-2 font-mono text-[10px] text-white/10 select-none pointer-events-none" aria-hidden="true">
+      <div
+        className="absolute top-8 right-8 desktop:top-16 desktop:right-16 z-0 flex flex-col gap-2 font-mono text-[10px] text-white/10 select-none pointer-events-none"
+        aria-hidden="true"
+      >
         <span>⌀ 45.00 H7</span>
         <span>Rz 6.3</span>
         <span>± 0.02</span>
@@ -73,7 +77,9 @@ const Servicos: React.FC = () => {
             <div className="flex-1 text-center font-mono text-sm desktop:text-base text-tertiary-fixed font-bold tracking-tight">
               <span className="text-primary-fixed">SERRACAD</span>
               <span className="text-surface-variant"> — </span>
-              <span className="text-tertiary-fixed">[projeto_servicos.SLDPRT]</span>
+              <span className="text-tertiary-fixed">
+                [projeto_servicos.SLDPRT]
+              </span>
             </div>
             <div className="hidden desktop:flex items-center gap-2">
               <span className="material-symbols-outlined text-white text-base border-2 border-white px-0.5">
@@ -90,11 +96,21 @@ const Servicos: React.FC = () => {
 
           {/* CAD Toolbar */}
           <div className="bg-surface-variant border-b-4 border-black px-4 py-2 flex gap-2 overflow-x-auto">
-            <span className="material-symbols-outlined text-black text-xl border-2 border-black p-1 bg-background">straight</span>
-            <span className="material-symbols-outlined text-black text-xl border-2 border-black p-1 bg-background">circle</span>
-            <span className="material-symbols-outlined text-black text-xl border-2 border-black p-1 bg-background">straighten</span>
-            <span className="material-symbols-outlined text-black text-xl border-2 border-black p-1 bg-background">expand_content</span>
-            <span className="material-symbols-outlined text-black text-xl border-2 border-black p-1 bg-background">draft</span>
+            <span className="material-symbols-outlined text-black text-xl border-2 border-black p-1 bg-background">
+              straight
+            </span>
+            <span className="material-symbols-outlined text-black text-xl border-2 border-black p-1 bg-background">
+              circle
+            </span>
+            <span className="material-symbols-outlined text-black text-xl border-2 border-black p-1 bg-background">
+              straighten
+            </span>
+            <span className="material-symbols-outlined text-black text-xl border-2 border-black p-1 bg-background">
+              expand_content
+            </span>
+            <span className="material-symbols-outlined text-black text-xl border-2 border-black p-1 bg-background">
+              draft
+            </span>
           </div>
 
           {/* CAD Body */}
@@ -107,9 +123,13 @@ const Servicos: React.FC = () => {
                   Feature Tree
                 </p>
                 <div className="text-white leading-relaxed space-y-1">
-                  <p className="text-tertiary-fixed font-bold">Part1 (padrão)</p>
+                  <p className="text-tertiary-fixed font-bold">
+                    Part1 (padrão)
+                  </p>
                   <p className="pl-4 text-surface-variant">├── Annotations</p>
-                  <p className="pl-4 text-surface-variant">├── Material [Steel]</p>
+                  <p className="pl-4 text-surface-variant">
+                    ├── Material [Steel]
+                  </p>
                   <p className="pl-4 text-primary-fixed">├── Planes</p>
                   <p className="pl-8 text-surface-variant">├── Top Plane</p>
                   <p className="pl-8 text-surface-variant">├── Front Plane</p>
@@ -122,7 +142,7 @@ const Servicos: React.FC = () => {
               </div>
 
               {/* 3D Viewport */}
-              <div className="border-2 border-surface-variant p-4 bg-gradient-to-b from-surface-variant to-background flex flex-col items-center justify-center min-h-[240px] relative">
+              <div className="border-2 border-surface-variant p-4 bg-linear-to-b from-surface-variant to-background flex flex-col items-center justify-center min-h-60 relative">
                 <div className="absolute inset-4 border border-dashed border-black opacity-20" />
                 {/* 3D solid representation */}
                 <div className="relative w-36 h-36 bg-primary-fixed border-4 border-black rotate-[30deg_skewX(-10deg)]">
@@ -131,9 +151,15 @@ const Servicos: React.FC = () => {
                   <div className="absolute top-2 left-2 w-8 h-8 border-2 border-black rounded-full bg-background" />
                 </div>
                 {/* Dimension lines */}
-                <span className="absolute bottom-12 left-6 font-mono text-[10px] text-black font-bold bg-background px-1">100mm</span>
-                <span className="absolute top-6 right-10 font-mono text-[10px] text-black font-bold bg-background px-1">50mm</span>
-                <span className="absolute top-12 right-16 font-mono text-[10px] text-black font-bold bg-background px-1">⌀20mm</span>
+                <span className="absolute bottom-12 left-6 font-mono text-[10px] text-black font-bold bg-background px-1">
+                  100mm
+                </span>
+                <span className="absolute top-6 right-10 font-mono text-[10px] text-black font-bold bg-background px-1">
+                  50mm
+                </span>
+                <span className="absolute top-12 right-16 font-mono text-[10px] text-black font-bold bg-background px-1">
+                  ⌀20mm
+                </span>
                 <p className="mt-4 font-mono text-xs text-on-surface-variant">
                   {">"} Sólido modelado com 4 operações
                 </p>
@@ -145,7 +171,7 @@ const Servicos: React.FC = () => {
               {services.map((service) => (
                 <div
                   key={service.title}
-                  className="bg-background border-4 border-black shadow-brutalist-1 hover:shadow-brutalist-2 hover:translate-y-[-2px] transition-all duration-200 flex flex-col overflow-hidden"
+                  className="bg-background border-4 border-black shadow-brutalist-1 hover:shadow-brutalist-2 hover:-translate-y-0.5 transition-all duration-200 flex flex-col overflow-hidden"
                 >
                   {/* Card header with prompt */}
                   <div
@@ -180,7 +206,9 @@ const Servicos: React.FC = () => {
                           key={item}
                           className="flex items-center gap-3 font-mono text-sm text-black"
                         >
-                          <span className="text-primary font-bold shrink-0">{"//"}</span>
+                          <span className="text-primary font-bold shrink-0">
+                            {"//"}
+                          </span>
                           {item}
                         </li>
                       ))}
@@ -200,7 +228,9 @@ const Servicos: React.FC = () => {
                 <span className="text-white">echo "4 módulos carregados"</span>
               </p>
               <p className="text-white mt-1">
-                <span className="text-tertiary-fixed">4 módulos carregados</span>
+                <span className="text-tertiary-fixed">
+                  4 módulos carregados
+                </span>
               </p>
               <p className="text-tertiary-fixed mt-3">
                 <span className="text-primary-fixed">serra@mecanica</span>

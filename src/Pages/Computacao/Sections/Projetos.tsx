@@ -21,9 +21,7 @@ const Projetos: React.FC = () => {
   };
 
   const handlePrev = () => {
-    setStartIndex((prev) =>
-      prev === 0 ? projectsData.length - 1 : prev - 1,
-    );
+    setStartIndex((prev) => (prev === 0 ? projectsData.length - 1 : prev - 1));
     setExpandedCard((prev) =>
       prev === null ? 0 : prev === 0 ? projectsData.length - 1 : prev - 1,
     );
@@ -31,7 +29,9 @@ const Projetos: React.FC = () => {
 
   const handlePopupPrev = () =>
     setExpandedCard((prev) =>
-      prev === null ? 0 : (prev - 1 + projectsData.length) % projectsData.length,
+      prev === null
+        ? 0
+        : (prev - 1 + projectsData.length) % projectsData.length,
     );
 
   const handlePopupNext = () =>
@@ -53,29 +53,36 @@ const Projetos: React.FC = () => {
     return () => window.removeEventListener("resize", updateItemsPerPage);
   }, []);
 
-  const visibleProjects = projectsData.length > 0
-    ? projectsData
-        .slice(startIndex, startIndex + itemsPerPage)
-        .concat(
-          projectsData.slice(
-            0,
-            Math.max(0, itemsPerPage - (projectsData.length - startIndex)),
-          ),
-        )
-    : [];
+  const visibleProjects =
+    projectsData.length > 0
+      ? projectsData
+          .slice(startIndex, startIndex + itemsPerPage)
+          .concat(
+            projectsData.slice(
+              0,
+              Math.max(0, itemsPerPage - (projectsData.length - startIndex)),
+            ),
+          )
+      : [];
 
   if (projectsData.length === 0) {
     return (
-      <section aria-label="Projetos de computação" id="projetos" className="py-24 px-margin-mobile desktop:px-margin-desktop bg-surface-container-highest border-y-6 border-black relative overflow-hidden">
+      <section
+        aria-label="Projetos de computação"
+        id="projetos"
+        className="py-24 px-margin-mobile desktop:px-margin-desktop bg-surface-container-highest border-y-6 border-black relative overflow-hidden"
+      >
         <div className="max-w-7xl mx-auto relative z-10 text-center">
           <h2 className="text-[32px] desktop:text-[40px] font-black text-black uppercase mb-12">
             Nossos{" "}
-            <span className="bg-on-surface text-surface px-4 py-1 inline-block rotate-1">
+            <span className="bg-tertiary-fixed text-black px-4 py-1 inline-block rotate-1">
               Projetos
             </span>
           </h2>
           <div className="bg-background border-4 border-black p-12 shadow-brutalist-2 max-w-2xl mx-auto">
-            <span className="material-symbols-outlined text-6xl text-primary mb-4 block">construction</span>
+            <span className="material-symbols-outlined text-6xl text-primary mb-4 block">
+              construction
+            </span>
             <h3 className="text-2xl font-black uppercase mb-2">Em Breve</h3>
             <p className="text-lg text-on-surface-variant">
               Estamos preparando nosso portfólio para exibir aqui.
@@ -87,20 +94,32 @@ const Projetos: React.FC = () => {
   }
 
   return (
-    <section aria-label="Projetos de computação" id="projetos" className="py-24 px-margin-mobile desktop:px-margin-desktop bg-surface-container-highest border-y-6 border-black relative overflow-hidden">
+    <section
+      aria-label="Projetos de computação"
+      id="projetos"
+      className="py-24 px-margin-mobile desktop:px-margin-desktop bg-surface-container-highest border-y-6 border-black relative overflow-hidden"
+    >
       <div className="absolute inset-0 blueprint-bg opacity-30 z-0" />
-      <div className="absolute top-12 left-8 desktop:left-16 z-[0] font-black text-black/8 text-[100px] desktop:text-[150px] leading-none select-none pointer-events-none rotate-[-4deg]" aria-hidden="true">
+      <div
+        className="absolute top-12 left-8 desktop:left-16 z-[0] font-black text-black/8 text-[100px] desktop:text-[150px] leading-none select-none pointer-events-none rotate-[-4deg]"
+        aria-hidden="true"
+      >
         {"</>"}
       </div>
-      <div className="absolute bottom-12 right-8 desktop:bottom-20 desktop:right-16 z-[0] font-mono text-[11px] text-black/10 select-none pointer-events-none leading-relaxed" aria-hidden="true">
-        <span>git commit -m "deploy"</span><br/>
-        <span>npm run build</span><br/>
+      <div
+        className="absolute bottom-12 right-8 desktop:bottom-20 desktop:right-16 z-[0] font-mono text-[11px] text-black/10 select-none pointer-events-none leading-relaxed"
+        aria-hidden="true"
+      >
+        <span>git commit -m "deploy"</span>
+        <br />
+        <span>npm run build</span>
+        <br />
         <span>{"> deploy --prod"}</span>
       </div>
       <div className="max-w-7xl mx-auto relative z-10">
         <h2 className="text-[32px] desktop:text-[40px] font-black text-black uppercase mb-12 text-center">
           Projetos de{" "}
-          <span className="bg-on-surface text-surface px-4 py-1 inline-block rotate-1">
+          <span className="bg-tertiary-fixed text-black px-4 py-1 inline-block rotate-1">
             Impacto
           </span>
         </h2>

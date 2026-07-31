@@ -50,12 +50,17 @@ const services: ServiceCard[] = [
 
 const Servicos: React.FC = () => {
   return (
-    <section aria-label="Serviços de sistemas web"
+    <section
+      aria-label="Serviços de sistemas web"
       id="servicos"
-      className="py-24 px-margin-mobile desktop:px-margin-desktop bg-primary text-white relative overflow-hidden"
+      className="py-24 px-margin-mobile desktop:px-margin-desktop bg-surface-container-highest border-y-6 border-black relative overflow-hidden"
     >
-      <div className="absolute top-8 right-8 desktop:top-16 desktop:right-16 z-[0] flex flex-col gap-2 font-mono text-[10px] text-white/10 select-none pointer-events-none" aria-hidden="true">
-        <span>{"{ \"status\": 200 }"}</span>
+      <div className="absolute inset-0 graph-paper-bg opacity-30 z-0" />
+      <div
+        className="absolute top-8 right-8 desktop:top-16 desktop:right-16 z-0 flex flex-col gap-2 font-mono text-[10px] text-black/10 select-none pointer-events-none"
+        aria-hidden="true"
+      >
+        <span>{'{ "status": 200 }'}</span>
         <span>POST /api/v1/system</span>
         <span>Authorization: Bearer</span>
         <span>Content-Type: application/json</span>
@@ -87,11 +92,21 @@ const Servicos: React.FC = () => {
           </div>
 
           <div className="bg-surface-variant border-b-4 border-black px-4 py-2 flex gap-2 overflow-x-auto">
-            <span className="material-symbols-outlined text-black text-xl border-2 border-black p-1 bg-background">database</span>
-            <span className="material-symbols-outlined text-black text-xl border-2 border-black p-1 bg-background">code</span>
-            <span className="material-symbols-outlined text-black text-xl border-2 border-black p-1 bg-background">javascript</span>
-            <span className="material-symbols-outlined text-black text-xl border-2 border-black p-1 bg-background">api</span>
-            <span className="material-symbols-outlined text-black text-xl border-2 border-black p-1 bg-background">bug_report</span>
+            <span className="material-symbols-outlined text-black text-xl border-2 border-black p-1 bg-background">
+              database
+            </span>
+            <span className="material-symbols-outlined text-black text-xl border-2 border-black p-1 bg-background">
+              code
+            </span>
+            <span className="material-symbols-outlined text-black text-xl border-2 border-black p-1 bg-background">
+              javascript
+            </span>
+            <span className="material-symbols-outlined text-black text-xl border-2 border-black p-1 bg-background">
+              api
+            </span>
+            <span className="material-symbols-outlined text-black text-xl border-2 border-black p-1 bg-background">
+              bug_report
+            </span>
           </div>
 
           <div className="bg-black p-6 desktop:p-10">
@@ -99,7 +114,7 @@ const Servicos: React.FC = () => {
               {services.map((service) => (
                 <div
                   key={service.title}
-                  className="bg-background border-4 border-black shadow-brutalist-1 hover:shadow-brutalist-2 hover:translate-y-[-2px] transition-all duration-200 flex flex-col overflow-hidden"
+                  className="bg-background border-4 border-black shadow-brutalist-1 hover:shadow-brutalist-2 hover:-translate-y-0.5 transition-all duration-200 flex flex-col overflow-hidden"
                 >
                   <div
                     className={`${service.headerColor} border-b-4 border-black px-4 py-3 flex items-center gap-3`}
@@ -131,7 +146,9 @@ const Servicos: React.FC = () => {
                           key={item}
                           className="flex items-center gap-3 font-mono text-sm text-black"
                         >
-                          <span className="text-primary font-bold shrink-0">{"//"}</span>
+                          <span className="text-primary font-bold shrink-0">
+                            {"//"}
+                          </span>
                           {item}
                         </li>
                       ))}
@@ -150,7 +167,9 @@ const Servicos: React.FC = () => {
                 <span className="text-white">npm run build</span>
               </p>
               <p className="text-white mt-1">
-                <span className="text-tertiary-fixed">Build success. System deployed.</span>
+                <span className="text-tertiary-fixed">
+                  Build success. System deployed.
+                </span>
               </p>
               <p className="text-tertiary-fixed mt-3">
                 <span className="text-primary-fixed">serra@sys</span>
