@@ -69,10 +69,10 @@ const SobreNos: React.FC = () => {
                                 A Serra Jr. Engenharia é uma{" "}
                                 <span className="highlight-marker highlight-yellow" style={{ animationDelay: "0.2s" }}>empresa júnior</span>{" "}
                                 vinculada à UERJ - Instituto Politécnico do Rio de Janeiro, em Nova Friburgo, com{" "}
-                                <span className="highlight-marker highlight-blue" style={{ animationDelay: "0.5s" }}>24 anos de atuação</span>{" "}
-                                e{" "}
-                                <span className="highlight-marker highlight-orange" style={{ animationDelay: "0.8s" }}>mais de 30 projetos</span>{" "}
-                                entregues em{" "}
+                                <span className="highlight-marker highlight-blue" style={{ animationDelay: "0.5s" }}>24 anos</span>{" "}
+                                consolidamos nossa marca no mercado entregando{" "}
+                                <span className="highlight-marker highlight-orange" style={{ animationDelay: "0.8s" }}>soluções robustas e de alto impacto</span>{" "}
+                                em{" "}
                                 <span className="highlight-marker highlight-yellow" style={{ animationDelay: "1.1s" }}>Engenharia Mecânica e de Computação</span>.{" "}
                                 Trabalhamos com orientação direta de professores especializados, o que nos garante{" "}
                                 <span className="highlight-marker highlight-blue" style={{ animationDelay: "1.4s" }}>rigor técnico e inovação</span>{" "}

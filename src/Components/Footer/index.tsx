@@ -19,7 +19,7 @@ const Footer: React.FC = () => {
           </p>
           <div className="flex gap-3">
             <Link
-              to={"https://www.instagram.com/serrajreng/?hl=pt"}
+              to={"https://www.instagram.com/serrajr.eng/"}
               target="blank"
               aria-label="Instagram da Serra Jr. Engenharia"
               className="bg-tertiary-fixed border-4 border-black p-2 shadow-brutalist-1 hover:-translate-x-1 hover:-translate-y-1 hover:shadow-brutalist-2 transition-all"
