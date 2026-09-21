@@ -12,7 +12,7 @@ const Hero: React.FC = () => {
         ⚙
       </div>
       <div
-        className="absolute bottom-4 right-4 desktop:bottom-8 desktop:right-8 z-[1] font-black text-tertiary-fixed/15 text-[80px] desktop:text-[140px] leading-none select-none pointer-events-none rotate-12"
+        className="absolute bottom-4 right-4 desktop:bottom-8 desktop:right-8 z-[1] font-black text-secondary-container/15 text-[80px] desktop:text-[140px] leading-none select-none pointer-events-none rotate-12"
         aria-hidden="true"
       >
         ⏣
@@ -27,7 +27,7 @@ const Hero: React.FC = () => {
       </div>
       <div className="relative z-10 w-full max-w-7xl mx-auto px-margin-mobile desktop:px-margin-desktop grid grid-cols-1 desktop:grid-cols-12 gap-gutter items-center">
         <div className="desktop:col-span-7 flex flex-col justify-center items-start py-12 desktop:py-0">
-          <div className="inline-flex items-center gap-2 px-4 py-2 bg-tertiary-fixed border-2 border-black rounded-full mb-6 shadow-brutalist-1">
+          <div className="inline-flex items-center gap-2 px-4 py-2 bg-secondary-container border-2 border-black rounded-full mb-6 shadow-brutalist-1">
             <span className="material-symbols-outlined text-sm">print</span>
             <span className="font-black text-sm uppercase tracking-wider text-black">
               Prototipagem
@@ -36,7 +36,7 @@ const Hero: React.FC = () => {
           <h1 className="text-[48px] desktop:text-[72px] font-black text-white mb-6 uppercase leading-[1.1] tracking-tighter">
             Ideias que
             <br />
-            <span className="text-black bg-tertiary-fixed px-2 border-6 border-black shadow-brutalist-1 inline-block -rotate-1 mt-2">
+            <span className="text-black bg-secondary-container px-2 border-6 border-black shadow-brutalist-1 inline-block -rotate-1 mt-2">
               Tomam Forma
             </span>
           </h1>
@@ -66,7 +66,7 @@ const Hero: React.FC = () => {
           </p>
           <a
             href="#servicos"
-            className="brutalist-button bg-tertiary-fixed text-black px-8 py-4 inline-flex items-center gap-2"
+            className="brutalist-button bg-secondary-container text-white px-8 py-4 inline-flex items-center gap-2"
           >
             Explorar Soluções
             <span className="material-symbols-outlined">arrow_downward</span>
@@ -81,7 +81,7 @@ const Hero: React.FC = () => {
               alt="Prototipagem visualization"
               className="w-full h-full object-cover contrast-125 saturate-0 opacity-60"
             />
-            <div className="absolute -top-6 -right-6 bg-secondary-container text-black border-4 border-black px-4 py-2 font-black text-xs uppercase shadow-brutalist-1 rotate-12">
+            <div className="absolute -top-6 -right-6 bg-secondary-container text-white border-4 border-black px-4 py-2 font-black text-xs uppercase shadow-brutalist-1 rotate-12">
               PT v1.0
             </div>
           </div>

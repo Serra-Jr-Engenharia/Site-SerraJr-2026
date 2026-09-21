@@ -17,9 +17,14 @@ export interface Slide {
 export const SLIDES: Slide[] = [
   {
     badge: "COMPUTAÇÃO",
-    badgeColor: "bg-tertiary-fixed",
-    cardColor: "bg-tertiary-fixed",
-    cardColors: ["bg-secondary-fixed-dim", "bg-primary-fixed", "bg-error-container", "bg-surface-variant"],
+    badgeColor: "bg-secondary-container text-white",
+    cardColor: "bg-white",
+    cardColors: [
+      "bg-[#f5f2ed]", // cinza quente — texto preto legível
+      "bg-white",
+      "bg-[#f5f2ed]",
+      "bg-white",
+    ],
     titleParts: {
       before: "CONSTRUINDO TECNOLOGIA QUE",
       highlight: "TRANSFORMA",
@@ -37,9 +42,14 @@ export const SLIDES: Slide[] = [
   },
   {
     badge: "MECÂNICA",
-    badgeColor: "bg-secondary-container",
-    cardColor: "bg-secondary-fixed-dim",
-    cardColors: ["bg-tertiary-fixed", "bg-primary-fixed", "bg-error-container", "bg-surface-variant"],
+    badgeColor: "bg-primary-container text-white",
+    cardColor: "bg-secondary-container",
+    cardColors: [
+      "bg-white",
+      "bg-[#f5f2ed]",
+      "bg-white",
+      "bg-[#f5f2ed]",
+    ],
     titleParts: {
       before: "ENGENHARIA MECÂNICA QUE",
       highlight: "MOVE",
@@ -57,9 +67,14 @@ export const SLIDES: Slide[] = [
   },
   {
     badge: "SERRA LAB",
-    badgeColor: "bg-primary-container text-white",
+    badgeColor: "bg-secondary-container text-white",
     cardColor: "bg-white",
-    cardColors: ["bg-tertiary-fixed", "bg-secondary-fixed-dim", "bg-primary-fixed", "bg-error-container"],
+    cardColors: [
+      "bg-[#f5f2ed]",
+      "bg-white",
+      "bg-[#f5f2ed]",
+      "bg-white",
+    ],
     titleParts: {
       before: "FABRICAÇÃO DIGITAL QUE APROXIMA IDEIAS DO",
       highlight: "MUNDO REAL",

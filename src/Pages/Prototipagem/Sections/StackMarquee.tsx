@@ -10,10 +10,10 @@ interface ToolItem {
 const tools: ToolItem[] = [
   { name: "Impressora 3D", icon: "print", dotColor: "bg-primary" },
   { name: "Resina", icon: "palette", dotColor: "bg-secondary-container" },
-  { name: "CNC", icon: "precision_manufacturing", dotColor: "bg-tertiary-fixed" },
+  { name: "CNC", icon: "precision_manufacturing", dotColor: "bg-secondary-container" },
   { name: "PLA/ABS", icon: "view_cozy", dotColor: "bg-primary" },
   { name: "PETG", icon: "view_cozy", dotColor: "bg-secondary-container" },
-  { name: "UltiMaker Cura", icon: "code", dotColor: "bg-tertiary-fixed" },
+  { name: "UltiMaker Cura", icon: "code", dotColor: "bg-secondary-container" },
   { name: "Fusion 360", icon: "rotate_3d", dotColor: "bg-primary" },
   { name: "Micrômetro", icon: "straighten", dotColor: "bg-secondary-container" },
 ];

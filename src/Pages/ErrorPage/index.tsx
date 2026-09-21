@@ -70,7 +70,7 @@ export default function ErrorPage() {
       aria-label="Página não encontrada"
       className="dot-grid-bg flex flex-col items-center justify-center min-h-[calc(100vh-90px-280px)] px-margin-mobile py-16 max-desktop:py-12 desktop:px-margin-desktop gap-8"
     >
-      <span className="bg-tertiary-fixed text-black font-black text-sm uppercase tracking-wider py-1.5 px-3 border-4 border-black shadow-brutalist-1 rotate-3 inline-block">
+      <span className="bg-secondary-container text-white font-black text-sm uppercase tracking-wider py-1.5 px-3 border-4 border-black shadow-brutalist-1 rotate-3 inline-block">
         Página não encontrada
       </span>
 

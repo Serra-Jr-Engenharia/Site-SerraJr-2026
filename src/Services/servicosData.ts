@@ -53,7 +53,7 @@ const servicosData: ServiceArea[] = [
     title: 'SERRA LAB',
     icon: 'biotech',
     description: 'Pesquisa, inovação e projetos experimentais em engenharia.',
-    bgColor: 'bg-tertiary-fixed',
+    bgColor: 'bg-secondary-container',
     headerBg: 'bg-black',
     headerText: 'text-white',
     services: [

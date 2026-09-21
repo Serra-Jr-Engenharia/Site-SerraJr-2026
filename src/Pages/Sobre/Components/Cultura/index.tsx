@@ -12,7 +12,7 @@ const CARDS: CultureCard[] = [
   {
     icon: "flag",
     title: "Missão",
-    badgeColor: "bg-tertiary-fixed",
+    badgeColor: "bg-secondary-container",
     body: (
       <p className="text-base font-medium text-black leading-relaxed">
         Promover o desenvolvimento e evolução dos acadêmicos para que sejam

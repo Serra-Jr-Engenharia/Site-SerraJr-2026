@@ -10,10 +10,10 @@ interface ToolItem {
 const tools: ToolItem[] = [
   { name: "SolidWorks", icon: "view_in_ar", dotColor: "bg-primary" },
   { name: "AutoCAD", icon: "draw", dotColor: "bg-secondary-container" },
-  { name: "Arduino", icon: "memory", dotColor: "bg-tertiary-fixed" },
+  { name: "Arduino", icon: "memory", dotColor: "bg-secondary-container" },
   { name: "Impressão 3D", icon: "print", dotColor: "bg-primary" },
   { name: "Python", icon: "code", dotColor: "bg-secondary-container" },
-  { name: "MATLAB", icon: "monitoring", dotColor: "bg-tertiary-fixed" },
+  { name: "MATLAB", icon: "monitoring", dotColor: "bg-secondary-container" },
   { name: "CNC", icon: "precision_manufacturing", dotColor: "bg-primary" },
   { name: "Microcontroladores", icon: "chip", dotColor: "bg-secondary-container" },
 ];

@@ -10,11 +10,11 @@ interface ToolItem {
 const tools: ToolItem[] = [
   { name: "Impressora 3D", icon: "print", dotColor: "bg-secondary-container" },
   { name: "CNC Router", icon: "precision_manufacturing", dotColor: "bg-error-container" },
-  { name: "Osciloscópio", icon: "monitoring", dotColor: "bg-tertiary-fixed" },
+  { name: "Osciloscópio", icon: "monitoring", dotColor: "bg-secondary-container" },
   { name: "Solda", icon: "bolt", dotColor: "bg-primary-fixed" },
   { name: "Laser Cut", icon: "content_cut", dotColor: "bg-secondary-container" },
   { name: "Microcontroladores", icon: "chip", dotColor: "bg-error-container" },
-  { name: "Torno Mecânico", icon: "handyman", dotColor: "bg-tertiary-fixed" },
+  { name: "Torno Mecânico", icon: "handyman", dotColor: "bg-secondary-container" },
 ];
 
 const StackMarquee: React.FC = () => {

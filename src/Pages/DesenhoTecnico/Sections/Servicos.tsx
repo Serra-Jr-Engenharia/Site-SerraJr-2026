@@ -12,7 +12,7 @@ interface ServiceCard {
 const services: ServiceCard[] = [
   {
     prompt: "cat ./modelagem_3d",
-    headerColor: "bg-tertiary-fixed",
+    headerColor: "bg-secondary-container",
     icon: "view_in_ar",
     title: "Modelagem 3D CAD",
     description:
@@ -70,13 +70,13 @@ const Servicos: React.FC = () => {
           <div className="bg-on-surface border-b-6 border-black flex items-center gap-3 px-4 py-3">
             <div className="flex gap-2">
               <span className="w-4 h-4 bg-secondary-container border-2 border-black" />
-              <span className="w-4 h-4 bg-tertiary-fixed border-2 border-black" />
+              <span className="w-4 h-4 bg-secondary-container border-2 border-black" />
               <span className="w-4 h-4 bg-primary border-2 border-black" />
             </div>
-            <div className="flex-1 text-center font-mono text-sm desktop:text-base text-tertiary-fixed font-bold tracking-tight">
+            <div className="flex-1 text-center font-mono text-sm desktop:text-base text-secondary-container font-bold tracking-tight">
               <span className="text-primary-fixed">SERRACAD</span>
               <span className="text-surface-variant"> — </span>
-              <span className="text-tertiary-fixed">
+              <span className="text-secondary-container">
                 [desenho_tecnico.SLDPRT]
               </span>
             </div>
@@ -156,24 +156,24 @@ const Servicos: React.FC = () => {
               ))}
             </div>
             <div className="mt-8 text-sm desktop:text-base">
-              <p className="text-tertiary-fixed">
+              <p className="text-secondary-container">
                 <span className="text-primary-fixed">serra@mecanica</span>
                 <span className="text-surface-variant">:</span>
-                <span className="text-tertiary-fixed">~</span>
+                <span className="text-secondary-container">~</span>
                 <span className="text-surface-variant">$ </span>
                 <span className="text-white">echo "4 módulos carregados"</span>
               </p>
               <p className="text-white mt-1">
-                <span className="text-tertiary-fixed">
+                <span className="text-secondary-container">
                   4 módulos carregados
                 </span>
               </p>
-              <p className="text-tertiary-fixed mt-3">
+              <p className="text-secondary-container mt-3">
                 <span className="text-primary-fixed">serra@mecanica</span>
                 <span className="text-surface-variant">:</span>
-                <span className="text-tertiary-fixed">~</span>
+                <span className="text-secondary-container">~</span>
                 <span className="text-surface-variant">$ </span>
-                <span className="inline-block w-4 h-5 bg-tertiary-fixed align-middle animate-pulse" />
+                <span className="inline-block w-4 h-5 bg-secondary-container align-middle animate-pulse" />
               </p>
             </div>
           </div>

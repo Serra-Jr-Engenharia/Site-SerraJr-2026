@@ -10,10 +10,10 @@ interface TechItem {
 const techStack: TechItem[] = [
   { name: "React", icon: "code", dotColor: "bg-primary" },
   { name: "Next.js", icon: "bolt", dotColor: "bg-secondary-container" },
-  { name: "TypeScript", icon: "verified", dotColor: "bg-tertiary-fixed" },
+  { name: "TypeScript", icon: "verified", dotColor: "bg-secondary-container" },
   { name: "Tailwind", icon: "brush", dotColor: "bg-primary" },
   { name: "Node.js", icon: "dns", dotColor: "bg-secondary-container" },
-  { name: "Zod", icon: "rule", dotColor: "bg-tertiary-fixed" },
+  { name: "Zod", icon: "rule", dotColor: "bg-secondary-container" },
   { name: "Prisma", icon: "storage", dotColor: "bg-primary" },
   { name: "PostgreSQL", icon: "database", dotColor: "bg-secondary-container" },
 ];

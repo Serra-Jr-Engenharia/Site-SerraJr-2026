@@ -73,7 +73,7 @@ const Popup: React.FC<PopupProps> = ({
           type="button"
           aria-label="Fechar"
           onClick={onClose}
-          className="absolute top-3 right-3 z-2 bg-tertiary-fixed border-4 border-black w-10 h-10 flex items-center justify-center cursor-pointer shadow-brutalist-1 transition-transform hover:-translate-y-0.5 hover:shadow-brutalist-2"
+          className="absolute top-3 right-3 z-2 bg-secondary-container border-4 border-black w-10 h-10 flex items-center justify-center cursor-pointer shadow-brutalist-1 transition-transform hover:-translate-y-0.5 hover:shadow-brutalist-2"
         >
           <span className="material-symbols-outlined text-xl">close</span>
         </button>
@@ -120,7 +120,7 @@ const Popup: React.FC<PopupProps> = ({
           className="flex flex-col gap-4 px-6 pb-4 mb-2 flex-1 overflow-auto max-[500px]:px-4 max-[500px]:pb-3"
         >
           {info && (
-            <div className="relative z-1 bg-tertiary-fixed border-4 border-black p-4">
+            <div className="relative z-1 bg-secondary-container border-4 border-black p-4">
               <p
                 className="m-0 leading-relaxed text-black"
                 style={{ fontSize: "clamp(0.9rem, 1.6vw, 1rem)" }}
@@ -197,7 +197,7 @@ const Popup: React.FC<PopupProps> = ({
             type="button"
             aria-label="Fechar preview"
             onClick={() => setFullscreen(false)}
-            className="fixed top-4 right-5 z-1101 bg-tertiary-fixed border-4 border-black w-12 h-12 flex items-center justify-center cursor-pointer text-black"
+            className="fixed top-4 right-5 z-1101 bg-secondary-container border-4 border-black w-12 h-12 flex items-center justify-center cursor-pointer text-black"
           >
             <span className="material-symbols-outlined text-2xl">close</span>
           </button>

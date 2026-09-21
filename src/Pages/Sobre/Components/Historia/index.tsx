@@ -22,7 +22,7 @@ const CARDS: HistoriaItem[] = [
     image: Membros3,
     caption: "Time de 2026",
     rotation: "-rotate-2",
-    bgColor: "bg-tertiary-fixed",
+    bgColor: "bg-secondary-container",
     tapeColor: "bg-primary-fixed",
   },
   {
@@ -43,7 +43,7 @@ const CARDS: HistoriaItem[] = [
     caption: "Time de 2023",
     rotation: "-rotate-3",
     bgColor: "bg-secondary-fixed-dim",
-    tapeColor: "bg-tertiary-fixed",
+    tapeColor: "bg-secondary-container",
   },
 ];
 
@@ -56,7 +56,7 @@ const Historia: React.FC = () => {
       className="w-full graph-paper-bg graph-paper-fade py-20 desktop:py-24"
     >
       <div className="max-w-7xl mx-auto px-margin-mobile desktop:px-margin-desktop">
-        <h2 className="bg-tertiary-fixed text-black font-black text-base desktop:text-xl uppercase tracking-wider py-2 px-5 border-4 border-black shadow-brutalist-2 rotate-1 mb-10 desktop:mb-12 inline-block">
+        <h2 className="bg-secondary-container text-white font-black text-base desktop:text-xl uppercase tracking-wider py-2 px-5 border-4 border-black shadow-brutalist-2 rotate-1 mb-10 desktop:mb-12 inline-block">
           Nossa História
         </h2>
 

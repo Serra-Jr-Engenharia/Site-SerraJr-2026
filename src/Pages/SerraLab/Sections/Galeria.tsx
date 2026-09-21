@@ -71,7 +71,7 @@ const Galeria: React.FC = () => {
                   {">"} {card.text}
                 </p>
               </div>
-              <div className="washi-tape bg-tertiary-fixed" />
+              <div className="washi-tape bg-secondary-container" />
             </div>
           ))}
         </div>

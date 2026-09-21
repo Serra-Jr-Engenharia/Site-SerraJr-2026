@@ -17,7 +17,7 @@ const TEAM_PHOTOS: TeamPhoto[] = [
   {
     src: CentralRio25,
     caption: "CentralRio 2025",
-    badgeColor: "bg-tertiary-fixed",
+    badgeColor: "bg-secondary-container",
     rotation: "-rotate-2",
     tapeColor: "bg-primary-fixed",
   },
@@ -33,7 +33,7 @@ const TEAM_PHOTOS: TeamPhoto[] = [
     caption: "ONDE 2026",
     badgeColor: "bg-secondary-fixed-dim",
     rotation: "-rotate-1",
-    tapeColor: "bg-tertiary-fixed",
+    tapeColor: "bg-secondary-container",
   },
 ];
 

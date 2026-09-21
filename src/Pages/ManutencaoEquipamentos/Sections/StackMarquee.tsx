@@ -10,10 +10,10 @@ interface ToolItem {
 const tools: ToolItem[] = [
   { name: "SolidWorks", icon: "view_in_ar", dotColor: "bg-primary" },
   { name: "AutoCAD", icon: "draw", dotColor: "bg-secondary-container" },
-  { name: "ANSYS", icon: "monitoring", dotColor: "bg-tertiary-fixed" },
+  { name: "ANSYS", icon: "monitoring", dotColor: "bg-secondary-container" },
   { name: "MATLAB", icon: "data_object", dotColor: "bg-primary" },
   { name: "Python", icon: "code", dotColor: "bg-secondary-container" },
-  { name: "SAP", icon: "database", dotColor: "bg-tertiary-fixed" },
+  { name: "SAP", icon: "database", dotColor: "bg-secondary-container" },
   { name: "Excel Técnico", icon: "table", dotColor: "bg-primary" },
   { name: "Normas ABNT", icon: "description", dotColor: "bg-secondary-container" },
 ];

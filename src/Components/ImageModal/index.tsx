@@ -72,7 +72,7 @@ const ImageModal: React.FC<ImageModalProps> = ({ src, alt, isOpen, onClose }) =>
           ref={closeButtonRef}
           onClick={onClose}
           aria-label="Fechar imagem ampliada"
-          className="absolute -top-6 -right-6 bg-secondary-container text-black font-black border-4 border-black shadow-brutalist-1 w-12 h-12 flex items-center justify-center hover:-translate-x-1 hover:-translate-y-1 hover:shadow-brutalist-2 transition-all"
+          className="absolute -top-6 -right-6 bg-secondary-container text-white font-black border-4 border-black shadow-brutalist-1 w-12 h-12 flex items-center justify-center hover:-translate-x-1 hover:-translate-y-1 hover:shadow-brutalist-2 transition-all"
         >
           <span className="material-symbols-outlined text-2xl" aria-hidden="true">
             close

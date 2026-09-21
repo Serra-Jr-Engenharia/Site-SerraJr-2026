@@ -21,7 +21,7 @@ const StackMarquee: React.FC = () => {
             key={`${item.name}-${index}`}
             className="flex items-center gap-3 mx-8 desktop:mx-12"
           >
-            <span className="material-symbols-outlined text-2xl desktop:text-3xl text-tertiary-fixed">
+            <span className="material-symbols-outlined text-2xl desktop:text-3xl text-secondary-container">
               {item.icon}
             </span>
             <span className="font-mono text-lg desktop:text-xl font-bold uppercase tracking-wider">
@@ -32,7 +32,7 @@ const StackMarquee: React.FC = () => {
                 className={`ml-5 inline-block w-3 h-3 rounded-full border-2 border-black shrink-0 ${
                   index % 2 === 0
                     ? "bg-secondary-container"
-                    : "bg-tertiary-fixed"
+                    : "bg-secondary-container"
                 }`}
                 aria-hidden="true"
               />

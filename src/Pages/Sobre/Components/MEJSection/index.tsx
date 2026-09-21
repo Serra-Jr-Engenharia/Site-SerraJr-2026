@@ -5,7 +5,7 @@ const MEJSection: React.FC = () => {
   return (
     <section aria-label="Movimento Empresa Júnior" className="w-full py-20 desktop:py-24 bg-primary border-y-[6px] border-black">
       <div className="max-w-7xl mx-auto px-margin-mobile desktop:px-margin-desktop text-center">
-        <h2 className="text-base desktop:text-xl font-black uppercase text-tertiary-fixed tracking-widest mb-4">
+        <h2 className="text-base desktop:text-xl font-black uppercase text-secondary-container tracking-widest mb-4">
           Movimento Empresa Júnior
         </h2>
         <h3 className="text-[28px] desktop:text-[40px] font-black uppercase text-white mb-8 border-y-[6px] border-white py-4 leading-[1.1] tracking-tighter">

@@ -6,7 +6,7 @@ const HeroSection: React.FC = () => {
     <section aria-label="Apresentação" className="w-full dot-grid-bg-primary border-b-[6px] border-black py-20 desktop:py-32">
       <div className="max-w-7xl mx-auto px-margin-mobile desktop:px-margin-desktop grid grid-cols-1 desktop:grid-cols-12 gap-gutter items-center">
       <div className="desktop:col-span-6 z-10">
-        <div className="inline-block bg-tertiary-fixed text-black font-black text-sm uppercase tracking-wider py-1.5 px-3 border-4 border-black mb-6 shadow-brutalist-1">
+        <div className="inline-block bg-secondary-container text-white font-black text-sm uppercase tracking-wider py-1.5 px-3 border-4 border-black mb-6 shadow-brutalist-1">
           Nossa História
         </div>
         <h1 className="text-[40px] desktop:text-[64px] font-black text-white mb-6 uppercase leading-[0.9] tracking-tighter">

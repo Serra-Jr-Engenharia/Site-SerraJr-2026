@@ -107,7 +107,7 @@ const Form: React.FC = () => {
 
   return (
     <div className="bg-white border-6 border-black shadow-brutalist-3 overflow-hidden">
-      <div className="bg-tertiary-fixed border-b-4 border-black px-8 py-5">
+      <div className="bg-secondary-container border-b-4 border-black px-8 py-5">
         <h2 className="font-black uppercase text-lg tracking-tighter">
           Envie uma Mensagem
         </h2>

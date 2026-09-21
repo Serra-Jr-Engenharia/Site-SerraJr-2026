@@ -10,10 +10,10 @@ interface ToolItem {
 const tools: ToolItem[] = [
   { name: "SolidWorks", icon: "view_in_ar", dotColor: "bg-primary" },
   { name: "AutoCAD", icon: "draw", dotColor: "bg-secondary-container" },
-  { name: "Inventor", icon: "view_in_ar", dotColor: "bg-tertiary-fixed" },
+  { name: "Inventor", icon: "view_in_ar", dotColor: "bg-secondary-container" },
   { name: "Fusion 360", icon: "rotate_3d", dotColor: "bg-primary" },
   { name: "SketchUp", icon: "draw", dotColor: "bg-secondary-container" },
-  { name: "Adobe Illustrator", icon: "brush", dotColor: "bg-tertiary-fixed" },
+  { name: "Adobe Illustrator", icon: "brush", dotColor: "bg-secondary-container" },
   { name: "Normas ABNT", icon: "description", dotColor: "bg-primary" },
   { name: "Bluebeam", icon: "picture_as_pdf", dotColor: "bg-secondary-container" },
 ];

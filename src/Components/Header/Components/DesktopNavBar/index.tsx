@@ -17,7 +17,7 @@ interface ServiceGroup {
 const SERVICE_GROUPS: ServiceGroup[] = [
   {
     label: "COMPUTAÇÃO",
-    bgColor: "bg-primary-fixed",
+    bgColor: "bg-white",
     items: [
       { label: "Websites", to: "/websites", icon: "language" },
       { label: "Sistemas Web", to: "/sistemas-web", icon: "dashboard" },
@@ -26,7 +26,7 @@ const SERVICE_GROUPS: ServiceGroup[] = [
   },
   {
     label: "MECÂNICA",
-    bgColor: "bg-secondary-fixed-dim",
+    bgColor: "bg-surface-variant",
     items: [
       { label: "Manut. Equipamentos", to: "/manutencao-equipamentos", icon: "handyman" },
       { label: "Desenho Técnico", to: "/desenho-tecnico", icon: "straighten" },
@@ -72,10 +72,10 @@ const DesktopNavBar: React.FC = () => {
 
       <ul className="flex items-center gap-6 list-none m-0 p-0">
         <li className="flex justify-center items-center list-none">
-          <NavLink to="/" className={({ isActive }) => `text-black font-black text-base uppercase px-2 py-1 border-b-4 border-black no-underline transition-all ${isActive ? 'bg-tertiary-fixed' : 'border-transparent hover:bg-primary-container hover:text-white hover:border-black hover:-translate-x-1 hover:-translate-y-1 hover:shadow-brutalist-1'}`} aria-current={isHome ? "page" : undefined}>HOME</NavLink>
+          <NavLink to="/" className={({ isActive }) => `text-black font-black text-base uppercase px-2 py-1 border-b-4 border-black no-underline transition-all ${isActive ? 'bg-secondary-container text-white' : 'border-transparent hover:bg-primary-container hover:text-white hover:border-black hover:-translate-x-1 hover:-translate-y-1 hover:shadow-brutalist-1'}`} aria-current={isHome ? "page" : undefined}>HOME</NavLink>
         </li>
         <li className="flex justify-center items-center list-none">
-          <NavLink to="/SobreNos" className={({ isActive }) => `text-black font-black text-base uppercase px-2 py-1 no-underline transition-all ${isActive ? 'bg-tertiary-fixed border-b-4 border-black' : 'border-[3px] border-transparent hover:bg-primary-container hover:text-white hover:border-black hover:-translate-x-1 hover:-translate-y-1 hover:shadow-brutalist-1'}`} aria-current={isSobre ? "page" : undefined}>SOBRE NÓS</NavLink>
+          <NavLink to="/SobreNos" className={({ isActive }) => `text-black font-black text-base uppercase px-2 py-1 no-underline transition-all ${isActive ? 'bg-secondary-container text-white border-b-4 border-black' : 'border-[3px] border-transparent hover:bg-primary-container hover:text-white hover:border-black hover:-translate-x-1 hover:-translate-y-1 hover:shadow-brutalist-1'}`} aria-current={isSobre ? "page" : undefined}>SOBRE NÓS</NavLink>
         </li>
         <li className="flex justify-center items-center list-none relative" ref={areasContainerRef}>
           <button

@@ -8,7 +8,7 @@ const Hero: React.FC = () => {
       <div className="absolute top-8 left-8 desktop:top-16 desktop:left-16 z-[1] font-black text-white/10 text-[120px] desktop:text-[200px] leading-none select-none pointer-events-none" aria-hidden="true">
         ⏣
       </div>
-      <div className="absolute bottom-4 right-4 desktop:bottom-8 desktop:right-8 z-[1] font-black text-tertiary-fixed/15 text-[80px] desktop:text-[140px] leading-none select-none pointer-events-none rotate-12" aria-hidden="true">
+      <div className="absolute bottom-4 right-4 desktop:bottom-8 desktop:right-8 z-[1] font-black text-secondary-container/15 text-[80px] desktop:text-[140px] leading-none select-none pointer-events-none rotate-12" aria-hidden="true">
         ⎔
       </div>
       <div className="absolute top-1/2 right-4 desktop:right-12 -translate-y-1/2 z-[1] hidden desktop:flex flex-col gap-1 font-mono text-[10px] text-white/10 select-none pointer-events-none" aria-hidden="true">
@@ -18,7 +18,7 @@ const Hero: React.FC = () => {
       </div>
       <div className="relative z-10 w-full max-w-7xl mx-auto px-margin-mobile desktop:px-margin-desktop grid grid-cols-1 desktop:grid-cols-12 gap-gutter items-center">
         <div className="desktop:col-span-7 flex flex-col justify-center items-start py-12 desktop:py-0">
-          <div className="inline-flex items-center gap-2 px-4 py-2 bg-tertiary-fixed border-2 border-black rounded-full mb-6 shadow-brutalist-1">
+          <div className="inline-flex items-center gap-2 px-4 py-2 bg-secondary-container border-2 border-black rounded-full mb-6 shadow-brutalist-1">
             <span className="material-symbols-outlined text-sm">handyman</span>
             <span className="font-black text-sm uppercase tracking-wider text-black">
               Projeto e Manutenção
@@ -27,7 +27,7 @@ const Hero: React.FC = () => {
           <h1 className="text-[48px] desktop:text-[72px] font-black text-white mb-6 uppercase leading-[1.1] tracking-tighter">
             Equipamentos que
             <br />
-            <span className="text-black bg-tertiary-fixed px-2 border-6 border-black shadow-brutalist-1 inline-block -rotate-1 mt-2">
+            <span className="text-black bg-secondary-container px-2 border-6 border-black shadow-brutalist-1 inline-block -rotate-1 mt-2">
               Duram Mais
             </span>
           </h1>
@@ -47,7 +47,7 @@ const Hero: React.FC = () => {
           </p>
           <a
             href="#servicos"
-            className="brutalist-button bg-tertiary-fixed text-black px-8 py-4 inline-flex items-center gap-2"
+            className="brutalist-button bg-secondary-container text-white px-8 py-4 inline-flex items-center gap-2"
           >
             Explorar Soluções
             <span className="material-symbols-outlined">arrow_downward</span>
@@ -62,7 +62,7 @@ const Hero: React.FC = () => {
               alt="Manutenção de equipamentos visualization"
               className="w-full h-full object-cover contrast-125 saturate-0 opacity-60"
             />
-            <div className="absolute -top-6 -right-6 bg-secondary-container text-black border-4 border-black px-4 py-2 font-black text-xs uppercase shadow-brutalist-1 rotate-12">
+            <div className="absolute -top-6 -right-6 bg-secondary-container text-white border-4 border-black px-4 py-2 font-black text-xs uppercase shadow-brutalist-1 rotate-12">
               ME v1.0
             </div>
           </div>

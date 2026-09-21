@@ -10,10 +10,10 @@ interface ToolItem {
 const tools: ToolItem[] = [
   { name: "Arduino", icon: "memory", dotColor: "bg-primary" },
   { name: "Raspberry Pi", icon: "memory", dotColor: "bg-secondary-container" },
-  { name: "CLP", icon: "settings_ethernet", dotColor: "bg-tertiary-fixed" },
+  { name: "CLP", icon: "settings_ethernet", dotColor: "bg-secondary-container" },
   { name: "SCADA", icon: "monitoring", dotColor: "bg-primary" },
   { name: "Python", icon: "code", dotColor: "bg-secondary-container" },
-  { name: "C++", icon: "code", dotColor: "bg-tertiary-fixed" },
+  { name: "C++", icon: "code", dotColor: "bg-secondary-container" },
   { name: "Altium", icon: "electrical_services", dotColor: "bg-primary" },
   { name: "EPLAN", icon: "draw", dotColor: "bg-secondary-container" },
 ];

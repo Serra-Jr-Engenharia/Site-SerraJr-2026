@@ -75,7 +75,7 @@ const Projetos: React.FC = () => {
         <div className="max-w-7xl mx-auto relative z-10 text-center">
           <h2 className="text-[32px] desktop:text-[40px] font-black text-black uppercase mb-12">
             Nossos{" "}
-            <span className="bg-tertiary-fixed text-black px-4 py-1 inline-block rotate-1">
+            <span className="bg-secondary-container text-white px-4 py-1 inline-block rotate-1">
               Projetos
             </span>
           </h2>
@@ -119,7 +119,7 @@ const Projetos: React.FC = () => {
       <div className="max-w-7xl mx-auto relative z-10">
         <h2 className="text-[32px] desktop:text-[40px] font-black text-black uppercase mb-12 text-center">
           Projetos de{" "}
-          <span className="bg-tertiary-fixed text-black px-4 py-1 inline-block rotate-1">
+          <span className="bg-secondary-container text-white px-4 py-1 inline-block rotate-1">
             Impacto
           </span>
         </h2>

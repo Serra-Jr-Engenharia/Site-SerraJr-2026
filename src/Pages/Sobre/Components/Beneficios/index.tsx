@@ -23,7 +23,7 @@ const CARDS: BenefitCard[] = [
         e operamos sob os mesmos padrões de governança do mercado corporativo.
       </>
     ),
-    headerColor: "bg-tertiary-fixed",
+    headerColor: "bg-secondary-container",
   },
   {
     icon: "verified",

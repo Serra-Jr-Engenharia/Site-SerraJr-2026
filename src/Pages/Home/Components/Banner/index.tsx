@@ -103,7 +103,7 @@ const Banner: React.FC = () => {
                     {slide.titleParts.after}
                   </h1>
 
-                  <p className="text-lg desktop:text-xl font-bold text-black mb-6 max-w-full border-l-8 border-secondary-container pl-6 bg-white py-1.5">
+                  <p className="text-lg desktop:text-xl font-bold text-black/80 mb-6 max-w-full border-l-8 border-secondary-container pl-6 bg-white/60 py-1.5">
                     {slide.subtitle}
                   </p>
 
@@ -132,7 +132,7 @@ const Banner: React.FC = () => {
                     </Link>
                     <Link
                       to={slide.portfolioUrl}
-                      className="brutalist-button bg-secondary-container text-black font-black text-base desktop:text-lg py-3 px-7 uppercase w-full desktop:w-auto cursor-pointer text-center no-underline"
+                      className="brutalist-button bg-secondary-container text-white font-black text-base desktop:text-lg py-3 px-7 uppercase w-full desktop:w-auto cursor-pointer text-center no-underline"
                     >
                       Portfólio
                     </Link>
@@ -140,7 +140,8 @@ const Banner: React.FC = () => {
                 </div>
 
                 <div className="relative desktop:col-span-5 hidden desktop:flex items-center justify-center py-12 min-h-130">
-                  <div className="brutalist-card bg-tertiary-fixed p-2.5 shadow-brutalist-2 -rotate-12 z-30 absolute left-[-12%] top-2 w-[78%]">
+                  {/* Moldura Laranja — contrasta no fundo navy */}
+                  <div className="brutalist-card bg-secondary-container p-2.5 shadow-brutalist-2 -rotate-12 z-30 absolute left-[-12%] top-2 w-[78%]">
                     <img
                       src={MEMBER_IMAGES[slideImageOrders[idx][0]]}
                       alt={`Membro da Serra Jr. Engenharia — área de ${slide.badge.toLowerCase()}`}
@@ -149,7 +150,8 @@ const Banner: React.FC = () => {
                       className="w-full h-auto block border-4 border-black object-cover aspect-3/4"
                     />
                   </div>
-                  <div className="brutalist-card bg-secondary-fixed-dim p-2.5 shadow-brutalist-3 z-40 relative w-[42%]">
+                  {/* Moldura Branca central */}
+                  <div className="brutalist-card bg-white p-2.5 shadow-brutalist-3 z-40 relative w-[42%]">
                     <img
                       src={MEMBER_IMAGES[slideImageOrders[idx][1]]}
                       alt={`Membro da Serra Jr. Engenharia — área de ${slide.badge.toLowerCase()}`}
@@ -158,7 +160,8 @@ const Banner: React.FC = () => {
                       className="w-full h-auto block border-4 border-black object-cover aspect-3/4"
                     />
                   </div>
-                  <div className="brutalist-card bg-primary-fixed p-2.5 shadow-brutalist-2 rotate-12 z-30 absolute right-[-12%] bottom-2 w-[78%]">
+                  {/* Moldura Cinza Quente — legível contra navy */}
+                  <div className="brutalist-card bg-[#e8e4df] p-2.5 shadow-brutalist-2 rotate-12 z-30 absolute right-[-12%] bottom-2 w-[78%]">
                     <img
                       src={MEMBER_IMAGES[slideImageOrders[idx][2]]}
                       alt={`Membro da Serra Jr. Engenharia — área de ${slide.badge.toLowerCase()}`}
@@ -200,7 +203,7 @@ const Banner: React.FC = () => {
             onClick={() => goTo(i)}
             aria-label={`Ir para slide ${i + 1}`}
             aria-current={i === currentSlide}
-            className={`w-3 h-3 border-2 border-black cursor-pointer transition-all ${i === currentSlide ? "bg-black" : "bg-white hover:bg-tertiary-fixed"}`}
+            className={`w-3 h-3 border-2 border-white cursor-pointer transition-all ${i === currentSlide ? "bg-secondary-container" : "bg-white/40 hover:bg-white"}`}
           />
         ))}
       </div>

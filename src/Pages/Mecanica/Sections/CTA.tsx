@@ -5,7 +5,7 @@ const CTA: React.FC = () => {
   const navigate = useNavigate();
 
   return (
-    <section className="py-32 px-margin-mobile desktop:px-margin-desktop bg-tertiary-fixed text-black relative overflow-hidden flex flex-col items-center text-center">
+    <section className="py-32 px-margin-mobile desktop:px-margin-desktop bg-secondary-container text-white relative overflow-hidden flex flex-col items-center text-center">
       <div
         className="absolute -top-12 -left-12 w-64 h-64 border-6 border-black rounded-full opacity-20"
         aria-hidden="true"
@@ -22,7 +22,7 @@ const CTA: React.FC = () => {
       </div>
       <h2 className="text-[48px] desktop:text-[72px] font-black uppercase mb-8 relative z-10 max-w-4xl leading-[1.1] tracking-tighter">
         Quer colocar seu{" "}
-        <span className="bg-on-surface text-tertiary-fixed px-4">PROJETO</span>{" "}
+        <span className="bg-on-surface text-secondary-container px-4">PROJETO</span>{" "}
         em prática?
       </h2>
       <p className="text-lg desktop:text-xl mb-12 max-w-2xl relative z-10">

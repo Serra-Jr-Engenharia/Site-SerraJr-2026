@@ -33,7 +33,7 @@ const SobreNos: React.FC = () => {
                                         className="w-full h-auto block border-4 border-black object-cover aspect-square"
                                     />
                                 </div>
-                                <div className="bg-primary-fixed border-4 border-black px-3 py-1 font-black text-xs uppercase inline-block mt-2 shadow-brutalist-1 -rotate-2">
+                                <div className="bg-primary-container text-white border-4 border-black px-3 py-1 font-black text-xs uppercase inline-block mt-2 shadow-brutalist-1 -rotate-2">
                                     Equipe 2023
                                 </div>
                             </div>
@@ -46,7 +46,7 @@ const SobreNos: React.FC = () => {
                                         className="w-full h-auto block border-4 border-black object-cover aspect-square"
                                     />
                                 </div>
-                                <div className="bg-secondary-fixed-dim border-4 border-black px-3 py-1 font-black text-xs uppercase inline-block mt-2 shadow-brutalist-1 rotate-2">
+                                <div className="bg-secondary-container text-white border-4 border-black px-3 py-1 font-black text-xs uppercase inline-block mt-2 shadow-brutalist-1 rotate-2">
                                     Equipe 2024
                                 </div>
                             </div>
@@ -67,21 +67,21 @@ const SobreNos: React.FC = () => {
                             <div className="washi-tape bg-white/80" aria-hidden="true" />
                             <p className="text-lg desktop:text-xl font-bold leading-relaxed text-black">
                                 A Serra Jr. Engenharia é uma{" "}
-                                <span className="highlight-marker highlight-yellow" style={{ animationDelay: "0.2s" }}>empresa júnior</span>{" "}
+                                <span className="highlight-marker highlight-orange" style={{ animationDelay: "0.2s" }}>empresa júnior</span>{" "}
                                 vinculada à UERJ - Instituto Politécnico do Rio de Janeiro, em Nova Friburgo, com{" "}
-                                <span className="highlight-marker highlight-blue" style={{ animationDelay: "0.5s" }}>24 anos</span>{" "}
+                                <span className="highlight-marker highlight-orange" style={{ animationDelay: "0.5s" }}>24 anos</span>{" "}
                                 consolidamos nossa marca no mercado entregando{" "}
-                                <span className="highlight-marker highlight-orange" style={{ animationDelay: "0.8s" }}>soluções robustas e de alto impacto</span>{" "}
+                                <span className="highlight-marker highlight-yellow" style={{ animationDelay: "0.8s" }}>soluções robustas e de alto impacto</span>{" "}
                                 em{" "}
-                                <span className="highlight-marker highlight-yellow" style={{ animationDelay: "1.1s" }}>Engenharia Mecânica e de Computação</span>.{" "}
+                                <span className="highlight-marker highlight-orange" style={{ animationDelay: "1.1s" }}>Engenharia Mecânica e de Computação</span>.{" "}
                                 Trabalhamos com orientação direta de professores especializados, o que nos garante{" "}
-                                <span className="highlight-marker highlight-blue" style={{ animationDelay: "1.4s" }}>rigor técnico e inovação</span>{" "}
+                                <span className="highlight-marker highlight-yellow" style={{ animationDelay: "1.4s" }}>rigor técnico e inovação</span>{" "}
                                 em cada projeto com um custo até{" "}
                                 <span className="highlight-marker highlight-orange" style={{ animationDelay: "1.7s" }}>3x menor</span>{" "}
                                 que o mercado tradicional. Cada solução é desenvolvida{" "}
                                 <span className="highlight-marker highlight-yellow" style={{ animationDelay: "2s" }}>sob medida</span>{" "}
                                 para o seu negócio, com acompanhamento próximo, personalização total e{" "}
-                                <span className="highlight-marker highlight-blue" style={{ animationDelay: "2.3s" }}>comprometimento</span>{" "}
+                                <span className="highlight-marker highlight-orange" style={{ animationDelay: "2.3s" }}>comprometimento</span>{" "}
                                 que grandes consultorias raramente oferecem.
                             </p>
                         </div>
@@ -91,21 +91,21 @@ const SobreNos: React.FC = () => {
                             {/* INOVAÇÃO */}
                             <div className="brutalist-card relative bg-primary-container text-white p-6 shadow-brutalist-3 transform hover:-translate-y-2 hover:-translate-x-2 transition-all">
                                 <div className="washi-tape bg-white/80" aria-hidden="true" />
-                                <div className="bg-tertiary-fixed w-16 h-16 border-4 border-black shadow-brutalist-1 flex items-center justify-center mb-6">
-                                    <span className="material-symbols-outlined text-black text-4xl" aria-hidden="true">rocket_launch</span>
+                                <div className="bg-secondary-container w-16 h-16 border-4 border-black shadow-brutalist-1 flex items-center justify-center mb-6">
+                                    <span className="material-symbols-outlined text-white text-4xl" aria-hidden="true">rocket_launch</span>
                                 </div>
                                 <h3 className="text-2xl font-black mb-3 uppercase tracking-tight">INOVAÇÃO</h3>
-                                <p className="text-base font-bold">Não seguimos tendências, nós as construímos. Abordagens não convencionais para problemas clássicos de engenharia.</p>
+                                <p className="text-base font-bold text-white/90">Não seguimos tendências, nós as construímos. Abordagens não convencionais para problemas clássicos de engenharia.</p>
                             </div>
 
                             {/* EXCELÊNCIA */}
-                            <div className="brutalist-card relative bg-secondary-container text-black font-black p-6 shadow-brutalist-3 transform hover:-translate-y-2 hover:-translate-x-2 transition-all">
+                            <div className="brutalist-card relative bg-secondary-container text-white font-black p-6 shadow-brutalist-3 transform hover:-translate-y-2 hover:-translate-x-2 transition-all">
                                 <div className="washi-tape bg-white/80" aria-hidden="true" />
-                                <div className="bg-tertiary-fixed w-16 h-16 border-4 border-black shadow-brutalist-1 flex items-center justify-center mb-6">
-                                    <span className="material-symbols-outlined text-black text-4xl" aria-hidden="true">workspace_premium</span>
+                                <div className="bg-primary-container w-16 h-16 border-4 border-black shadow-brutalist-1 flex items-center justify-center mb-6">
+                                    <span className="material-symbols-outlined text-white text-4xl" aria-hidden="true">workspace_premium</span>
                                 </div>
                                 <h3 className="text-2xl font-black mb-3 uppercase tracking-tight">EXCELÊNCIA</h3>
-                                <p className="text-base font-bold">Padrões rígidos de qualidade em cada linha de código e projeto estrutural entregue.</p>
+                                <p className="text-base font-bold text-white/90">Padrões rígidos de qualidade em cada linha de código e projeto estrutural entregue.</p>
                             </div>
                         </div>
                     </div>
