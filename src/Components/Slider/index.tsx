@@ -4,6 +4,7 @@ import InovaFri from "../../Assets/Sliders/inovafri.svg";
 import Iprj from "../../Assets/Sliders/iprj.svg";
 import Ligajr from "../../Assets/Sliders/ligajr.svg";
 import RioJunior from "../../Assets/Sliders/riojunior.png";
+import Faperj from "../../Assets/Sliders/faperj.png";
 
 import Marquee from "react-fast-marquee";
 
@@ -19,6 +20,7 @@ const LOGOS: LogoItem[] = [
   { id: "riojunior", src: RioJunior, alt: "Rio Junior", bgColor: "bg-primary-fixed" },
   { id: "iprj", src: Iprj, alt: "IPRJ", bgColor: "bg-secondary-fixed-dim" },
   { id: "ligajr", src: Ligajr, alt: "Liga Jr", bgColor: "bg-error-container" },
+  { id: "faperj", src: Faperj, alt: "FAPERJ", bgColor: "bg-white" },
 ];
 
 const Slider: FunctionComponent = () => {

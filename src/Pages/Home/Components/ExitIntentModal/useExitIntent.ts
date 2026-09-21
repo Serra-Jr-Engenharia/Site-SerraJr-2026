@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback, useRef } from "react";
 
 const STORAGE_KEY = "serra-modal-shown";
-const INACTIVITY_MS = 15000;
+const INACTIVITY_MS = 90000;
 
 const ACTIVITY_EVENTS: (keyof WindowEventMap)[] = [
   "mousemove",
