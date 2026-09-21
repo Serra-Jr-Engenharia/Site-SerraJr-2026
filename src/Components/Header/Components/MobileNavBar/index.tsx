@@ -21,7 +21,22 @@ const MobileNavBar: React.FC<MobileNavBar> = ({status, toogle}) =>{
                     <Link className="flex items-center px-margin-mobile py-4 border-b-2 border-black/10 text-black font-black text-xl uppercase hover:bg-tertiary-fixed hover:px-7 transition-all no-underline" onClick={() => toogle(!status)} to='/SobreNos'>SOBRE NÓS</Link>
                 </li>
                 <li>
-                    <Link className="flex items-center px-margin-mobile py-4 border-b-6 border-black text-black font-black text-xl uppercase hover:bg-tertiary-fixed hover:px-7 transition-all no-underline" onClick={() => toogle(!status)} to='/servicos'>ÁREAS</Link>
+                    <div className="bg-white border-b-6 border-black">
+                        <div className="px-margin-mobile pt-3 pb-1">
+                            <span className="font-black text-xs text-black/50 uppercase tracking-widest">ÁREAS</span>
+                        </div>
+                        <ul role="list" className="m-0 p-0 list-none">
+                            <li>
+                                <Link className="flex items-center px-margin-mobile py-4 border-b-2 border-black/10 text-black font-black text-xl uppercase hover:bg-tertiary-fixed hover:px-7 transition-all no-underline" onClick={() => toogle(!status)} to='/computacao'>COMPUTAÇÃO</Link>
+                            </li>
+                            <li>
+                                <Link className="flex items-center px-margin-mobile py-4 border-b-2 border-black/10 text-black font-black text-xl uppercase hover:bg-tertiary-fixed hover:px-7 transition-all no-underline" onClick={() => toogle(!status)} to='/mecanica'>MECÂNICA</Link>
+                            </li>
+                            <li>
+                                <Link className="flex items-center px-margin-mobile py-4 text-black font-black text-xl uppercase hover:bg-tertiary-fixed hover:px-7 transition-all no-underline" onClick={() => toogle(!status)} to='/serraLab'>SERRA LAB</Link>
+                            </li>
+                        </ul>
+                    </div>
                 </li>
             </ul>
 

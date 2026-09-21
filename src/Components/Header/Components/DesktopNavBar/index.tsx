@@ -36,18 +36,28 @@ const SERVICE_GROUPS: ServiceGroup[] = [
   },
 ];
 
+const AREAS_ITEMS = [
+  { label: "COMPUTAÇÃO", to: "/computacao", icon: "computer" },
+  { label: "MECÂNICA", to: "/mecanica", icon: "settings" },
+  { label: "SERRA LAB", to: "/serraLab", icon: "science" },
+];
+
 const DesktopNavBar: React.FC = () => {
-  const [subMenu, setSubMenu] = useState(false);
-  const containerRef = useRef<HTMLLIElement>(null);
+  const [openMenu, setOpenMenu] = useState<'areas' | 'servicos' | null>(null);
+  const areasContainerRef = useRef<HTMLLIElement>(null);
+  const servicosContainerRef = useRef<HTMLLIElement>(null);
   const navigate = useNavigate();
   const isHome = useMatch("/");
   const isSobre = useMatch("/SobreNos");
-  const isAreas = useMatch("/servicos");
 
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
-      if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
-        setSubMenu(false);
+      const target = e.target as Node;
+      const clickedOutsideAreas = areasContainerRef.current && !areasContainerRef.current.contains(target);
+      const clickedOutsideServicos = servicosContainerRef.current && !servicosContainerRef.current.contains(target);
+      
+      if (clickedOutsideAreas && clickedOutsideServicos) {
+        setOpenMenu(null);
       }
     };
     document.addEventListener("mousedown", handleClickOutside);
@@ -67,30 +77,74 @@ const DesktopNavBar: React.FC = () => {
         <li className="flex justify-center items-center list-none">
           <NavLink to="/SobreNos" className={({ isActive }) => `text-black font-black text-base uppercase px-2 py-1 no-underline transition-all ${isActive ? 'bg-tertiary-fixed border-b-4 border-black' : 'border-[3px] border-transparent hover:bg-primary-container hover:text-white hover:border-black hover:-translate-x-1 hover:-translate-y-1 hover:shadow-brutalist-1'}`} aria-current={isSobre ? "page" : undefined}>SOBRE NÓS</NavLink>
         </li>
-        <li className="flex justify-center items-center list-none">
-          <NavLink to="/servicos" className={({ isActive }) => `text-black font-black text-base uppercase px-2 py-1 no-underline transition-all ${isActive ? 'bg-tertiary-fixed border-b-4 border-black' : 'border-[3px] border-transparent hover:bg-primary-container hover:text-white hover:border-black hover:-translate-x-1 hover:-translate-y-1 hover:shadow-brutalist-1'}`} aria-current={isAreas ? "page" : undefined}>ÁREAS</NavLink>
-        </li>
-        <li className="flex justify-center items-center list-none relative" ref={containerRef}>
+        <li className="flex justify-center items-center list-none relative" ref={areasContainerRef}>
           <button
             type="button"
-            onClick={() => setSubMenu((prev) => !prev)}
+            onClick={() => setOpenMenu(prev => prev === 'areas' ? null : 'areas')}
             onKeyDown={(e) => {
-              if (e.key === "Escape") setSubMenu(false);
+              if (e.key === "Escape") setOpenMenu(null);
             }}
-            aria-expanded={subMenu}
+            aria-expanded={openMenu === 'areas'}
             aria-haspopup="true"
-            aria-label={subMenu ? "Fechar menu de serviços" : "Abrir menu de serviços"}
+            aria-label={openMenu === 'areas' ? "Fechar menu de áreas" : "Abrir menu de áreas"}
             className="flex justify-center items-center cursor-pointer group bg-transparent border-0 p-0"
           >
             <div className="flex justify-center items-center">
-              <p className={`text-black font-black text-base uppercase px-2 py-1 border-[3px] transition-all ${subMenu ? 'bg-primary-container text-white border-black -translate-x-1 -translate-y-1 shadow-brutalist-1' : 'border-transparent group-hover:bg-primary-container group-hover:text-white group-hover:border-black group-hover:-translate-x-1 group-hover:-translate-y-1 group-hover:shadow-brutalist-1'}`}>SERVIÇOS</p>
-              <span className={`material-symbols-outlined text-black text-lg transition-transform duration-300 ${subMenu ? 'rotate-180' : ''}`} aria-hidden="true">
+              <p className={`text-black font-black text-base uppercase px-2 py-1 border-[3px] transition-all ${openMenu === 'areas' ? 'bg-primary-container text-white border-black -translate-x-1 -translate-y-1 shadow-brutalist-1' : 'border-transparent group-hover:bg-primary-container group-hover:text-white group-hover:border-black group-hover:-translate-x-1 group-hover:-translate-y-1 group-hover:shadow-brutalist-1'}`}>ÁREAS</p>
+              <span className={`material-symbols-outlined text-black text-lg transition-transform duration-300 ${openMenu === 'areas' ? 'rotate-180' : ''}`} aria-hidden="true">
                 expand_more
               </span>
             </div>
           </button>
 
-          <div className={`absolute top-[calc(100%+12px)] left-1/2 -translate-x-1/2 min-w-56 w-max bg-white border-[6px] border-black shadow-brutalist-3 overflow-hidden z-50 ${subMenu ? 'opacity-100 visible pointer-events-auto animate-[fade-down_0.25s_ease_forwards]' : 'opacity-0 invisible pointer-events-none transition-[opacity,visibility] duration-200'}`}>
+          <div className={`absolute top-[calc(100%+12px)] left-1/2 -translate-x-1/2 min-w-56 w-max bg-white border-[6px] border-black shadow-brutalist-3 overflow-hidden z-50 ${openMenu === 'areas' ? 'opacity-100 visible pointer-events-auto animate-[fade-down_0.25s_ease_forwards]' : 'opacity-0 invisible pointer-events-none transition-[opacity,visibility] duration-200'}`}>
+            <div className="bg-white">
+              {AREAS_ITEMS.map((area) => (
+                <div
+                  key={area.to}
+                  role="button"
+                  tabIndex={0}
+                  onClick={() => {
+                    setOpenMenu(null);
+                    navigate(area.to);
+                  }}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      setOpenMenu(null);
+                      navigate(area.to);
+                    }
+                  }}
+                  className="flex items-center gap-3 px-4 py-2.5 border-b-2 border-black/10 hover:bg-black hover:text-white hover:-translate-x-1 transition-all cursor-pointer last:border-b-0 w-full text-left"
+                >
+                  <span className="material-symbols-outlined text-lg shrink-0" aria-hidden="true">{area.icon}</span>
+                  <span className="font-bold text-sm uppercase">{area.label}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </li>
+        <li className="flex justify-center items-center list-none relative" ref={servicosContainerRef}>
+          <button
+            type="button"
+            onClick={() => setOpenMenu(prev => prev === 'servicos' ? null : 'servicos')}
+            onKeyDown={(e) => {
+              if (e.key === "Escape") setOpenMenu(null);
+            }}
+            aria-expanded={openMenu === 'servicos'}
+            aria-haspopup="true"
+            aria-label={openMenu === 'servicos' ? "Fechar menu de serviços" : "Abrir menu de serviços"}
+            className="flex justify-center items-center cursor-pointer group bg-transparent border-0 p-0"
+          >
+            <div className="flex justify-center items-center">
+              <p className={`text-black font-black text-base uppercase px-2 py-1 border-[3px] transition-all ${openMenu === 'servicos' ? 'bg-primary-container text-white border-black -translate-x-1 -translate-y-1 shadow-brutalist-1' : 'border-transparent group-hover:bg-primary-container group-hover:text-white group-hover:border-black group-hover:-translate-x-1 group-hover:-translate-y-1 group-hover:shadow-brutalist-1'}`}>SERVIÇOS</p>
+              <span className={`material-symbols-outlined text-black text-lg transition-transform duration-300 ${openMenu === 'servicos' ? 'rotate-180' : ''}`} aria-hidden="true">
+                expand_more
+              </span>
+            </div>
+          </button>
+
+          <div className={`absolute top-[calc(100%+12px)] left-1/2 -translate-x-1/2 min-w-56 w-max bg-white border-[6px] border-black shadow-brutalist-3 overflow-hidden z-50 ${openMenu === 'servicos' ? 'opacity-100 visible pointer-events-auto animate-[fade-down_0.25s_ease_forwards]' : 'opacity-0 invisible pointer-events-none transition-[opacity,visibility] duration-200'}`}>
             {SERVICE_GROUPS.map((group, gi) => (
               <div key={gi} className={`${group.bgColor || "bg-white"} ${gi > 0 ? "border-t-4 border-black" : ""}`}>
                 {group.label && (
@@ -104,13 +158,13 @@ const DesktopNavBar: React.FC = () => {
                     role="button"
                     tabIndex={0}
                     onClick={() => {
-                      setSubMenu(false);
+                      setOpenMenu(null);
                       navigate(svc.to);
                     }}
                     onKeyDown={(e) => {
                       if (e.key === "Enter" || e.key === " ") {
                         e.preventDefault();
-                        setSubMenu(false);
+                        setOpenMenu(null);
                         navigate(svc.to);
                       }
                     }}

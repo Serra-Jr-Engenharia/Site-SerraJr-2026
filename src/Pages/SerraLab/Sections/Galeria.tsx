@@ -21,7 +21,7 @@ const cardData: CardData[] = [
   {
     id: 2,
     image: image2,
-    text: "Ele oferece ferramentas avançadas, como impressoras 3D, cortadoras CNC e equipamentos de prototipagem, possibilitando a criação de soluções personalizadas.",
+    text: "Criado e estruturado integralmente com recursos provindos da FAPERJ, ele oferece ferramentas avançadas, como impressoras 3D, cortadoras CNC e equipamentos de prototipagem, possibilitando a criação de soluções personalizadas.",
     rotate: "-rotate-2",
   },
   {

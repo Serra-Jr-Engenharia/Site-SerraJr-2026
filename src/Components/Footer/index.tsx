@@ -51,6 +51,10 @@ const Footer: React.FC = () => {
             <h4 className="text-tertiary-fixed font-black text-base desktop:text-lg uppercase tracking-tight">Navegação</h4>
             <Link to="/" className="text-base desktop:text-xl font-black text-secondary-container hover:text-black hover:bg-tertiary-fixed px-2 py-0.5 transition-[background-color,color,box-shadow,transform] uppercase w-fit no-underline">Home</Link>
             <Link to="/SobreNos" className="text-base desktop:text-xl font-black text-secondary-container hover:text-black hover:bg-tertiary-fixed px-2 py-0.5 transition-[background-color,color,box-shadow,transform] uppercase w-fit no-underline">Sobre Nós</Link>
+          </nav>
+
+          <nav aria-label="Áreas de atuação do rodapé" className="flex flex-col gap-3 desktop:gap-4">
+            <h4 className="text-tertiary-fixed font-black text-base desktop:text-lg uppercase tracking-tight">Áreas</h4>
             <Link to="/computacao" className="text-base desktop:text-xl font-black text-secondary-container hover:text-black hover:bg-primary-fixed px-2 py-0.5 transition-[background-color,color,box-shadow,transform] uppercase w-fit no-underline">Computação</Link>
             <Link to="/mecanica" className="text-base desktop:text-xl font-black text-secondary-container hover:text-black hover:bg-primary-fixed px-2 py-0.5 transition-[background-color,color,box-shadow,transform] uppercase w-fit no-underline">Mecânica</Link>
             <Link to="/serraLab" className="text-base desktop:text-xl font-black text-secondary-container hover:text-black hover:bg-primary-fixed px-2 py-0.5 transition-[background-color,color,box-shadow,transform] uppercase w-fit no-underline">Serra Lab</Link>
