@@ -25,10 +25,10 @@ const LOGOS: LogoItem[] = [
 
 const Slider: FunctionComponent = () => {
   return (
-    <section aria-label="Empresas que confiam na Serra Jr" className="relative w-full py-24 bg-primary border-y-[6px] border-black overflow-hidden">
+    <section aria-label="Organizações que confiam na Serra Jr" className="relative w-full py-24 bg-primary border-y-[6px] border-black overflow-hidden">
       <div className="flex justify-center mb-16">
         <h2 className="bg-secondary-container text-white border-[6px] max-desktop:border-4 border-black px-8 max-desktop:px-5 py-4 max-desktop:py-2.5 text-xl max-desktop:text-base desktop:text-2xl font-black uppercase shadow-brutalist-3 rotate-1">
-          Empresas que confiam na Serra Jr
+          Organizações que confiam na Serra Jr
         </h2>
       </div>
       <div className="overflow-hidden w-full py-4" role="region" aria-label="Logos das empresas em rolagem">
