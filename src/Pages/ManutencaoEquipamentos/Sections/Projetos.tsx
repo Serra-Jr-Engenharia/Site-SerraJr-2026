@@ -1,19 +1,30 @@
 import React, { useState, useEffect } from "react";
 import CardPBrutalist from "../../../Components/CardPBrutalist";
 import Popup from "../../../Components/PopUp";
-import { manutencaoEquipamentosProjects as projectsData } from "../../../data/projects";
+import { useProjectsByService } from "../../../hooks/useSanityContent";
 
 const Projetos: React.FC = () => {
+  const { projects: projectsData } = useProjectsByService(
+    "manutencao-equipamentos",
+  );
   const [expandedCard, setExpandedCard] = useState<number | null>(0);
   const [startIndex, setStartIndex] = useState(0);
   const [itemsPerPage, setItemsPerPage] = useState(6);
   const [showPopup, setShowPopup] = useState(false);
 
+  const safeStartIndex =
+    projectsData.length > 0 ? startIndex % projectsData.length : 0;
+  const safeExpandedCard =
+    expandedCard !== null && projectsData.length > 0
+      ? expandedCard % projectsData.length
+      : null;
+
   const handleCardClick = (index: number) => {
-    setExpandedCard(index === expandedCard ? null : index);
+    setExpandedCard(index === safeExpandedCard ? null : index);
   };
 
   const handleNext = () => {
+    if (projectsData.length === 0) return;
     setStartIndex((prev) => (prev + 1) % projectsData.length);
     setExpandedCard((prev) =>
       prev === null ? 0 : (prev + 1) % projectsData.length,
@@ -21,9 +32,16 @@ const Projetos: React.FC = () => {
   };
 
   const handlePrev = () => {
-    setStartIndex((prev) => (prev === 0 ? projectsData.length - 1 : prev - 1));
+    if (projectsData.length === 0) return;
+    setStartIndex((prev) =>
+      prev === 0 ? projectsData.length - 1 : (prev - 1) % projectsData.length,
+    );
     setExpandedCard((prev) =>
-      prev === null ? 0 : prev === 0 ? projectsData.length - 1 : prev - 1,
+      prev === null
+        ? 0
+        : prev === 0
+          ? projectsData.length - 1
+          : (prev - 1) % projectsData.length,
     );
   };
 
@@ -57,11 +75,14 @@ const Projetos: React.FC = () => {
 
   const visibleProjects = needsCarousel
     ? projectsData
-        .slice(startIndex, startIndex + itemsPerPage)
+        .slice(safeStartIndex, safeStartIndex + itemsPerPage)
         .concat(
           projectsData.slice(
             0,
-            Math.max(0, itemsPerPage - (projectsData.length - startIndex)),
+            Math.max(
+              0,
+              itemsPerPage - (projectsData.length - safeStartIndex),
+            ),
           ),
         )
     : projectsData;
@@ -113,17 +134,18 @@ const Projetos: React.FC = () => {
             <div className="flex gap-4 items-stretch flex-nowrap overflow-x-auto scrollbar-none">
               {visibleProjects.map((project, index) => {
                 const globalIndex = needsCarousel
-                  ? (startIndex + index) % projectsData.length
+                  ? (safeStartIndex + index) % projectsData.length
                   : index;
                 return (
                   <CardPBrutalist
-                    key={`${project.title}-${index}`}
+                    key={project.id ?? `${project.title}-${index}`}
                     title={project.title}
+                    description={project.description}
                     img={project.img}
                     link={project.link}
                     info={project.info}
                     members={project.members}
-                    isExpanded={expandedCard === globalIndex}
+                    isExpanded={safeExpandedCard === globalIndex}
                     onClick={() => handleCardClick(globalIndex)}
                     onSaibaMais={() => setShowPopup(true)}
                     showTopRightImage={true}
@@ -151,7 +173,7 @@ const Projetos: React.FC = () => {
               <span
                 key={index}
                 className={`w-3 h-3 transition-colors duration-300 ${
-                  index === startIndex ? "bg-background" : "bg-white/30"
+                  index === safeStartIndex ? "bg-background" : "bg-white/30"
                 }`}
               />
             ))}
@@ -159,16 +181,16 @@ const Projetos: React.FC = () => {
         )}
       </div>
 
-      {showPopup && expandedCard !== null && (
+      {showPopup && safeExpandedCard !== null && (
         <Popup
-          title={projectsData[expandedCard].title}
-          img={projectsData[expandedCard].img}
-          info={projectsData[expandedCard].info}
-          members={projectsData[expandedCard].members}
-          siteImage={projectsData[expandedCard].siteImage}
+          title={projectsData[safeExpandedCard].title}
+          img={projectsData[safeExpandedCard].img}
+          info={projectsData[safeExpandedCard].info}
+          members={projectsData[safeExpandedCard].members}
+          siteImage={projectsData[safeExpandedCard].siteImage}
           onClose={() => setShowPopup(false)}
-          onPrev={handlePopupPrev}
-          onNext={handlePopupNext}
+          onPrev={projectsData.length > 1 ? handlePopupPrev : undefined}
+          onNext={projectsData.length > 1 ? handlePopupNext : undefined}
         />
       )}
     </section>

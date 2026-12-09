@@ -68,11 +68,15 @@ export function useNomeHook(): TipoRetorno {
 }
 ```
 
-## Adicionar Novo Projeto
+## Adicionar Novo Projeto ou Evento (Via Sanity CMS — Sem Código)
+
+Consulte o guia completo em `documentacao/cms-sanity.md`. Pelo painel do Sanity Studio é possível cadastrar **Eventos (Sobre Nós)**, **Projetos de Impacto** (escolhendo por checkbox em quais das 9 páginas de serviço aparecem) e **Membros** sem editar código.
+
+## Adicionar Novo Projeto (Via Código Estático / Fallback)
 
 1. Adicionar imagem em `src/Assets/Projects/` ou pasta apropriada
 2. Importar imagem em `src/data/projects.ts`
-3. Adicionar objeto `Project` ao array apropriado:
+3. Adicionar objeto via `make(...)` informando as páginas no campo `services` (ex: `["computacao", "websites"]`)
 
 ```typescript
 {

@@ -1,65 +1,40 @@
 import React, { useState } from "react";
-
-import CentralRio25 from "../../../../Assets/SobreNos/centralrio.jpeg";
-import RJ7426 from "../../../../Assets/SobreNos/rj76.jpg";
-import ONDE26 from "../../../../Assets/SobreNos/onde26.jpg";
 import ImageModal from "../../../../Components/ImageModal";
-
-interface TeamPhoto {
-  src: string;
-  caption: string;
-  badgeColor: string;
-  rotation: string;
-  tapeColor: string;
-}
-
-const TEAM_PHOTOS: TeamPhoto[] = [
-  {
-    src: CentralRio25,
-    caption: "CentralRio 2025",
-    badgeColor: "bg-secondary-container",
-    rotation: "-rotate-2",
-    tapeColor: "bg-primary-fixed",
-  },
-  {
-    src: RJ7426,
-    caption: "RJ74º 2026",
-    badgeColor: "bg-primary-fixed",
-    rotation: "rotate-1",
-    tapeColor: "bg-secondary-fixed-dim",
-  },
-  {
-    src: ONDE26,
-    caption: "ONDE 2026",
-    badgeColor: "bg-secondary-fixed-dim",
-    rotation: "-rotate-1",
-    tapeColor: "bg-secondary-container",
-  },
-];
+import { useEvents } from "../../../../hooks/useSanityContent";
 
 const Equipe: React.FC = () => {
+  const { events } = useEvents();
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
 
+  if (events.length === 0) return null;
+
   return (
-    <section aria-label="Fotos de eventos" className="w-full dot-grid-bg border-y-[6px] border-black py-20 desktop:py-24">
+    <section
+      aria-label="Fotos de eventos"
+      className="w-full dot-grid-bg border-y-[6px] border-black py-20 desktop:py-24"
+    >
       <div className="max-w-7xl mx-auto px-margin-mobile desktop:px-margin-desktop">
         <h2 className="bg-primary-container text-white font-black text-base desktop:text-xl uppercase tracking-wider py-2 px-5 border-4 border-black shadow-brutalist-2 -rotate-1 mx-auto w-fit">
           Eventos
         </h2>
 
         <div className="grid grid-cols-1 desktop:grid-cols-3 gap-8 mt-12">
-          {TEAM_PHOTOS.map((item, index) => (
+          {events.map((item, index) => (
             <button
-              key={index}
+              key={item.id ?? `${item.caption}-${index}`}
               type="button"
               onClick={() => setSelectedImage(item.src)}
               aria-label={`Ampliar foto — ${item.caption}`}
               className={`relative ${item.rotation} border-[6px] border-black shadow-brutalist-3 bg-black overflow-visible aspect-[4/3] hover:rotate-0 hover:-translate-y-2 hover:shadow-brutalist-heavy transition-all cursor-pointer p-0 m-0`}
             >
-              <div className={`washi-tape ${item.tapeColor}`} aria-hidden="true" />
+              <div
+                className={`washi-tape ${item.tapeColor}`}
+                aria-hidden="true"
+              />
               <img
                 src={item.src}
                 alt={`Equipe Serra Jr. no evento ${item.caption}`}
+                loading="lazy"
                 className="w-full h-full object-cover block hover:opacity-90 transition-opacity"
               />
               <div
