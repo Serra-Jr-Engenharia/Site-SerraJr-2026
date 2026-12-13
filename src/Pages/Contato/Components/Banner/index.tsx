@@ -3,7 +3,7 @@ import React from 'react'
 const HeroSection: React.FC = () => {
   return (
     <div className="flex flex-col items-start text-left gap-6 w-full">
-      <span className="inline-block bg-tertiary-fixed text-black font-black text-sm uppercase tracking-wider py-1.5 px-3 border-4 border-black shadow-brutalist-1 -rotate-2">
+      <span className="inline-block bg-secondary-container text-primary font-black text-sm uppercase tracking-wider py-1.5 px-3 border-4 border-black shadow-brutalist-1 -rotate-2">
         CONTATO
       </span>
       <h1 className="text-black font-black uppercase text-5xl desktop:text-7xl tracking-tighter leading-none">

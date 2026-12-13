@@ -9,11 +9,11 @@ interface ToolItem {
 
 const tools: ToolItem[] = [
   { name: "Impressora 3D", icon: "print", dotColor: "bg-secondary-container" },
-  { name: "CNC Router", icon: "precision_manufacturing", dotColor: "bg-error-container" },
+  { name: "CNC Router", icon: "precision_manufacturing", dotColor: "bg-primary-fixed" },
   { name: "Osciloscópio", icon: "monitoring", dotColor: "bg-secondary-container" },
   { name: "Solda", icon: "bolt", dotColor: "bg-primary-fixed" },
   { name: "Laser Cut", icon: "content_cut", dotColor: "bg-secondary-container" },
-  { name: "Microcontroladores", icon: "chip", dotColor: "bg-error-container" },
+  { name: "Microcontroladores", icon: "chip", dotColor: "bg-primary-fixed" },
   { name: "Torno Mecânico", icon: "handyman", dotColor: "bg-secondary-container" },
 ];
 
@@ -25,7 +25,7 @@ const StackMarquee: React.FC = () => {
           {tools.map((tool) => (
             <React.Fragment key={tool.name}>
               <div className="flex items-center gap-4 px-6 shrink-0">
-                <span className="material-symbols-outlined text-4xl leading-none shrink-0">{tool.icon}</span>
+                <span className="material-symbols-outlined text-4xl text-secondary-container leading-none shrink-0">{tool.icon}</span>
                 <span className="text-2xl desktop:text-3xl font-black uppercase tracking-tighter leading-none">
                   {tool.name}
                 </span>

@@ -69,7 +69,7 @@ const Banner: React.FC = () => {
       aria-label="Apresentação dos serviços"
       aria-roledescription="carrossel"
       tabIndex={0}
-      className="relative w-full min-h-[90vh] border-b-[6px] border-black overflow-hidden bg-primary flex items-center"
+      className="relative w-full min-h-[90vh] border-b-[6px] border-black overflow-hidden bg-primary dot-grid-bg-navy flex items-center"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
       onKeyDown={handleKeyDown}
@@ -95,15 +95,15 @@ const Banner: React.FC = () => {
                     {slide.badge}
                   </div>
 
-                  <h1 className="text-[36px] desktop:text-[44px] lg:text-[52px] font-black text-black mb-5 uppercase leading-[1.2] tracking-tighter">
+                  <h1 className="text-[36px] desktop:text-[44px] lg:text-[52px] font-black text-primary mb-5 uppercase leading-[1.2] tracking-tighter">
                     {slide.titleParts.before}{" "}
-                    <span className="bg-primary-container text-white px-3 border-[6px] border-black inline-block -rotate-2 my-1 shadow-brutalist-2">
+                    <span className="bg-primary text-white px-3 border-[6px] border-black inline-block -rotate-2 my-1 shadow-brutalist-2">
                       {slide.titleParts.highlight}
                     </span>{" "}
                     {slide.titleParts.after}
                   </h1>
 
-                  <p className="text-lg desktop:text-xl font-bold text-black/80 mb-6 max-w-full border-l-8 border-secondary-container pl-6 bg-white/60 py-1.5">
+                  <p className="text-lg desktop:text-xl font-bold text-primary/85 mb-6 max-w-full border-l-8 border-secondary-container pl-6 bg-white/80 py-1.5">
                     {slide.subtitle}
                   </p>
 
@@ -126,13 +126,13 @@ const Banner: React.FC = () => {
                   <div className="flex flex-col desktop:flex-row gap-4">
                     <Link
                       to="/contatos"
-                      className="brutalist-button bg-primary-container text-white text-base desktop:text-lg py-3 px-7 uppercase w-full desktop:w-auto text-center"
+                      className="brutalist-button bg-primary text-white text-base desktop:text-lg py-3 px-7 uppercase w-full desktop:w-auto text-center"
                     >
                       Iniciar Projeto
                     </Link>
                     <Link
                       to={slide.portfolioUrl}
-                      className="brutalist-button bg-secondary-container text-white font-black text-base desktop:text-lg py-3 px-7 uppercase w-full desktop:w-auto cursor-pointer text-center no-underline"
+                      className="brutalist-button bg-secondary-container text-primary font-black text-base desktop:text-lg py-3 px-7 uppercase w-full desktop:w-auto cursor-pointer text-center no-underline"
                     >
                       Portfólio
                     </Link>
@@ -160,8 +160,8 @@ const Banner: React.FC = () => {
                       className="w-full h-auto block border-4 border-black object-cover aspect-3/4"
                     />
                   </div>
-                  {/* Moldura Cinza Quente — legível contra navy */}
-                  <div className="brutalist-card bg-[#e8e4df] p-2.5 shadow-brutalist-2 rotate-12 z-30 absolute right-[-12%] bottom-2 w-[78%]">
+                  {/* Moldura Blueprint — legível contra navy */}
+                  <div className="brutalist-card bg-primary-fixed p-2.5 shadow-brutalist-2 rotate-12 z-30 absolute right-[-12%] bottom-2 w-[78%]">
                     <img
                       src={MEMBER_IMAGES[slideImageOrders[idx][2]]}
                       alt={`Membro da Serra Jr. Engenharia — área de ${slide.badge.toLowerCase()}`}

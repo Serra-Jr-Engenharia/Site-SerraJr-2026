@@ -5,7 +5,7 @@ const CTA: React.FC = () => {
   const navigate = useNavigate();
 
   return (
-    <section className="py-32 px-margin-mobile desktop:px-margin-desktop bg-secondary-container text-white relative overflow-hidden flex flex-col items-center text-center">
+    <section className="py-32 px-margin-mobile desktop:px-margin-desktop bg-secondary-container text-primary relative overflow-hidden flex flex-col items-center text-center">
       <div className="absolute -top-12 -left-12 w-64 h-64 border-6 border-black rounded-full opacity-20" aria-hidden="true" />
       <div className="absolute -bottom-24 -right-24 w-96 h-96 border-6 border-black rotate-45 opacity-20" aria-hidden="true" />
       <div className="absolute top-16 right-16 z-[0] flex flex-col items-center gap-4 opacity-10 select-none pointer-events-none" aria-hidden="true">

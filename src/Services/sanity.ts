@@ -12,9 +12,9 @@ import {
   ServiceCategory,
 } from "../data/projects";
 
-const SANITY_PROJECT_ID = (
-  import.meta.env.VITE_SANITY_PROJECT_ID as string | undefined
-)?.trim();
+const SANITY_PROJECT_ID =
+  (import.meta.env.VITE_SANITY_PROJECT_ID as string | undefined)?.trim() ||
+  "b4np1uii";
 const SANITY_DATASET =
   (import.meta.env.VITE_SANITY_DATASET as string | undefined)?.trim() ||
   "production";

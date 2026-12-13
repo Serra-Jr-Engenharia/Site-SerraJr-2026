@@ -51,7 +51,7 @@ const Hero: React.FC = () => {
           </p>
           <a
             href="#servicos"
-            className="brutalist-button bg-secondary-container text-white px-8 py-4 inline-flex items-center gap-2 text-lg hover:bg-secondary-container hover:text-black transition-colors"
+            className="brutalist-button bg-secondary-container text-primary px-8 py-4 inline-flex items-center gap-2 text-lg hover:bg-primary hover:text-white transition-colors"
           >
             Explorar Serviços
             <span className="material-symbols-outlined">arrow_downward</span>

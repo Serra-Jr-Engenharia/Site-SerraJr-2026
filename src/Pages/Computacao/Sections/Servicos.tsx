@@ -67,13 +67,13 @@ const Servicos: React.FC = () => {
       </div>
       <div className="max-w-7xl mx-auto relative z-10">
         {/* Terminal Window */}
-        <div className="brutalist-card bg-black p-0 overflow-hidden">
+        <div className="brutalist-card bg-primary p-0 overflow-hidden">
           {/* Terminal Header Bar */}
-          <div className="bg-on-surface border-b-6 border-black flex items-center gap-3 px-4 py-3">
+          <div className="bg-primary-container border-b-6 border-black flex items-center gap-3 px-4 py-3">
             <div className="flex gap-2">
               <span className="w-4 h-4 bg-secondary-container border-2 border-black" />
-              <span className="w-4 h-4 bg-secondary-container border-2 border-black" />
-              <span className="w-4 h-4 bg-primary border-2 border-black" />
+              <span className="w-4 h-4 bg-serra-orange-light border-2 border-black" />
+              <span className="w-4 h-4 bg-primary-fixed border-2 border-black" />
             </div>
             <div className="flex-1 text-center font-mono text-sm desktop:text-base text-secondary-container font-bold tracking-tight">
               <span className="text-primary-fixed">serra@computacao</span>
@@ -95,7 +95,7 @@ const Servicos: React.FC = () => {
           </div>
 
           {/* Terminal Body */}
-          <div className="bg-black p-6 desktop:p-10 font-mono">
+          <div className="bg-primary p-6 desktop:p-10 font-mono">
             {/* Intro lines */}
             <div className="mb-8 text-sm desktop:text-base leading-relaxed">
               <p className="text-secondary-container">
@@ -106,7 +106,7 @@ const Servicos: React.FC = () => {
                 <span className="text-white">ls ./servicos</span>
               </p>
               <p className="text-white mt-1">
-                <span className="text-primary">{">"}</span> Listando módulos de{" "}
+                <span className="text-secondary-container">{">"}</span> Listando módulos de{" "}
                 <span className="highlight-marker highlight-yellow" style={{ animationDelay: "0.2s" }}>
                   engenharia de software
                 </span>{" "}

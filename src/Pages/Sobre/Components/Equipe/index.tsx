@@ -14,7 +14,7 @@ const Equipe: React.FC = () => {
       className="w-full dot-grid-bg border-y-[6px] border-black py-20 desktop:py-24"
     >
       <div className="max-w-7xl mx-auto px-margin-mobile desktop:px-margin-desktop">
-        <h2 className="bg-primary-container text-white font-black text-base desktop:text-xl uppercase tracking-wider py-2 px-5 border-4 border-black shadow-brutalist-2 -rotate-1 mx-auto w-fit">
+        <h2 className="bg-primary text-white font-black text-base desktop:text-xl uppercase tracking-wider py-2 px-5 border-4 border-black shadow-brutalist-2 -rotate-1 mx-auto w-fit">
           Eventos
         </h2>
 

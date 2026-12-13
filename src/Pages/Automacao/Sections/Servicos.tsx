@@ -66,12 +66,12 @@ const Servicos: React.FC = () => {
         <span>PROFINET</span>
       </div>
       <div className="max-w-7xl mx-auto relative z-10">
-        <div className="brutalist-card bg-black p-0 overflow-hidden">
-          <div className="bg-on-surface border-b-6 border-black flex items-center gap-3 px-4 py-3">
+        <div className="brutalist-card bg-primary p-0 overflow-hidden">
+          <div className="bg-primary-container border-b-6 border-black flex items-center gap-3 px-4 py-3">
             <div className="flex gap-2">
               <span className="w-4 h-4 bg-secondary-container border-2 border-black" />
-              <span className="w-4 h-4 bg-secondary-container border-2 border-black" />
-              <span className="w-4 h-4 bg-primary border-2 border-black" />
+              <span className="w-4 h-4 bg-serra-orange-light border-2 border-black" />
+              <span className="w-4 h-4 bg-primary-fixed border-2 border-black" />
             </div>
             <div className="flex-1 text-center font-mono text-sm desktop:text-base text-secondary-container font-bold tracking-tight">
               <span className="text-primary-fixed">SERRACAD</span>
@@ -109,7 +109,7 @@ const Servicos: React.FC = () => {
               bolt
             </span>
           </div>
-          <div className="bg-black p-6 desktop:p-10">
+          <div className="bg-primary p-6 desktop:p-10">
             <div className="grid grid-cols-1 desktop:grid-cols-2 gap-6">
               {services.map((service) => (
                 <div

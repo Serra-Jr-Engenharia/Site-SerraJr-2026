@@ -40,31 +40,31 @@ const CARDS: CultureCard[] = [
     body: (
       <ul className="text-base font-medium text-black space-y-2">
         <li className="flex items-center gap-2">
-          <span className="material-symbols-outlined text-primary text-xl" aria-hidden="true">
+          <span className="material-symbols-outlined text-serra-orange-dark text-xl" aria-hidden="true">
             bolt
           </span>
           Dedicação por excelência
         </li>
         <li className="flex items-center gap-2">
-          <span className="material-symbols-outlined text-primary text-xl" aria-hidden="true">
+          <span className="material-symbols-outlined text-serra-orange-dark text-xl" aria-hidden="true">
             bolt
           </span>
           Gestão segura
         </li>
         <li className="flex items-center gap-2">
-          <span className="material-symbols-outlined text-primary text-xl" aria-hidden="true">
+          <span className="material-symbols-outlined text-serra-orange-dark text-xl" aria-hidden="true">
             bolt
           </span>
           Impactar nossa era
         </li>
         <li className="flex items-center gap-2">
-          <span className="material-symbols-outlined text-primary text-xl" aria-hidden="true">
+          <span className="material-symbols-outlined text-serra-orange-dark text-xl" aria-hidden="true">
             bolt
           </span>
           Evolução constante
         </li>
         <li className="flex items-center gap-2">
-          <span className="material-symbols-outlined text-primary text-xl" aria-hidden="true">
+          <span className="material-symbols-outlined text-serra-orange-dark text-xl" aria-hidden="true">
             bolt
           </span>
           Responsabilidade com os clientes
@@ -76,10 +76,10 @@ const CARDS: CultureCard[] = [
 
 const Cultura: React.FC = () => {
   return (
-    <section aria-label="Nossa cultura: missão, visão e valores" className="w-full dark-grid-bg border-t-[8px] border-primary-container border-b-[8px] border-primary-container py-20 desktop:py-24">
+    <section aria-label="Nossa cultura: missão, visão e valores" className="w-full dark-grid-bg border-t-[8px] border-secondary-container border-b-[8px] border-secondary-container py-20 desktop:py-24">
       <div className="max-w-7xl mx-auto px-margin-mobile desktop:px-margin-desktop">
-        <h2 className="text-[32px] desktop:text-[56px] font-black uppercase mb-12 desktop:mb-16 text-center text-primary-fixed tracking-tighter">
-          Nossa Cultura
+        <h2 className="text-[32px] desktop:text-[56px] font-black uppercase mb-12 desktop:mb-16 text-center text-white tracking-tighter">
+          Nossa <span className="text-secondary-container">Cultura</span>
         </h2>
         <div className="grid grid-cols-1 desktop:grid-cols-12 gap-8">
           {CARDS.map((card, i) => (

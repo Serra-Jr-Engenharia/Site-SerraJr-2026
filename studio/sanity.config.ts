@@ -3,7 +3,7 @@ import { structureTool } from 'sanity/structure'
 import { visionTool } from '@sanity/vision'
 import { schemaTypes } from './schemaTypes'
 
-const projectId = process.env.SANITY_STUDIO_PROJECT_ID || 'substitua_pelo_project_id'
+const projectId = process.env.SANITY_STUDIO_PROJECT_ID || 'b4np1uii'
 const dataset = process.env.SANITY_STUDIO_DATASET || 'production'
 
 export default defineConfig({

@@ -95,8 +95,8 @@ const Form: React.FC = () => {
   }
 
   const inputClass = (field: keyof FormValues) =>
-    `w-full p-4 border-4 border-black shadow-brutalist-1 bg-white text-black placeholder-gray-500 text-base outline-none transition-shadow duration-100 focus:ring-4 focus:ring-primary focus:shadow-brutalist-2 ${
-      formErrors[field] ? 'border-error-container' : ''
+    `w-full p-4 border-4 border-black shadow-brutalist-1 bg-white text-primary placeholder-on-surface-variant/60 text-base outline-none transition-shadow duration-100 focus:ring-4 focus:ring-secondary-container focus:shadow-brutalist-2 ${
+      formErrors[field] ? 'border-error' : ''
     }`
 
   const fields = [
@@ -107,14 +107,14 @@ const Form: React.FC = () => {
 
   return (
     <div className="bg-white border-6 border-black shadow-brutalist-3 overflow-hidden">
-      <div className="bg-secondary-container border-b-4 border-black px-8 py-5">
+      <div className="bg-primary text-white border-b-4 border-black px-8 py-5">
         <h2 className="font-black uppercase text-lg tracking-tighter">
           Envie uma Mensagem
         </h2>
       </div>
       <form onSubmit={handleSubmit} className="p-8 desktop:p-10">
         {!EMAILJS_CONFIGURED && (
-          <div className="mb-6 border-4 border-warning-container bg-yellow-100 p-4 text-sm font-black uppercase tracking-wide text-black">
+          <div className="mb-6 border-4 border-secondary-container bg-warning-container p-4 text-sm font-black uppercase tracking-wide text-primary">
             Envio de e-mail temporariamente indisponível.
           </div>
         )}
@@ -134,7 +134,7 @@ const Form: React.FC = () => {
               className={inputClass(name)}
             />
             {formErrors[name] && (
-              <span className="text-error-container font-black text-sm border-l-4 border-error-container pl-3 mt-1 block">
+              <span className="text-error font-black text-sm border-l-4 border-error pl-3 mt-1 block">
                 {formErrors[name]}
               </span>
             )}
@@ -155,7 +155,7 @@ const Form: React.FC = () => {
             className={`${inputClass('message')} resize-none min-h-[120px]`}
           />
           {formErrors.message && (
-            <span className="text-error-container font-black text-sm border-l-4 border-error-container pl-3 mt-1 block">
+            <span className="text-error font-black text-sm border-l-4 border-error pl-3 mt-1 block">
               {formErrors.message}
             </span>
           )}
@@ -164,7 +164,7 @@ const Form: React.FC = () => {
         <button
           type="submit"
           disabled={sending || !EMAILJS_CONFIGURED}
-          className="brutalist-button bg-primary-container text-white w-full text-lg py-4 px-8 flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed"
+          className="brutalist-button bg-secondary-container text-primary w-full text-lg py-4 px-8 flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed"
         >
           {sending ? (
             'ENVIANDO...'

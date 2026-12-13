@@ -4,7 +4,7 @@ import Img from "../../../Assets/Mecanica/mecanicaImage.svg";
 const Hero: React.FC = () => {
   return (
     <header className="relative w-full min-h-[80vh] flex items-center border-b-6 border-black overflow-hidden">
-      <div className="absolute inset-0 bg-on-surface z-0" />
+      <div className="absolute inset-0 dot-grid-bg-navy z-0" />
       <div
         className="absolute top-8 left-8 desktop:top-16 desktop:left-16 z-[1] font-black text-white/10 text-[120px] desktop:text-[200px] leading-none select-none pointer-events-none"
         aria-hidden="true"
@@ -66,7 +66,7 @@ const Hero: React.FC = () => {
           </p>
           <a
             href="#servicos"
-            className="brutalist-button bg-secondary-container text-white px-8 py-4 inline-flex items-center gap-2"
+            className="brutalist-button bg-secondary-container text-primary px-8 py-4 inline-flex items-center gap-2"
           >
             Explorar Soluções
             <span className="material-symbols-outlined">arrow_downward</span>
@@ -81,7 +81,7 @@ const Hero: React.FC = () => {
               alt="Prototipagem visualization"
               className="w-full h-full object-cover contrast-125 saturate-0 opacity-60"
             />
-            <div className="absolute -top-6 -right-6 bg-secondary-container text-white border-4 border-black px-4 py-2 font-black text-xs uppercase shadow-brutalist-1 rotate-12">
+            <div className="absolute -top-6 -right-6 bg-secondary-container text-primary border-4 border-black px-4 py-2 font-black text-xs uppercase shadow-brutalist-1 rotate-12">
               PT v1.0
             </div>
           </div>

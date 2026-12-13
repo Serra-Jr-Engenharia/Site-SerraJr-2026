@@ -19,7 +19,7 @@ const SobreNos: React.FC = () => {
                                     className="w-full h-auto block border-4 border-black object-cover aspect-4/3"
                                 />
                             </div>
-                            <div className="bg-primary-container text-white border-4 border-black px-4 py-1.5 font-black text-sm uppercase inline-block mt-3 shadow-brutalist-1 -rotate-2">
+                            <div className="bg-primary text-white border-4 border-black px-4 py-1.5 font-black text-sm uppercase inline-block mt-3 shadow-brutalist-1 -rotate-2">
                                 Equipe 2026
                             </div>
                         </div>
@@ -33,7 +33,7 @@ const SobreNos: React.FC = () => {
                                         className="w-full h-auto block border-4 border-black object-cover aspect-square"
                                     />
                                 </div>
-                                <div className="bg-primary-container text-white border-4 border-black px-3 py-1 font-black text-xs uppercase inline-block mt-2 shadow-brutalist-1 -rotate-2">
+                                <div className="bg-primary text-white border-4 border-black px-3 py-1 font-black text-xs uppercase inline-block mt-2 shadow-brutalist-1 -rotate-2">
                                     Equipe 2023
                                 </div>
                             </div>
@@ -46,7 +46,7 @@ const SobreNos: React.FC = () => {
                                         className="w-full h-auto block border-4 border-black object-cover aspect-square"
                                     />
                                 </div>
-                                <div className="bg-secondary-container text-white border-4 border-black px-3 py-1 font-black text-xs uppercase inline-block mt-2 shadow-brutalist-1 rotate-2">
+                                <div className="bg-secondary-container text-primary border-4 border-black px-3 py-1 font-black text-xs uppercase inline-block mt-2 shadow-brutalist-1 rotate-2">
                                     Equipe 2024
                                 </div>
                             </div>
@@ -57,7 +57,7 @@ const SobreNos: React.FC = () => {
                     <div className="desktop:col-span-7 max-desktop:order-1 flex flex-col gap-8">
                         {/* Badge rotacionado */}
                         <div className="relative max-desktop:text-center">
-                            <div className="bg-primary-container text-white border-[6px] border-black px-6 py-3 font-black text-2xl rotate-3 inline-block shadow-brutalist-2">
+                            <div className="bg-primary text-white border-[6px] border-black px-6 py-3 font-black text-2xl rotate-3 inline-block shadow-brutalist-2">
                                 SOBRE A SERRA JR
                             </div>
                         </div>
@@ -89,23 +89,23 @@ const SobreNos: React.FC = () => {
                         {/* Cards INOVAÇÃO e EXCELÊNCIA */}
                         <div className="grid grid-cols-1 desktop:grid-cols-2 gap-6">
                             {/* INOVAÇÃO */}
-                            <div className="brutalist-card relative bg-primary-container text-white p-6 shadow-brutalist-3 transform hover:-translate-y-2 hover:-translate-x-2 transition-all">
+                            <div className="brutalist-card relative bg-primary text-white p-6 shadow-brutalist-3 transform hover:-translate-y-2 hover:-translate-x-2 transition-all">
                                 <div className="washi-tape bg-white/80" aria-hidden="true" />
                                 <div className="bg-secondary-container w-16 h-16 border-4 border-black shadow-brutalist-1 flex items-center justify-center mb-6">
-                                    <span className="material-symbols-outlined text-white text-4xl" aria-hidden="true">rocket_launch</span>
+                                    <span className="material-symbols-outlined text-primary text-4xl" aria-hidden="true">rocket_launch</span>
                                 </div>
                                 <h3 className="text-2xl font-black mb-3 uppercase tracking-tight">INOVAÇÃO</h3>
                                 <p className="text-base font-bold text-white/90">Não seguimos tendências, nós as construímos. Abordagens não convencionais para problemas clássicos de engenharia.</p>
                             </div>
 
                             {/* EXCELÊNCIA */}
-                            <div className="brutalist-card relative bg-secondary-container text-white font-black p-6 shadow-brutalist-3 transform hover:-translate-y-2 hover:-translate-x-2 transition-all">
+                            <div className="brutalist-card relative bg-secondary-container text-primary font-black p-6 shadow-brutalist-3 transform hover:-translate-y-2 hover:-translate-x-2 transition-all">
                                 <div className="washi-tape bg-white/80" aria-hidden="true" />
-                                <div className="bg-primary-container w-16 h-16 border-4 border-black shadow-brutalist-1 flex items-center justify-center mb-6">
-                                    <span className="material-symbols-outlined text-white text-4xl" aria-hidden="true">workspace_premium</span>
+                                <div className="bg-primary w-16 h-16 border-4 border-black shadow-brutalist-1 flex items-center justify-center mb-6">
+                                    <span className="material-symbols-outlined text-secondary-container text-4xl" aria-hidden="true">workspace_premium</span>
                                 </div>
                                 <h3 className="text-2xl font-black mb-3 uppercase tracking-tight">EXCELÊNCIA</h3>
-                                <p className="text-base font-bold text-white/90">Padrões rígidos de qualidade em cada linha de código e projeto estrutural entregue.</p>
+                                <p className="text-base font-bold text-primary/90">Padrões rígidos de qualidade em cada linha de código e projeto estrutural entregue.</p>
                             </div>
                         </div>
                     </div>

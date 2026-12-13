@@ -73,7 +73,7 @@ const Popup: React.FC<PopupProps> = ({
           type="button"
           aria-label="Fechar"
           onClick={onClose}
-          className="absolute top-3 right-3 z-2 bg-secondary-container border-4 border-black w-10 h-10 flex items-center justify-center cursor-pointer shadow-brutalist-1 transition-transform hover:-translate-y-0.5 hover:shadow-brutalist-2"
+          className="absolute top-3 right-3 z-2 bg-secondary-container text-primary border-4 border-black w-10 h-10 flex items-center justify-center cursor-pointer shadow-brutalist-1 transition-transform hover:-translate-y-0.5 hover:shadow-brutalist-2"
         >
           <span className="material-symbols-outlined text-xl">close</span>
         </button>
@@ -120,9 +120,9 @@ const Popup: React.FC<PopupProps> = ({
           className="flex flex-col gap-4 px-6 pb-4 mb-2 flex-1 overflow-auto max-[500px]:px-4 max-[500px]:pb-3"
         >
           {info && (
-            <div className="relative z-1 bg-secondary-container border-4 border-black p-4">
+            <div className="relative z-1 bg-surface-variant border-4 border-black border-l-8 border-l-secondary-container p-4">
               <p
-                className="m-0 leading-relaxed text-black"
+                className="m-0 leading-relaxed text-primary font-medium"
                 style={{ fontSize: "clamp(0.9rem, 1.6vw, 1rem)" }}
               >
                 {info}
@@ -180,7 +180,7 @@ const Popup: React.FC<PopupProps> = ({
             <button
               type="button"
               onClick={() => setFullscreen(true)}
-              className="brutalist-button bg-primary text-white px-7 py-2.5 font-black uppercase text-sm"
+              className="brutalist-button bg-secondary-container text-primary px-7 py-2.5 font-black uppercase text-sm"
             >
               Visualizar projeto
             </button>

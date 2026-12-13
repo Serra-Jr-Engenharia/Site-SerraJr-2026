@@ -54,7 +54,7 @@ const Hero: React.FC = () => {
           </p>
           <a
             href="#servicos"
-            className="brutalist-button bg-secondary-container text-white px-8 py-4 inline-flex items-center gap-2 text-lg hover:bg-secondary-container hover:text-white transition-colors"
+            className="brutalist-button bg-secondary-container text-primary px-8 py-4 inline-flex items-center gap-2 text-lg hover:bg-primary hover:text-white transition-colors"
           >
             Explorar Soluções
             <span className="material-symbols-outlined">arrow_downward</span>
@@ -62,14 +62,14 @@ const Hero: React.FC = () => {
         </div>
 
         <div className="desktop:col-span-5 relative mt-12 desktop:mt-0 flex items-center justify-center">
-          <div className="relative w-full aspect-square border-6 border-black bg-secondary-container p-4 shadow-brutalist-3 rotate-2 hover:rotate-0 hover:shadow-brutalist-heavy transition-all duration-500">
-            <div className="absolute inset-0 m-4 border-4 border-dashed border-black/30" />
+          <div className="relative w-full aspect-square border-6 border-black bg-primary p-4 shadow-brutalist-3 rotate-2 hover:rotate-0 hover:shadow-brutalist-heavy transition-all duration-500">
+            <div className="absolute inset-0 m-4 border-4 border-dashed border-white/25" />
             <img
               src={Img}
               alt="Technical computer engineering visualization"
               className="w-full h-full object-cover contrast-110 border-4 border-black bg-white"
             />
-            <div className="absolute -top-6 -right-6 bg-secondary-container text-white border-4 border-black px-4 py-2 font-black text-sm uppercase shadow-brutalist-1 rotate-12">
+            <div className="absolute -top-6 -right-6 bg-secondary-container text-primary border-4 border-black px-4 py-2 font-black text-sm uppercase shadow-brutalist-1 rotate-12">
               V 4.2.0
             </div>
             <div className="absolute -bottom-6 -left-6 bg-primary-fixed text-black border-4 border-black px-4 py-2 font-mono text-xs uppercase shadow-brutalist-1 -rotate-6">

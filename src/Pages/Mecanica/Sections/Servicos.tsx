@@ -53,10 +53,10 @@ const Servicos: React.FC = () => {
     <section
       aria-label="Serviços de mecânica"
       id="servicos"
-      className="py-24 px-margin-mobile desktop:px-margin-desktop bg-secondary-container text-white relative overflow-hidden"
+      className="py-24 px-margin-mobile desktop:px-margin-desktop bg-primary dot-grid-bg-navy text-white relative overflow-hidden"
     >
       <div
-        className="absolute top-8 right-8 desktop:top-16 desktop:right-16 z-0 flex flex-col gap-2 font-mono text-[10px] text-black/20 select-none pointer-events-none"
+        className="absolute top-8 right-8 desktop:top-16 desktop:right-16 z-0 flex flex-col gap-2 font-mono text-[10px] text-white/15 select-none pointer-events-none"
         aria-hidden="true"
       >
         <span>⌀ 45.00 H7</span>
@@ -71,7 +71,7 @@ const Servicos: React.FC = () => {
           <div className="bg-surface-variant border-b-6 border-black flex items-center gap-3 px-4 py-3">
             <div className="flex gap-2">
               <span className="w-4 h-4 bg-secondary-container border-2 border-black" />
-              <span className="w-4 h-4 bg-secondary-container border-2 border-black" />
+              <span className="w-4 h-4 bg-serra-orange-light border-2 border-black" />
               <span className="w-4 h-4 bg-primary border-2 border-black" />
             </div>
             <div className="flex-1 text-center font-mono text-sm desktop:text-base text-black font-bold tracking-tight">
@@ -88,7 +88,7 @@ const Servicos: React.FC = () => {
               <span className="material-symbols-outlined text-black text-base border-2 border-black px-0.5 hover:bg-black hover:text-white cursor-pointer transition-colors">
                 crop_square
               </span>
-              <span className="material-symbols-outlined text-black text-base border-2 border-black px-0.5 hover:bg-secondary-container hover:text-white cursor-pointer transition-colors">
+              <span className="material-symbols-outlined text-black text-base border-2 border-black px-0.5 hover:bg-secondary-container hover:text-primary cursor-pointer transition-colors">
                 close
               </span>
             </div>
@@ -96,19 +96,19 @@ const Servicos: React.FC = () => {
 
           {/* CAD Toolbar */}
           <div className="bg-primary-fixed border-b-4 border-black px-4 py-2 flex gap-2 overflow-x-auto">
-            <span className="material-symbols-outlined text-black text-xl border-2 border-black p-1 bg-white hover:bg-secondary-container hover:text-white cursor-pointer transition-colors">
+            <span className="material-symbols-outlined text-black text-xl border-2 border-black p-1 bg-white hover:bg-secondary-container hover:text-primary cursor-pointer transition-colors">
               straight
             </span>
-            <span className="material-symbols-outlined text-black text-xl border-2 border-black p-1 bg-white hover:bg-secondary-container hover:text-white cursor-pointer transition-colors">
+            <span className="material-symbols-outlined text-black text-xl border-2 border-black p-1 bg-white hover:bg-secondary-container hover:text-primary cursor-pointer transition-colors">
               circle
             </span>
-            <span className="material-symbols-outlined text-black text-xl border-2 border-black p-1 bg-white hover:bg-secondary-container hover:text-white cursor-pointer transition-colors">
+            <span className="material-symbols-outlined text-black text-xl border-2 border-black p-1 bg-white hover:bg-secondary-container hover:text-primary cursor-pointer transition-colors">
               straighten
             </span>
-            <span className="material-symbols-outlined text-black text-xl border-2 border-black p-1 bg-white hover:bg-secondary-container hover:text-white cursor-pointer transition-colors">
+            <span className="material-symbols-outlined text-black text-xl border-2 border-black p-1 bg-white hover:bg-secondary-container hover:text-primary cursor-pointer transition-colors">
               expand_content
             </span>
-            <span className="material-symbols-outlined text-black text-xl border-2 border-black p-1 bg-white hover:bg-secondary-container hover:text-white cursor-pointer transition-colors">
+            <span className="material-symbols-outlined text-black text-xl border-2 border-black p-1 bg-white hover:bg-secondary-container hover:text-primary cursor-pointer transition-colors">
               draft
             </span>
           </div>
@@ -130,14 +130,14 @@ const Servicos: React.FC = () => {
                   <p className="pl-4 text-black/70">
                     ├── Material [Aço 1045]
                   </p>
-                  <p className="pl-4 text-secondary-container font-bold">├── Planos de Referência</p>
+                  <p className="pl-4 text-serra-orange-dark font-bold">├── Planos de Referência</p>
                   <p className="pl-8 text-black/70">├── Top Plane</p>
                   <p className="pl-8 text-black/70">├── Front Plane</p>
                   <p className="pl-8 text-black/70">└── Right Plane</p>
-                  <p className="pl-4 text-secondary-container font-bold">├── Extrusão 1 (Projetos)</p>
-                  <p className="pl-4 text-secondary-container font-bold">├── Corte 1 (Usinagem)</p>
-                  <p className="pl-4 text-secondary-container font-bold">├── Filete 1 (Automação)</p>
-                  <p className="pl-4 text-secondary-container font-bold">└── Chanfro 1 (Montagem)</p>
+                  <p className="pl-4 text-serra-orange-dark font-bold">├── Extrusão 1 (Projetos)</p>
+                  <p className="pl-4 text-serra-orange-dark font-bold">├── Corte 1 (Usinagem)</p>
+                  <p className="pl-4 text-serra-orange-dark font-bold">├── Filete 1 (Automação)</p>
+                  <p className="pl-4 text-serra-orange-dark font-bold">└── Chanfro 1 (Montagem)</p>
                 </div>
               </div>
 
@@ -146,7 +146,7 @@ const Servicos: React.FC = () => {
                 <div className="absolute inset-4 border-2 border-dashed border-black/20" />
                 {/* 3D solid representation */}
                 <div className="relative w-36 h-36 bg-secondary-container border-6 border-black rotate-[30deg_skewX(-10deg)] shadow-brutalist-2 hover:rotate-[20deg_skewX(-5deg)] transition-transform duration-500">
-                  <div className="absolute -top-4 -right-4 w-8 h-8 bg-secondary-container border-4 border-black rounded-full shadow-brutalist-1" />
+                  <div className="absolute -top-4 -right-4 w-8 h-8 bg-primary border-4 border-black rounded-full shadow-brutalist-1" />
                   <div className="absolute -bottom-3 -left-3 w-6 h-6 bg-primary-fixed border-4 border-black rounded-full shadow-brutalist-1" />
                   <div className="absolute top-2 left-2 w-10 h-10 border-4 border-black rounded-full bg-white shadow-inner" />
                 </div>
@@ -206,7 +206,7 @@ const Servicos: React.FC = () => {
                           key={item}
                           className="flex items-center gap-3 font-mono text-sm text-black font-bold"
                         >
-                          <span className="text-secondary-container material-symbols-outlined text-base">
+                          <span className="text-serra-orange-dark material-symbols-outlined text-base">
                             check_box
                           </span>
                           {item}
@@ -221,7 +221,7 @@ const Servicos: React.FC = () => {
             {/* CAD status bar footer */}
             <div className="mt-8 text-sm desktop:text-base border-t-4 border-black pt-4 bg-white p-4 shadow-brutalist-1">
               <p className="text-black font-bold font-mono">
-                <span className="text-secondary-container">sistema@cad</span>
+                <span className="text-serra-orange-dark">sistema@cad</span>
                 <span className="text-black">/status: </span>
                 <span className="text-primary">"4 componentes renderizados com sucesso"</span>
               </p>

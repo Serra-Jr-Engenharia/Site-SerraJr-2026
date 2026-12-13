@@ -21,7 +21,7 @@ const servicosData: ServiceArea[] = [
     title: 'COMPUTAÇÃO',
     icon: 'devices',
     description: 'Sites, aplicativos web, sistemas sob medida e hardware embarcado.',
-    bgColor: 'bg-primary-fixed',
+    bgColor: 'bg-white',
     headerBg: 'bg-primary',
     headerText: 'text-white',
     services: [
@@ -37,9 +37,9 @@ const servicosData: ServiceArea[] = [
     title: 'MECÂNICA',
     icon: 'precision_manufacturing',
     description: 'Projetos mecânicos, modelagem 3D, prototipagem e simulação.',
-    bgColor: 'bg-secondary-container',
-    headerBg: 'bg-black',
-    headerText: 'text-white',
+    bgColor: 'bg-white',
+    headerBg: 'bg-secondary-container',
+    headerText: 'text-primary',
     services: [
       { name: 'Projeto e Manutenção de Equipamentos', description: 'Análise estrutural, manutenção corretiva' },
       { name: 'Desenho Técnico e Industrial', description: 'Modelagem 3D CAD, desenho 2D ABNT' },
@@ -53,8 +53,8 @@ const servicosData: ServiceArea[] = [
     title: 'SERRA LAB',
     icon: 'biotech',
     description: 'Pesquisa, inovação e projetos experimentais em engenharia.',
-    bgColor: 'bg-secondary-container',
-    headerBg: 'bg-black',
+    bgColor: 'bg-white',
+    headerBg: 'bg-primary-container',
     headerText: 'text-white',
     services: [
       { name: 'Prototipagem', description: 'Impressão 3D FDM e resina' },

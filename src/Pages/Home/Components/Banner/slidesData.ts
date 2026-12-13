@@ -17,12 +17,12 @@ export interface Slide {
 export const SLIDES: Slide[] = [
   {
     badge: "COMPUTAÇÃO",
-    badgeColor: "bg-secondary-container text-white",
+    badgeColor: "bg-secondary-container text-primary",
     cardColor: "bg-white",
     cardColors: [
-      "bg-[#f5f2ed]", // cinza quente — texto preto legível
+      "bg-surface-variant",
       "bg-white",
-      "bg-[#f5f2ed]",
+      "bg-surface-variant",
       "bg-white",
     ],
     titleParts: {
@@ -42,13 +42,13 @@ export const SLIDES: Slide[] = [
   },
   {
     badge: "MECÂNICA",
-    badgeColor: "bg-primary-container text-white",
-    cardColor: "bg-secondary-container",
+    badgeColor: "bg-secondary-container text-primary",
+    cardColor: "bg-primary-fixed",
     cardColors: [
       "bg-white",
-      "bg-[#f5f2ed]",
+      "bg-secondary-fixed-dim",
       "bg-white",
-      "bg-[#f5f2ed]",
+      "bg-secondary-fixed-dim",
     ],
     titleParts: {
       before: "ENGENHARIA MECÂNICA QUE",
@@ -67,13 +67,13 @@ export const SLIDES: Slide[] = [
   },
   {
     badge: "SERRA LAB",
-    badgeColor: "bg-secondary-container text-white",
-    cardColor: "bg-white",
+    badgeColor: "bg-primary text-white",
+    cardColor: "bg-secondary-fixed-dim",
     cardColors: [
-      "bg-[#f5f2ed]",
       "bg-white",
-      "bg-[#f5f2ed]",
+      "bg-surface-variant",
       "bg-white",
+      "bg-surface-variant",
     ],
     titleParts: {
       before: "FABRICAÇÃO DIGITAL QUE APROXIMA IDEIAS DO",

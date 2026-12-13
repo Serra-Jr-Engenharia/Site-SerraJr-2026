@@ -17,9 +17,9 @@ interface LogoItem {
 
 const LOGOS: LogoItem[] = [
   { id: "inovafri", src: InovaFri, alt: "InovaFri", bgColor: "bg-white" },
-  { id: "riojunior", src: RioJunior, alt: "Rio Junior", bgColor: "bg-[#f5f2ed]" },
+  { id: "riojunior", src: RioJunior, alt: "Rio Junior", bgColor: "bg-surface-variant" },
   { id: "iprj", src: Iprj, alt: "IPRJ", bgColor: "bg-white" },
-  { id: "ligajr", src: Ligajr, alt: "Liga Jr", bgColor: "bg-[#f5f2ed]" },
+  { id: "ligajr", src: Ligajr, alt: "Liga Jr", bgColor: "bg-surface-variant" },
   { id: "faperj", src: Faperj, alt: "FAPERJ", bgColor: "bg-white" },
 ];
 
@@ -27,7 +27,7 @@ const Slider: FunctionComponent = () => {
   return (
     <section aria-label="Organizações que confiam na Serra Jr" className="relative w-full py-24 bg-primary border-y-[6px] border-black overflow-hidden">
       <div className="flex justify-center mb-16">
-        <h2 className="bg-secondary-container text-white border-[6px] max-desktop:border-4 border-black px-8 max-desktop:px-5 py-4 max-desktop:py-2.5 text-xl max-desktop:text-base desktop:text-2xl font-black uppercase shadow-brutalist-3 rotate-1">
+        <h2 className="bg-secondary-container text-primary border-[6px] max-desktop:border-4 border-black px-8 max-desktop:px-5 py-4 max-desktop:py-2.5 text-xl max-desktop:text-base desktop:text-2xl font-black uppercase shadow-brutalist-3 rotate-1">
           Organizações que confiam na Serra Jr
         </h2>
       </div>

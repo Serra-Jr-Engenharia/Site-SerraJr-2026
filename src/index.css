@@ -4,42 +4,58 @@
 @custom-media --mobile (max-width: 1100px);
 
 @theme {
-  --color-serra-dark: #010f1d;
-  --color-serra-cyan: #4cc3d9;
-  --color-serra-cyan-dark: #3ba0b5;
-  --color-serra-orange: #f47920;
-  --color-serra-orange-dark: #c65a12;
-  --color-serra-orange-light: #ff9b4d;
-  --color-serra-navy: #010f1d;
-  --color-serra-slate: #02203f;
+  /* Identidade Visual Oficial — Serra Jr. Engenharia (#001830 · #FF6600 · #FFFFFF) */
+  --color-serra-ink: #001022;
+  --color-serra-navy: #001830;
+  --color-serra-navy-mid: #0a2d52;
+  --color-serra-navy-light: #164473;
+  --color-serra-orange: #ff6600;
+  --color-serra-orange-dark: #c74b00;
+  --color-serra-orange-light: #ff8a3d;
+  --color-serra-orange-tint: #ffe0c2;
+  --color-serra-ice: #ebf0f7;
+  --color-serra-blueprint: #d6e4f5;
+  --color-serra-canvas: #f8fafc;
 
-  /* Neo-Brutalista — Serra Jr */
-  --color-background: #ffffff;
-  --color-on-background: #010f1d;
-  --color-primary: #010f1d; /* Azul Escuro */
-  --color-primary-container: #010f1d;
-  --color-on-primary: #ffffff;
-  --color-secondary-container: #f47920; /* Laranja */
-  --color-on-secondary: #ffffff;
-  --color-secondary-fixed-dim: #ff9b4d;
-  --color-tertiary-fixed: #4cc3d9; /* Azul Claro do site antigo */
-  --color-primary-fixed: #e8e4df; /* Cinza quente da identidade visual */
-  --color-surface-variant: #f5f2ed; /* Cinza quente claro */
-  --color-error-container: #ffdad6;
-  --color-on-surface-variant: #010f1d;
-  --color-outline: #010f1d;
+  /* Aliases legados alinhados à nova paleta */
+  --color-serra-dark: #001830;
+  --color-serra-slate: #0a2d52;
+  --color-serra-cyan: #164473;
+  --color-serra-cyan-dark: #0a2d52;
+  --color-serra-warm: #ebf0f7;
+  --color-serra-warm-light: #f8fafc;
+
+  /* Tokens Semânticos Neo-Brutalistas — Serra Jr. */
+  --color-background: #f8fafc;
+  --color-on-background: #001830;
   --color-surface: #ffffff;
-  --color-on-surface: #010f1d;
-  --color-surface-container-highest: #ddd8d2; /* Cinza quente médio */
-  --color-serra-warm: #e8e4df; /* Fundo neutro quente */
-  --color-serra-warm-light: #f5f2ed; /* Fundo neutro mais claro */
+  --color-on-surface: #001830;
+  --color-surface-variant: #ebf0f7;
+  --color-on-surface-variant: #1e3550;
+  --color-surface-container-highest: #dfe7f2;
+
+  --color-primary: #001830; /* Azul Marinho Oficial */
+  --color-primary-container: #0a2d52; /* Azul Marinho Elevado */
+  --color-on-primary: #ffffff;
+  --color-primary-fixed: #d6e4f5; /* Azul Blueprint Claro */
+
+  --color-secondary-container: #ff6600; /* Laranja Oficial da Engrenagem */
+  --color-on-secondary: #001830;
+  --color-secondary-fixed-dim: #ffe0c2; /* Damasco Suave (alto contraste c/ navy) */
+
+  --color-tertiary-fixed: #ff8a3d; /* Laranja Luminoso */
+
+  --color-error: #c81e1e; /* Vermelho de validação acessível */
+  --color-error-container: #fee2e2;
+  --color-warning-container: #ffe0c2;
+  --color-outline: #001830;
 
   --radius-brutalist: 0px;
 
-  --shadow-brutalist-1: 4px 4px 0px 0px rgba(0, 0, 0, 1);
-  --shadow-brutalist-2: 8px 8px 0px 0px rgba(0, 0, 0, 1);
-  --shadow-brutalist-3: 12px 12px 0px 0px rgba(0, 0, 0, 1);
-  --shadow-brutalist-heavy: 16px 16px 0px 0px rgba(0, 0, 0, 1);
+  --shadow-brutalist-1: 4px 4px 0px 0px #001022;
+  --shadow-brutalist-2: 8px 8px 0px 0px #001022;
+  --shadow-brutalist-3: 12px 12px 0px 0px #001022;
+  --shadow-brutalist-heavy: 16px 16px 0px 0px #001022;
 
   --spacing-gutter: 24px;
   --spacing-margin-desktop: 64px;
@@ -109,7 +125,7 @@ body {
 .writer-cursor {
   font-family: "Courier Prime";
   font-size: 22px;
-  color: orange;
+  color: var(--color-serra-orange);
   font-weight: 700;
   animation: blink 0.5s infinite;
 }
@@ -130,10 +146,10 @@ body {
 @keyframes pulse-shadow {
   0%,
   100% {
-    box-shadow: 0 0 0 0 rgba(4, 173, 215, 0.4);
+    box-shadow: 0 0 0 0 rgba(255, 102, 0, 0.4);
   }
   50% {
-    box-shadow: 0 0 0 14px rgba(4, 173, 215, 0);
+    box-shadow: 0 0 0 14px rgba(255, 102, 0, 0);
   }
 }
 
@@ -167,11 +183,11 @@ body {
   0%,
   100% {
     transform: translateY(0);
-    box-shadow: 4px 4px 0 0 #000;
+    box-shadow: 4px 4px 0 0 var(--color-serra-ink);
   }
   50% {
     transform: translateY(-3px);
-    box-shadow: 6px 6px 0 0 #000;
+    box-shadow: 6px 6px 0 0 var(--color-serra-ink);
   }
 }
 
@@ -213,12 +229,12 @@ body {
 }
 
 .brutalist-border {
-  border: 6px solid #000;
+  border: 6px solid var(--color-serra-ink);
 }
 
 .brutalist-button {
-  border: 4px solid #000;
-  box-shadow: 6px 6px 0px 0px #000;
+  border: 4px solid var(--color-serra-ink);
+  box-shadow: 6px 6px 0px 0px var(--color-serra-ink);
   transition: all 0.1s ease-in-out;
   font-weight: 800;
   text-transform: uppercase;
@@ -226,46 +242,46 @@ body {
 }
 .brutalist-button:hover {
   transform: translate(-2px, -2px);
-  box-shadow: 8px 8px 0px 0px #000;
+  box-shadow: 8px 8px 0px 0px var(--color-serra-ink);
 }
 .brutalist-button:active {
   transform: translate(4px, 4px);
-  box-shadow: 2px 2px 0px 0px #000;
+  box-shadow: 2px 2px 0px 0px var(--color-serra-ink);
 }
 
 .brutalist-card {
-  border: 6px solid #000;
-  box-shadow: 12px 12px 0px 0px #000;
+  border: 6px solid var(--color-serra-ink);
+  box-shadow: 12px 12px 0px 0px var(--color-serra-ink);
   transition: all 0.2s ease;
 }
 .brutalist-card:hover {
   transform: translate(-4px, -4px);
-  box-shadow: 16px 16px 0px 0px #000;
+  box-shadow: 16px 16px 0px 0px var(--color-serra-ink);
 }
 
 .dot-grid-bg {
-  background-image: radial-gradient(#000 1.5px, transparent 1.5px);
+  background-image: radial-gradient(rgba(0, 24, 48, 0.22) 1.5px, transparent 1.5px);
   background-size: 32px 32px;
-  background-color: var(--color-primary-fixed);
+  background-color: var(--color-surface-variant);
 }
 
 .dot-grid-bg-yellow {
-  background-color: #f5f2ed; /* Cinza quente claro da identidade */
-  background-image: radial-gradient(rgba(1, 15, 29, 0.15) 1.5px, transparent 1.5px);
+  background-color: var(--color-background);
+  background-image: radial-gradient(rgba(0, 24, 48, 0.14) 1.5px, transparent 1.5px);
   background-size: 32px 32px;
 }
 
 .dot-grid-bg-purple {
-  background-color: var(--color-purple-dark);
+  background-color: var(--color-primary-container);
   background-image: radial-gradient(
-    rgba(255, 255, 255, 0.2) 1.5px,
+    rgba(255, 255, 255, 0.14) 1.5px,
     transparent 1.5px
   );
   background-size: 32px 32px;
 }
 
 .dot-grid-bg-navy {
-  background-color: var(--color-on-background);
+  background-color: var(--color-serra-navy);
   background-image: radial-gradient(
     rgba(255, 255, 255, 0.12) 1.5px,
     transparent 1.5px
@@ -274,23 +290,31 @@ body {
 }
 
 .dot-grid-bg-primary {
-  background-image: radial-gradient(#fff 1.5px, transparent 1.5px);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.15) 1.5px, transparent 1.5px);
   background-size: 32px 32px;
   background-color: var(--color-primary);
 }
 
 .blueprint-bg {
   background-color: var(--color-background);
-  background-image: radial-gradient(rgba(1, 15, 29, 0.8) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(0, 24, 48, 0.35) 1px, transparent 1px);
   background-size: 20px 20px;
 }
 
 .graph-paper-bg {
   background-color: var(--color-background);
   background-image:
-    linear-gradient(var(--color-surface-variant) 1px, transparent 1px),
-    linear-gradient(90deg, var(--color-surface-variant) 1px, transparent 1px);
+    linear-gradient(var(--color-primary-fixed) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-primary-fixed) 1px, transparent 1px);
   background-size: 24px 24px;
+}
+
+.graph-paper-bg-dark {
+  background-color: var(--color-serra-navy);
+  background-image:
+    linear-gradient(rgba(214, 228, 245, 0.14) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(214, 228, 245, 0.14) 1px, transparent 1px);
+  background-size: 28px 28px;
 }
 
 .washi-tape {
@@ -354,16 +378,16 @@ body {
 .orange-grid-bg {
   background-color: var(--color-secondary-container);
   background-image:
-    linear-gradient(rgba(0, 0, 0, 0.12) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0, 0, 0, 0.12) 1px, transparent 1px);
+    linear-gradient(rgba(0, 24, 48, 0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 24, 48, 0.12) 1px, transparent 1px);
   background-size: 28px 28px;
 }
 
 .dark-grid-bg {
-  background-color: #000000;
+  background-color: var(--color-serra-navy);
   background-image:
-    linear-gradient(rgba(37, 99, 235, 0.12) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(37, 99, 235, 0.12) 1px, transparent 1px);
+    linear-gradient(rgba(255, 102, 0, 0.14) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 102, 0, 0.14) 1px, transparent 1px);
   background-size: 28px 28px;
 }
 
@@ -378,7 +402,7 @@ h6 {
 }
 
 :focus-visible {
-  outline: 4px solid var(--color-primary);
+  outline: 4px solid var(--color-serra-orange);
   outline-offset: 4px;
 }
 
@@ -391,12 +415,12 @@ h6 {
   left: -9999px;
   top: 0;
   z-index: 999;
-  background: var(--color-secondary-container); /* Laranja */
-  color: #fff;
+  background: var(--color-secondary-container);
+  color: var(--color-serra-navy);
   font-weight: 900;
   padding: 12px 20px;
-  border: 4px solid #000;
-  box-shadow: 6px 6px 0 0 #000;
+  border: 4px solid var(--color-serra-ink);
+  box-shadow: 6px 6px 0 0 var(--color-serra-ink);
 }
 .skip-link:focus {
   left: 20px;
@@ -405,34 +429,36 @@ h6 {
 
 .highlight-marker {
   display: inline;
+  color: var(--color-serra-navy);
+  font-weight: 800;
   background-repeat: no-repeat;
   background-position: left center;
   background-size: 0% 90%;
   animation: markerReveal 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
-  padding: 0 4px;
+  padding: 0 5px;
 }
 
 .highlight-yellow {
   background-image: linear-gradient(
     90deg,
-    #fde047,
-    #fde047
+    #ffe4c4,
+    #ffe4c4
   );
 }
 
 .highlight-blue {
   background-image: linear-gradient(
     90deg,
-    #93c5fd,
-    #93c5fd
+    var(--color-primary-fixed),
+    var(--color-primary-fixed)
   );
 }
 
 .highlight-orange {
   background-image: linear-gradient(
     90deg,
-    var(--color-secondary-fixed-dim),
-    var(--color-secondary-fixed-dim)
+    #ffbe8a,
+    #ffbe8a
   );
 }
 

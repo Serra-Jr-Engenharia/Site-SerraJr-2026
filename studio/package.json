@@ -4,6 +4,7 @@
   "version": "1.0.0",
   "description": "Painel CMS (Sanity Studio) do site institucional da Serra Jr. Engenharia",
   "scripts": {
+    "login": "sanity login",
     "dev": "sanity dev",
     "start": "sanity start",
     "build": "sanity build",

@@ -8,13 +8,13 @@ interface ToolItem {
 }
 
 const tools: ToolItem[] = [
-  { name: "SolidWorks", icon: "view_in_ar", dotColor: "bg-primary" },
+  { name: "SolidWorks", icon: "view_in_ar", dotColor: "bg-primary-fixed" },
   { name: "AutoCAD", icon: "draw", dotColor: "bg-secondary-container" },
-  { name: "Inventor", icon: "view_in_ar", dotColor: "bg-secondary-container" },
-  { name: "Fusion 360", icon: "rotate_3d", dotColor: "bg-primary" },
-  { name: "SketchUp", icon: "draw", dotColor: "bg-secondary-container" },
+  { name: "Inventor", icon: "view_in_ar", dotColor: "bg-primary-fixed" },
+  { name: "Fusion 360", icon: "rotate_3d", dotColor: "bg-secondary-container" },
+  { name: "SketchUp", icon: "draw", dotColor: "bg-primary-fixed" },
   { name: "Adobe Illustrator", icon: "brush", dotColor: "bg-secondary-container" },
-  { name: "Normas ABNT", icon: "description", dotColor: "bg-primary" },
+  { name: "Normas ABNT", icon: "description", dotColor: "bg-primary-fixed" },
   { name: "Bluebeam", icon: "picture_as_pdf", dotColor: "bg-secondary-container" },
 ];
 
@@ -26,7 +26,7 @@ const StackMarquee: React.FC = () => {
           {tools.map((tool) => (
             <React.Fragment key={tool.name}>
               <div className="flex items-center gap-4 px-6 shrink-0">
-                <span className="material-symbols-outlined text-4xl leading-none shrink-0">{tool.icon}</span>
+                <span className="material-symbols-outlined text-4xl text-secondary-container leading-none shrink-0">{tool.icon}</span>
                 <span className="text-2xl desktop:text-3xl font-black uppercase tracking-tighter leading-none">{tool.name}</span>
               </div>
               <div className="flex items-center shrink-0">

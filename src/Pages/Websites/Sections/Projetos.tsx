@@ -95,11 +95,11 @@ const Projetos: React.FC = () => {
         <div className="max-w-7xl mx-auto relative z-10 text-center">
           <h2 className="text-[32px] desktop:text-[40px] font-black text-white uppercase mb-12">
             Nossos{" "}
-            <span className="bg-secondary-container text-white px-4 py-1 inline-block rotate-1">
+            <span className="bg-secondary-container text-primary px-4 py-1 inline-block rotate-1">
               Projetos
             </span>
           </h2>
-          <div className="bg-background border-4 border-black p-12 shadow-brutalist-2 max-w-2xl mx-auto">
+          <div className="bg-background text-primary border-4 border-black p-12 shadow-brutalist-2 max-w-2xl mx-auto">
             <span className="material-symbols-outlined text-6xl text-primary mb-4 block">
               construction
             </span>
@@ -138,7 +138,7 @@ const Projetos: React.FC = () => {
       <div className="max-w-7xl mx-auto relative z-10">
         <h2 className="text-[32px] desktop:text-[40px] font-black text-white uppercase mb-12 text-center">
           Projetos de{" "}
-          <span className="bg-secondary-container text-white px-4 py-1 inline-block rotate-1">
+          <span className="bg-secondary-container text-primary px-4 py-1 inline-block rotate-1">
             Impacto
           </span>
         </h2>

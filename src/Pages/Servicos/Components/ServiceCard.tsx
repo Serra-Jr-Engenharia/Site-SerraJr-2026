@@ -25,7 +25,7 @@ const ServiceCard: React.FC<ServiceCardProps> = ({ area }) => {
         </ul>
         <Link
           to={area.route}
-          className="mt-4 flex items-center gap-2 font-bold text-sm no-underline hover:underline"
+          className="mt-4 flex items-center gap-2 font-black text-sm text-primary hover:text-serra-orange-dark no-underline hover:underline transition-colors"
         >
           VER DETALHES →
         </Link>

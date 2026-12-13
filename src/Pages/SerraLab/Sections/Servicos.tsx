@@ -152,18 +152,18 @@ const Servicos: React.FC = () => {
       </div>
       <div className="max-w-7xl mx-auto relative z-10">
         {/* 3D Printer Control Panel */}
-        <div className="brutalist-card bg-black p-0 overflow-hidden shadow-brutalist-3">
+        <div className="brutalist-card bg-primary p-0 overflow-hidden shadow-brutalist-3">
           {/* Panel Header */}
-          <div className="bg-secondary-container border-b-6 border-black flex items-center gap-3 px-4 py-3">
+          <div className="bg-primary-container border-b-6 border-black flex items-center gap-3 px-4 py-3">
             <div className="flex gap-2">
               <span className="w-4 h-4 bg-secondary-container border-2 border-black" />
-              <span className="w-4 h-4 bg-primary border-2 border-black" />
-              <span className="w-4 h-4 bg-white border-2 border-black" />
+              <span className="w-4 h-4 bg-serra-orange-light border-2 border-black" />
+              <span className="w-4 h-4 bg-primary-fixed border-2 border-black" />
             </div>
             <div className="flex-1 text-center font-mono text-sm desktop:text-base text-white font-bold tracking-tight">
               <span>SERRALAB</span>
               <span className="text-white/50"> — </span>
-              <span>[impressao_3D.gcode]</span>
+              <span className="text-secondary-container">[impressao_3D.gcode]</span>
             </div>
             <div className="hidden desktop:flex items-center gap-2">
               <span className="material-symbols-outlined text-white text-base border-2 border-black bg-black px-0.5 hover:bg-white hover:text-black cursor-pointer">
@@ -198,12 +198,12 @@ const Servicos: React.FC = () => {
           </div>
 
           {/* Body */}
-          <div className="bg-black p-6 desktop:p-10 dot-grid-bg-navy">
+          <div className="bg-primary p-6 desktop:p-10 dot-grid-bg-navy">
             {/* Status Panel */}
             <div className="mb-8 grid grid-cols-1 desktop:grid-cols-2 gap-6 font-mono text-sm desktop:text-base">
               {/* Left: Print Status */}
-              <div className="border-4 border-black p-4 bg-primary text-white shadow-brutalist-1">
-                <p className="text-secondary-container font-black mb-4 text-xs uppercase tracking-wider border-b-2 border-tertiary-fixed/30 pb-2">
+              <div className="border-4 border-black p-4 bg-primary-container text-white shadow-brutalist-1">
+                <p className="text-serra-orange-light font-black mb-4 text-xs uppercase tracking-wider border-b-2 border-secondary-container/40 pb-2">
                   Status da Impressão
                 </p>
                 <div className="space-y-3 font-semibold">
@@ -254,7 +254,7 @@ const Servicos: React.FC = () => {
                 </div>
                 <div className="flex gap-4 mt-6 text-xs text-black font-black font-mono bg-surface-variant px-3 py-1 border-2 border-black">
                   <span>Layer: 124/180</span>
-                  <span className="text-primary-fixed">|</span>
+                  <span className="text-primary/40">|</span>
                   <span>Fil: 12.4m</span>
                 </div>
               </div>
@@ -295,7 +295,7 @@ const Servicos: React.FC = () => {
                           key={item}
                           className="flex items-center gap-3 font-mono text-sm text-black font-bold"
                         >
-                          <span className="text-secondary-container material-symbols-outlined text-base">
+                          <span className="text-serra-orange-dark material-symbols-outlined text-base">
                             check_circle
                           </span>
                           {item}
@@ -342,7 +342,7 @@ const Servicos: React.FC = () => {
                           key={item}
                           className="flex items-center gap-2 font-mono text-xs text-black font-bold"
                         >
-                          <span className="text-secondary-container material-symbols-outlined text-sm">
+                          <span className="text-serra-orange-dark material-symbols-outlined text-sm">
                             check_circle
                           </span>
                           {item}

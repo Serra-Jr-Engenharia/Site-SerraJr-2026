@@ -50,31 +50,31 @@ const Footer: React.FC = () => {
         <div className="grid grid-cols-2 gap-8 desktop:flex desktop:flex-row desktop:gap-16">
           <nav aria-label="Navegação do rodapé" className="flex flex-col gap-3 desktop:gap-4">
             <h4 className="text-secondary-container font-black text-base desktop:text-lg uppercase tracking-tight">Navegação</h4>
-            <Link to="/" className="text-base desktop:text-xl font-black text-white/80 hover:text-white hover:bg-secondary-container px-2 py-0.5 transition-[background-color,color,box-shadow,transform] uppercase w-fit no-underline">Home</Link>
-            <Link to="/SobreNos" className="text-base desktop:text-xl font-black text-white/80 hover:text-white hover:bg-secondary-container px-2 py-0.5 transition-[background-color,color,box-shadow,transform] uppercase w-fit no-underline">Sobre Nós</Link>
+            <Link to="/" className="text-base desktop:text-xl font-black text-white/85 hover:text-primary hover:bg-secondary-container px-2 py-0.5 transition-[background-color,color,box-shadow,transform] uppercase w-fit no-underline">Home</Link>
+            <Link to="/SobreNos" className="text-base desktop:text-xl font-black text-white/85 hover:text-primary hover:bg-secondary-container px-2 py-0.5 transition-[background-color,color,box-shadow,transform] uppercase w-fit no-underline">Sobre Nós</Link>
           </nav>
 
           <nav aria-label="Áreas de atuação do rodapé" className="flex flex-col gap-3 desktop:gap-4">
             <h4 className="text-secondary-container font-black text-base desktop:text-lg uppercase tracking-tight">Áreas</h4>
-            <Link to="/computacao" className="text-base desktop:text-xl font-black text-white/80 hover:text-white hover:bg-secondary-container px-2 py-0.5 transition-[background-color,color,box-shadow,transform] uppercase w-fit no-underline">Computação</Link>
-            <Link to="/mecanica" className="text-base desktop:text-xl font-black text-white/80 hover:text-white hover:bg-secondary-container px-2 py-0.5 transition-[background-color,color,box-shadow,transform] uppercase w-fit no-underline">Mecânica</Link>
-            <Link to="/serraLab" className="text-base desktop:text-xl font-black text-white/80 hover:text-white hover:bg-secondary-container px-2 py-0.5 transition-[background-color,color,box-shadow,transform] uppercase w-fit no-underline">Serra Lab</Link>
+            <Link to="/computacao" className="text-base desktop:text-xl font-black text-white/85 hover:text-primary hover:bg-secondary-container px-2 py-0.5 transition-[background-color,color,box-shadow,transform] uppercase w-fit no-underline">Computação</Link>
+            <Link to="/mecanica" className="text-base desktop:text-xl font-black text-white/85 hover:text-primary hover:bg-secondary-container px-2 py-0.5 transition-[background-color,color,box-shadow,transform] uppercase w-fit no-underline">Mecânica</Link>
+            <Link to="/serraLab" className="text-base desktop:text-xl font-black text-white/85 hover:text-primary hover:bg-secondary-container px-2 py-0.5 transition-[background-color,color,box-shadow,transform] uppercase w-fit no-underline">Serra Lab</Link>
           </nav>
 
           <div className="flex flex-col gap-3 desktop:gap-4">
             <h4 className="text-secondary-container font-black text-base desktop:text-lg uppercase tracking-tight">Contato</h4>
-            <a href="mailto:SERRAJR@IPRJ.UERJ.BR" aria-label="E-mail de contato: serrajr@iprj.uerj.br" className="text-sm desktop:text-lg font-bold text-white/80 hover:text-white hover:bg-secondary-container px-2 py-0.5 transition-[background-color,color,box-shadow,transform] w-fit no-underline wrap-break-word">SERRAJR@IPRJ.UERJ.BR</a>
+            <a href="mailto:SERRAJR@IPRJ.UERJ.BR" aria-label="E-mail de contato: serrajr@iprj.uerj.br" className="text-sm desktop:text-lg font-bold text-white/85 hover:text-primary hover:bg-secondary-container px-2 py-0.5 transition-[background-color,color,box-shadow,transform] w-fit no-underline wrap-break-word">SERRAJR@IPRJ.UERJ.BR</a>
             <div className="flex flex-col gap-1 mt-1 desktop:mt-2">
-              <h5 className="text-white/50 font-black text-sm desktop:text-base uppercase tracking-tight">Atendimento</h5>
-              <p className="text-sm desktop:text-base font-bold text-white/80">Segunda à Sexta</p>
-              <p className="text-sm desktop:text-base font-bold text-white/80">9h - 19h</p>
+              <h5 className="text-serra-orange-light font-black text-sm desktop:text-base uppercase tracking-tight">Atendimento</h5>
+              <p className="text-sm desktop:text-base font-bold text-white/85">Segunda à Sexta</p>
+              <p className="text-sm desktop:text-base font-bold text-white/85">9h - 19h</p>
             </div>
           </div>
         </div>
       </div>
 
       {/* Copyright */}
-      <div aria-label="Copyright" className="text-xs desktop:text-lg font-bold text-white/30 mt-10 desktop:mt-12 pt-6 desktop:pt-8 border-t border-white/10">
+      <div aria-label="Copyright" className="text-xs desktop:text-lg font-bold text-white/60 mt-10 desktop:mt-12 pt-6 desktop:pt-8 border-t border-white/15">
         © {currentYear} Serra Jr. Engenharia. Todos os direitos reservados.
       </div>
     </footer>

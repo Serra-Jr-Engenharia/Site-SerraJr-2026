@@ -6,6 +6,7 @@ interface BenefitCard {
   title: string;
   text: React.ReactNode;
   headerColor: string;
+  headerTextColor: string;
 }
 
 const CARDS: BenefitCard[] = [
@@ -24,6 +25,7 @@ const CARDS: BenefitCard[] = [
       </>
     ),
     headerColor: "bg-secondary-container",
+    headerTextColor: "text-primary",
   },
   {
     icon: "verified",
@@ -38,7 +40,8 @@ const CARDS: BenefitCard[] = [
         É a teoria mais avançada aplicada na prática da sua empresa.
       </>
     ),
-    headerColor: "bg-primary-fixed",
+    headerColor: "bg-primary",
+    headerTextColor: "text-white",
   },
   {
     icon: "payments",
@@ -56,7 +59,8 @@ const CARDS: BenefitCard[] = [
         de uma consultoria tradicional.
       </>
     ),
-    headerColor: "bg-secondary-fixed-dim",
+    headerColor: "bg-primary-fixed",
+    headerTextColor: "text-primary",
   },
 ];
 
@@ -86,12 +90,12 @@ const Beneficios: React.FC = () => {
             className="bg-white border-6 border-black shadow-brutalist-3 flex flex-col overflow-hidden hover:-translate-x-1 hover:-translate-y-1 hover:shadow-brutalist-heavy transition-all"
           >
             <div
-              className={`${card.headerColor} p-4 border-b-[6px] border-black flex items-center gap-2`}
+              className={`${card.headerColor} ${card.headerTextColor} p-4 border-b-[6px] border-black flex items-center gap-2`}
             >
-              <span className="material-symbols-outlined text-black text-2xl" aria-hidden="true">
+              <span className="material-symbols-outlined text-2xl" aria-hidden="true">
                 {card.icon}
               </span>
-              <h4 className="font-black text-sm uppercase tracking-wider text-black">
+              <h4 className="font-black text-sm uppercase tracking-wider">
                 {card.label}
               </h4>
             </div>

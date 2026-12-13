@@ -43,7 +43,7 @@ const ExitIntentModal: React.FC = () => {
       <div
         ref={dialogRef}
         tabIndex={-1}
-        className="brutalist-card bg-secondary-container border-6 border-black shadow-brutalist-heavy max-w-2xl w-full p-8 desktop:p-12 relative outline-none animate-[scaleIn_0.3s_ease]"
+        className="brutalist-card bg-white border-6 border-black shadow-brutalist-heavy max-w-2xl w-full p-8 desktop:p-12 relative outline-none animate-[scaleIn_0.3s_ease]"
         onClick={(e) => e.stopPropagation()}
       >
         <button
@@ -56,22 +56,22 @@ const ExitIntentModal: React.FC = () => {
         </button>
 
         <div className="flex flex-col items-center text-center gap-6">
-          <span className="material-symbols-outlined text-6xl text-black" aria-hidden="true">
+          <span className="material-symbols-outlined text-6xl text-secondary-container" aria-hidden="true">
             rocket_launch
           </span>
 
           <h2
             id="exit-modal-title"
-            className="text-3xl desktop:text-4xl font-black uppercase text-black leading-[1.1] tracking-tighter max-w-lg"
+            className="text-3xl desktop:text-4xl font-black uppercase text-primary leading-[1.1] tracking-tighter max-w-lg"
           >
             Pronto para transformar sua{" "}
-            <span className="bg-secondary-container text-white font-black px-3 border-4 border-black inline-block -rotate-1 shadow-brutalist-1">
+            <span className="bg-secondary-container text-primary font-black px-3 border-4 border-black inline-block -rotate-1 shadow-brutalist-1">
               ideia
             </span>{" "}
             em projeto?
           </h2>
 
-          <p className="text-base desktop:text-lg text-black font-bold max-w-md">
+          <p className="text-base desktop:text-lg text-on-surface-variant font-bold max-w-md">
             Nossa equipe de engenharia está pronta para tirar seu projeto do papel.
             Conheça nossos serviços ou peça um orçamento sem compromisso.
           </p>
@@ -86,7 +86,7 @@ const ExitIntentModal: React.FC = () => {
             </button>
             <button
               onClick={handleOrcamento}
-              className="brutalist-button bg-secondary-container text-white px-8 py-4 uppercase font-black text-sm desktop:text-base flex items-center gap-2 justify-center"
+              className="brutalist-button bg-secondary-container text-primary px-8 py-4 uppercase font-black text-sm desktop:text-base flex items-center gap-2 justify-center"
             >
               Pedir Orçamento
               <span className="material-symbols-outlined">arrow_forward</span>

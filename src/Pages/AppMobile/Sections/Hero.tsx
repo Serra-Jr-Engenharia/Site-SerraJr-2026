@@ -4,13 +4,13 @@ import Img from "../../../Assets/Computacao/comp1.png";
 const Hero: React.FC = () => {
   return (
     <header className="relative w-full min-h-[80vh] flex items-center border-b-6 border-black overflow-hidden">
-      <div className="absolute inset-0 bg-on-surface z-0" />
+      <div className="absolute inset-0 dot-grid-bg-navy z-0" />
       {/* Symbol top-left */}
       <div className="absolute top-8 left-8 desktop:top-16 desktop:left-16 z-[1] font-black text-white/10 text-[120px] desktop:text-[200px] leading-none select-none pointer-events-none" aria-hidden="true">
         {"</>"}
       </div>
       {/* Symbol bottom-right */}
-      <div className="absolute bottom-4 right-4 desktop:bottom-8 desktop:right-8 z-[1] font-black text-primary/15 text-[80px] desktop:text-[140px] leading-none select-none pointer-events-none rotate-12" aria-hidden="true">
+      <div className="absolute bottom-4 right-4 desktop:bottom-8 desktop:right-8 z-[1] font-black text-secondary-container/20 text-[80px] desktop:text-[140px] leading-none select-none pointer-events-none rotate-12" aria-hidden="true">
         {"[]"}
       </div>
 
@@ -25,11 +25,11 @@ const Hero: React.FC = () => {
           <h1 className="text-[48px] desktop:text-[72px] font-black text-white mb-6 uppercase leading-[1.1] tracking-tighter">
             Seu App na
             <br />
-            <span className="text-white bg-primary px-2 border-6 border-black shadow-brutalist-1 inline-block -rotate-1 mt-2">
+            <span className="text-primary bg-secondary-container px-3 border-6 border-black shadow-brutalist-1 inline-block -rotate-1 mt-2">
               Palma da Mão
             </span>
           </h1>
-          <p className="text-lg desktop:text-xl text-white max-w-2xl mb-8 border-l-6 border-primary-fixed pl-6">
+          <p className="text-lg desktop:text-xl text-white max-w-2xl mb-8 border-l-6 border-secondary-container pl-6">
             Desenvolvemos{" "}
             <span className="highlight-marker highlight-yellow" style={{ animationDelay: "0.2s" }}>
               aplicativos nativos
@@ -45,7 +45,7 @@ const Hero: React.FC = () => {
           </p>
           <a
             href="#servicos"
-            className="brutalist-button bg-primary text-white px-8 py-4 inline-flex items-center gap-2"
+            className="brutalist-button bg-secondary-container text-primary px-8 py-4 inline-flex items-center gap-2"
           >
             Explorar Soluções
             <span className="material-symbols-outlined">arrow_downward</span>
@@ -60,7 +60,7 @@ const Hero: React.FC = () => {
               alt="Mobile app development visualization"
               className="w-full h-full object-cover contrast-125 saturate-0 opacity-60"
             />
-            <div className="absolute -top-6 -right-6 bg-primary text-white border-4 border-black px-4 py-2 font-black text-xs uppercase shadow-brutalist-1 rotate-12">
+            <div className="absolute -top-6 -right-6 bg-secondary-container text-primary border-4 border-black px-4 py-2 font-black text-xs uppercase shadow-brutalist-1 rotate-12">
               APP v1.0
             </div>
           </div>

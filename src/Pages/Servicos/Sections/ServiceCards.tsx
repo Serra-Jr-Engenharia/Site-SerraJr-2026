@@ -20,7 +20,7 @@ const ServiceCards: React.FC = () => {
         </div>
         <Link
           to="/contatos"
-          className="brutalist-button bg-primary text-white py-4 px-8 no-underline whitespace-nowrap text-base"
+          className="brutalist-button bg-secondary-container text-primary py-4 px-8 no-underline whitespace-nowrap text-base"
         >
           FAÇA SEU PROJETO →
         </Link>

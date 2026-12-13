@@ -32,7 +32,7 @@ const StackMarquee: React.FC = () => {
                 className={`ml-5 inline-block w-3 h-3 rounded-full border-2 border-black shrink-0 ${
                   index % 2 === 0
                     ? "bg-secondary-container"
-                    : "bg-secondary-container"
+                    : "bg-primary-fixed"
                 }`}
                 aria-hidden="true"
               />

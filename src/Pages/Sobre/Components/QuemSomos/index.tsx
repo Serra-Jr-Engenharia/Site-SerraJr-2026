@@ -18,10 +18,9 @@ const MEMBER_IMAGES = Object.entries(memberModules).map(([path, url]) => {
 });
 
 const CARD_COLORS = [
-  "bg-secondary-container",
+  "bg-white",
   "bg-primary-fixed",
   "bg-secondary-fixed-dim",
-  "bg-error-container",
   "bg-surface-variant",
 ];
 
@@ -56,7 +55,7 @@ const QuemSomos: React.FC = () => {
 
       <div className="max-w-7xl mx-auto px-margin-mobile desktop:px-margin-desktop grid grid-cols-1 desktop:grid-cols-12 gap-gutter relative z-10 items-center">
         <div className="desktop:col-span-5 flex flex-col justify-center">
-          <h2 className="text-[28px] desktop:text-[40px] font-black uppercase text-black bg-secondary-container inline-block px-4 py-2 border-6 border-black shadow-brutalist-2 -rotate-2 w-fit">
+          <h2 className="text-[28px] desktop:text-[40px] font-black uppercase text-white bg-primary inline-block px-4 py-2 border-6 border-black shadow-brutalist-2 -rotate-2 w-fit">
             Quem Nós Somos?
           </h2>
         </div>
@@ -110,7 +109,7 @@ const QuemSomos: React.FC = () => {
 
       <div className="mt-16 relative z-10">
         <div className="text-center mb-8">
-          <span className="bg-primary-container text-white font-black text-sm desktop:text-base uppercase tracking-wider py-1.5 px-4 border-4 border-black shadow-brutalist-1 rotate-1 inline-block">
+          <span className="bg-primary text-white font-black text-sm desktop:text-base uppercase tracking-wider py-1.5 px-4 border-4 border-black shadow-brutalist-1 rotate-1 inline-block">
             Nossa Equipe
           </span>
         </div>

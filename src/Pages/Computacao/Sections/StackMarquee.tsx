@@ -8,13 +8,13 @@ interface TechItem {
 }
 
 const techStack: TechItem[] = [
-  { name: "React", icon: "code", dotColor: "bg-primary" },
+  { name: "React", icon: "code", dotColor: "bg-primary-fixed" },
   { name: "Next.js", icon: "bolt", dotColor: "bg-secondary-container" },
-  { name: "TypeScript", icon: "verified", dotColor: "bg-secondary-container" },
-  { name: "Tailwind", icon: "brush", dotColor: "bg-primary" },
-  { name: "Node.js", icon: "dns", dotColor: "bg-secondary-container" },
+  { name: "TypeScript", icon: "verified", dotColor: "bg-primary-fixed" },
+  { name: "Tailwind", icon: "brush", dotColor: "bg-secondary-container" },
+  { name: "Node.js", icon: "dns", dotColor: "bg-primary-fixed" },
   { name: "Zod", icon: "rule", dotColor: "bg-secondary-container" },
-  { name: "Prisma", icon: "storage", dotColor: "bg-primary" },
+  { name: "Prisma", icon: "storage", dotColor: "bg-primary-fixed" },
   { name: "PostgreSQL", icon: "database", dotColor: "bg-secondary-container" },
 ];
 
@@ -26,7 +26,7 @@ const StackMarquee: React.FC = () => {
           {techStack.map((tech) => (
             <React.Fragment key={tech.name}>
               <div className="flex items-center gap-4 px-6 shrink-0">
-                <span className="material-symbols-outlined text-4xl leading-none shrink-0">{tech.icon}</span>
+                <span className="material-symbols-outlined text-4xl text-secondary-container leading-none shrink-0">{tech.icon}</span>
                 <span className="text-2xl desktop:text-3xl font-black uppercase tracking-tighter leading-none">
                   {tech.name}
                 </span>
