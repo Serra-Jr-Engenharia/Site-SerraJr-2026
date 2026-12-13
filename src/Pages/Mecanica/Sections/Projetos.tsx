@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import CardPBrutalist from "../../../Components/CardPBrutalist";
 import Popup from "../../../Components/PopUp";
+import GridMotionLayer from "../../../Components/GridMotionLayer";
 import { useProjectsByService } from "../../../hooks/useSanityContent";
 
 const Projetos: React.FC = () => {
@@ -120,6 +121,7 @@ const Projetos: React.FC = () => {
       className="py-24 px-margin-mobile desktop:px-margin-desktop bg-surface-container-highest border-y-6 border-black relative overflow-hidden"
     >
       <div className="absolute inset-0 graph-paper-bg opacity-30 z-0" />
+      <GridMotionLayer variant="graph" />
       <div
         className="absolute top-12 left-8 desktop:left-16 z-0 font-mono text-black/8 text-[100px] desktop:text-[150px] leading-none select-none pointer-events-none rotate-[-4deg]"
         aria-hidden="true"

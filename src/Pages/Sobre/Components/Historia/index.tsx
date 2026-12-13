@@ -3,6 +3,7 @@ import Membros from "../../../../Assets/SobreNos/membros-1.webp";
 import Membros2 from "../../../../Assets/SobreNos/membros-2.webp";
 import Membros3 from "../../../../Assets/SobreNos/membros-3.jpeg";
 import ImageModal from "../../../../Components/ImageModal";
+import GridMotionLayer from "../../../../Components/GridMotionLayer";
 
 interface HistoriaItem {
   id: number;
@@ -53,9 +54,10 @@ const Historia: React.FC = () => {
   return (
     <section
       aria-label="Nossa história"
-      className="w-full graph-paper-bg graph-paper-fade py-20 desktop:py-24"
+      className="relative overflow-hidden w-full graph-paper-bg graph-paper-fade py-20 desktop:py-24"
     >
-      <div className="max-w-7xl mx-auto px-margin-mobile desktop:px-margin-desktop">
+      <GridMotionLayer variant="graph" />
+      <div className="relative z-10 max-w-7xl mx-auto px-margin-mobile desktop:px-margin-desktop">
         <h2 className="bg-secondary-container text-primary font-black text-base desktop:text-xl uppercase tracking-wider py-2 px-5 border-4 border-black shadow-brutalist-2 rotate-1 mb-10 desktop:mb-12 inline-block">
           Nossa História
         </h2>

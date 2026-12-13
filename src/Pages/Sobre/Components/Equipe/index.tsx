@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import ImageModal from "../../../../Components/ImageModal";
+import GridMotionLayer from "../../../../Components/GridMotionLayer";
 import { useEvents } from "../../../../hooks/useSanityContent";
 
 const Equipe: React.FC = () => {
@@ -11,9 +12,10 @@ const Equipe: React.FC = () => {
   return (
     <section
       aria-label="Fotos de eventos"
-      className="w-full dot-grid-bg border-y-[6px] border-black py-20 desktop:py-24"
+      className="relative overflow-hidden w-full dot-grid-bg border-y-[6px] border-black py-20 desktop:py-24"
     >
-      <div className="max-w-7xl mx-auto px-margin-mobile desktop:px-margin-desktop">
+      <GridMotionLayer variant="dots" />
+      <div className="relative z-10 max-w-7xl mx-auto px-margin-mobile desktop:px-margin-desktop">
         <h2 className="bg-primary text-white font-black text-base desktop:text-xl uppercase tracking-wider py-2 px-5 border-4 border-black shadow-brutalist-2 -rotate-1 mx-auto w-fit">
           Eventos
         </h2>

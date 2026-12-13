@@ -3,6 +3,7 @@ import image from "../../../Assets/SerraLab/group30.jpeg";
 import image2 from "../../../Assets/SerraLab/group31.jpeg";
 import image3 from "../../../Assets/SerraLab/group32.jpeg";
 import ImageModal from "../../../Components/ImageModal";
+import GridMotionLayer from "../../../Components/GridMotionLayer";
 
 interface CardData {
   id: number;
@@ -38,6 +39,7 @@ const Galeria: React.FC = () => {
   return (
     <section className="py-24 px-margin-mobile desktop:px-margin-desktop bg-surface-container-highest border-y-6 border-black relative overflow-hidden">
       <div className="absolute inset-0 dot-grid-bg diagonal-stripe-bg opacity-40 z-0" />
+      <GridMotionLayer variant="dots" />
       <div className="max-w-7xl mx-auto relative z-10">
         <h2 className="text-[32px] desktop:text-[40px] font-black text-black uppercase mb-16 text-center">
           Conheça o{" "}

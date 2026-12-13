@@ -1,4 +1,5 @@
 import React from "react";
+import GridMotionLayer from "../../../../Components/GridMotionLayer";
 
 interface BenefitCard {
   icon: string;
@@ -66,8 +67,9 @@ const CARDS: BenefitCard[] = [
 
 const Beneficios: React.FC = () => {
   return (
-    <section aria-label="Benefícios da federação" className="w-full dot-grid-bg border-y-[6px] border-black py-20 desktop:py-24">
-      <div className="max-w-7xl mx-auto px-margin-mobile desktop:px-margin-desktop">
+    <section aria-label="Benefícios da federação" className="relative overflow-hidden w-full dot-grid-bg border-y-[6px] border-black py-20 desktop:py-24">
+      <GridMotionLayer variant="dots" />
+      <div className="relative z-10 max-w-7xl mx-auto px-margin-mobile desktop:px-margin-desktop">
       <div className="mb-12 desktop:mb-16">
         <h2 className="text-[28px] desktop:text-[40px] font-black uppercase text-black mb-6 max-w-4xl tracking-tighter leading-[0.95]">
           O Que a Nossa Federação Significa Para o Seu Projeto?

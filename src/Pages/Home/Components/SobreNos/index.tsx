@@ -2,10 +2,12 @@ import React from "react";
 import Membros from '../../../../Assets/SobreNos/membros-3.jpeg';
 import Membros2023 from '../../../../Assets/SobreNos/membros-1.webp';
 import Membros2024 from '../../../../Assets/SobreNos/membros-2.webp';
+import GridMotionLayer from '../../../../Components/GridMotionLayer';
 
 const SobreNos: React.FC = () => {
     return (
-        <section aria-label="Sobre a Serra Jr. Engenharia" className="relative w-full py-20 px-margin-mobile desktop:px-margin-desktop dot-grid-bg-yellow">
+        <section aria-label="Sobre a Serra Jr. Engenharia" className="relative w-full py-20 px-margin-mobile desktop:px-margin-desktop dot-grid-bg-yellow overflow-hidden">
+            <GridMotionLayer variant="dots" />
             <div className="w-full max-w-360 mx-auto relative z-10">
                 <div className="grid grid-cols-1 desktop:grid-cols-12 gap-8 items-start">
                     {/* Fotos P&B à esquerda */}

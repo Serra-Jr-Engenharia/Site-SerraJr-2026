@@ -1,4 +1,5 @@
 import React from "react";
+import GridMotionLayer from "../../../Components/GridMotionLayer";
 
 interface ServiceCard {
   prompt: string;
@@ -56,6 +57,7 @@ const Servicos: React.FC = () => {
       className="py-24 px-margin-mobile desktop:px-margin-desktop bg-surface-container-highest border-y-6 border-black relative overflow-hidden"
     >
       <div className="absolute inset-0 graph-paper-bg opacity-30 z-0" />
+      <GridMotionLayer variant="graph" />
       <div
         className="absolute top-8 right-8 desktop:top-16 desktop:right-16 z-0 flex flex-col gap-2 font-mono text-[10px] text-black/10 select-none pointer-events-none"
         aria-hidden="true"

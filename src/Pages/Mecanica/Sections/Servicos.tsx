@@ -1,4 +1,5 @@
 import React from "react";
+import GridMotionLayer from "../../../Components/GridMotionLayer";
 
 interface ServiceCard {
   prompt: string;
@@ -114,9 +115,10 @@ const Servicos: React.FC = () => {
           </div>
 
           {/* CAD Body */}
-          <div className="bg-background p-6 desktop:p-10 graph-paper-bg">
+          <div className="relative overflow-hidden bg-background p-6 desktop:p-10 graph-paper-bg">
+            <GridMotionLayer variant="graph" density="compact" />
             {/* CAD workspace header */}
-            <div className="mb-8 grid grid-cols-1 desktop:grid-cols-2 gap-6 font-mono text-sm desktop:text-base">
+            <div className="relative z-10 mb-8 grid grid-cols-1 desktop:grid-cols-2 gap-6 font-mono text-sm desktop:text-base">
               {/* Feature Tree */}
               <div className="border-4 border-black bg-white p-4 shadow-brutalist-1">
                 <p className="text-black font-black mb-3 text-xs uppercase tracking-wider border-b-2 border-black pb-2">
@@ -219,7 +221,7 @@ const Servicos: React.FC = () => {
             </div>
 
             {/* CAD status bar footer */}
-            <div className="mt-8 text-sm desktop:text-base border-t-4 border-black pt-4 bg-white p-4 shadow-brutalist-1">
+            <div className="relative z-10 mt-8 text-sm desktop:text-base border-t-4 border-black pt-4 bg-white p-4 shadow-brutalist-1">
               <p className="text-black font-bold font-mono">
                 <span className="text-serra-orange-dark">sistema@cad</span>
                 <span className="text-black">/status: </span>

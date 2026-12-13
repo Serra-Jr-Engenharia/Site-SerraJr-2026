@@ -1,10 +1,12 @@
 import React from "react";
 import Img from "../../../Assets/Computacao/comp1.png";
+import GridMotionLayer from "../../../Components/GridMotionLayer";
 
 const Hero: React.FC = () => {
   return (
     <header className="relative w-full min-h-[80vh] flex items-center border-b-6 border-black overflow-hidden bg-background">
       <div className="absolute inset-0 blueprint-bg opacity-30 z-0" />
+      <GridMotionLayer variant="blueprint" />
       <div className="absolute top-8 left-8 desktop:top-16 desktop:left-16 z-[1] font-black text-black/5 text-[120px] desktop:text-[200px] leading-none select-none pointer-events-none" aria-hidden="true">
         {"< />"}
       </div>
